@@ -17,7 +17,7 @@ export const properties: Property[] = [
   {
     id: "horska-chata",
     name: "Horská chata Smrek",
-    type: "Chata",
+    type: "Jamy House",
     shortDescription: "Útulná drevená chata v lone prírody s výhľadom na hory.",
     description:
       "Tradičná horská chata s moderným interiérom, obklopená ihličnatými lesmi. Ideálne miesto na relax, turistiku aj lyžovanie. K dispozícii je plne vybavená kuchyňa, krb, sauna a veľká terasa s grilovacím kútikom.",
