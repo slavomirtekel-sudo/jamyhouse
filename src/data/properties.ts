@@ -2,6 +2,7 @@ import chalupaGaboImg from "@/assets/chalupa-gabo-2.jpg";
 import apartmanCentrumImg from "@/assets/apartman-centrum.webp";
 import domcekGabkoImg from "@/assets/domcek-gabko.jpg";
 import jamyHouseImg from "@/assets/jamy-house.jpg";
+import restauraciaImg from "@/assets/restauracia-jamy.jpg";
 
 export interface Property {
   id: string;
@@ -94,5 +95,24 @@ export const properties: Property[] = [
       "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",
     ],
     amenities: ["WiFi", "Parkovanie", "Kuchyňa", "Záhrada", "Vírivka", "Pivnica"],
+  },
+  {
+    id: "restauracia",
+    name: "Jamy House Reštaurácia",
+    type: "Reštaurácia",
+    shortDescription: "Reštaurácia s domácou kuchyňou v srdci Jamy House.",
+    description:
+      "Moderná reštaurácia s industriálnym dizajnom a domácou atmosférou. Podávame tradičné aj moderné jedlá z lokálnych surovín. Priestor je ideálny na rodinné oslavy, firemné akcie aj romantické večere.",
+    capacity: 30,
+    bedrooms: 0,
+    area: 80,
+    priceFrom: 0,
+    image: restauraciaImg,
+    gallery: [
+      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80",
+      "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80",
+      "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80",
+    ],
+    amenities: ["WiFi", "Parkovanie", "Bar", "Terasa", "Súkromné akcie", "Detský kútik"],
   },
 ];
