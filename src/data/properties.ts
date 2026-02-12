@@ -140,5 +140,6 @@ export const properties: Property[] = [
       "https://images.unsplash.com/photo-1612263689425-e9cb5d498982?w=800&q=80",
     ],
     amenities: ["Fínska sauna", "Oddychová zóna", "Vonkajšie posedenie", "Sprchy", "Parkovanie"],
+    contact: "+421 907 218 788",
   },
 ];
