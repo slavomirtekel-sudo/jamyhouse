@@ -21,7 +21,7 @@ export const properties: Property[] = [
     shortDescription: "Útulná drevená chata v lone prírody s výhľadom na hory.",
     description:
       "Tradičná horská chata s moderným interiérom, obklopená ihličnatými lesmi. Ideálne miesto na relax, turistiku aj lyžovanie. K dispozícii je plne vybavená kuchyňa, krb, sauna a veľká terasa s grilovacím kútikom.",
-    capacity: 8,
+    capacity: 16,
     bedrooms: 3,
     area: 120,
     priceFrom: 120,
