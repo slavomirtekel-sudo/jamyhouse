@@ -120,6 +120,7 @@ export const properties: Property[] = [
       "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80",
     ],
     amenities: ["WiFi", "Parkovanie", "Bar", "Terasa", "Súkromné akcie", "Detský kútik"],
+    contact: "+421 907 218 788",
   },
   {
     id: "wellness",
