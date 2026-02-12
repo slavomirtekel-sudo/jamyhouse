@@ -23,7 +23,7 @@ export const properties: Property[] = [
     id: "horska-chata",
     name: "Jamy House Penzión",
     type: "Jamy House",
-    shortDescription: "Útulná drevená chata v lone prírody s výhľadom na hory.",
+    shortDescription: "Izby a samostatná kuchyňa v objekte Penziónu Jamy House.",
     description:
       "Tradičná horská chata s moderným interiérom, obklopená ihličnatými lesmi. Ideálne miesto na relax, turistiku aj lyžovanie. K dispozícii je plne vybavená kuchyňa, krb, sauna a veľká terasa s grilovacím kútikom.",
     capacity: 16,
