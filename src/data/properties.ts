@@ -40,7 +40,7 @@ export const properties: Property[] = [
   },
   {
     id: "apartman-centrum",
-    name: "Apartmán v centre",
+    name: "Jamy House Apartmán",
     type: "Jamy APARTMAN",
     shortDescription: "Štýlový apartmán v historickom centre mesta.",
     description:
