@@ -1,4 +1,4 @@
-import chalupaGaboImg from "@/assets/chalupa-gabo.webp";
+import chalupaGaboImg from "@/assets/chalupa-gabo-2.jpg";
 import apartmanCentrumImg from "@/assets/apartman-centrum.webp";
 import domcekGabkoImg from "@/assets/domcek-gabko.jpg";
 
