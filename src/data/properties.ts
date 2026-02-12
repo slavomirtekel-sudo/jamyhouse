@@ -74,7 +74,7 @@ export const properties: Property[] = [
   {
     id: "chalupa-vinohrady",
     name: "Chalupa vo vinohradoch",
-    type: "Chalupa",
+    type: "Domček Gabko",
     shortDescription: "Zrekonštruovaná chalupa uprostred viníc s degustačnou pivnicou.",
     description:
       "Historická chalupa citlivo zrekonštruovaná s dôrazom na autentickosť. Nachádza sa v malebnom prostredí vinohradov s vlastnou degustačnou pivnicou. K dispozícii je záhrada, vonkajšie posedenie a vírivka.",
