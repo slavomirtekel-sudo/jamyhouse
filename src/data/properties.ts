@@ -3,6 +3,7 @@ import apartmanCentrumImg from "@/assets/apartman-centrum.webp";
 import domcekGabkoImg from "@/assets/domcek-gabko.jpg";
 import jamyHouseImg from "@/assets/jamy-house.jpg";
 import restauraciaImg from "@/assets/restauracia-jamy.jpg";
+import wellnessImg from "@/assets/wellness-jamy.png";
 
 export interface Property {
   id: string;
@@ -114,5 +115,24 @@ export const properties: Property[] = [
       "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80",
     ],
     amenities: ["WiFi", "Parkovanie", "Bar", "Terasa", "Súkromné akcie", "Detský kútik"],
+  },
+  {
+    id: "wellness",
+    name: "Jamy House Wellness",
+    type: "Wellness",
+    shortDescription: "Sauna a relaxačná zóna v drevenom zrube Jamy House.",
+    description:
+      "Wellness zóna v tradičnom drevenom zrube s fínskou saunou, oddychovou miestnosťou a vonkajším posedením. Ideálne miesto na regeneráciu po turistike alebo lyžovaní. K dispozícii celoročne.",
+    capacity: 8,
+    bedrooms: 0,
+    area: 40,
+    priceFrom: 0,
+    image: wellnessImg,
+    gallery: [
+      "https://images.unsplash.com/photo-1540555700478-4be289fbec6d?w=800&q=80",
+      "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?w=800&q=80",
+      "https://images.unsplash.com/photo-1612263689425-e9cb5d498982?w=800&q=80",
+    ],
+    amenities: ["Fínska sauna", "Oddychová zóna", "Vonkajšie posedenie", "Sprchy", "Parkovanie"],
   },
 ];
