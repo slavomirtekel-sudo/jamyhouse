@@ -1,6 +1,7 @@
 import chalupaGaboImg from "@/assets/chalupa-gabo-2.jpg";
 import apartmanCentrumImg from "@/assets/apartman-centrum.webp";
 import domcekGabkoImg from "@/assets/domcek-gabko.jpg";
+import jamyHouseImg from "@/assets/jamy-house.jpg";
 
 export interface Property {
   id: string;
@@ -29,7 +30,7 @@ export const properties: Property[] = [
     bedrooms: 3,
     area: 120,
     priceFrom: 120,
-    image: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=800&q=80",
+    image: jamyHouseImg,
     gallery: [
       "https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=800&q=80",
       "https://images.unsplash.com/photo-1587061949409-02df41d5e562?w=800&q=80",
