@@ -36,7 +36,7 @@ export const properties: Property[] = [
   {
     id: "apartman-centrum",
     name: "Apartmán v centre",
-    type: "Apartmán",
+    type: "Jamy APARTMAN",
     shortDescription: "Štýlový apartmán v historickom centre mesta.",
     description:
       "Moderný apartmán s vysokými stropmi a veľkými oknami v srdci starého mesta. Všetko na dosah ruky – reštaurácie, kaviarne, galérie aj pamiatky. Plne zariadený s kompletnou kuchyňou a práčkou.",
