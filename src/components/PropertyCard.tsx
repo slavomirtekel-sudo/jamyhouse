@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Users, BedDouble, Maximize } from "lucide-react";
+import { Users, BedDouble, Maximize, Phone } from "lucide-react";
 import type { Property } from "@/data/properties";
 
 const PropertyCard = ({ property, index }: { property: Property; index: number }) => (
@@ -45,6 +45,14 @@ const PropertyCard = ({ property, index }: { property: Property; index: number }
           <span className="text-sm text-muted-foreground">od</span>
           <span className="text-lg font-semibold text-foreground">{property.priceFrom} € / noc</span>
         </div>
+        {property.contact && (
+          <div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
+            <Phone size={14} className="text-primary" />
+            <a href={`tel:${property.contact.replace(/\s/g, '')}`} className="hover:text-foreground transition-colors" onClick={(e) => e.stopPropagation()}>
+              {property.contact}
+            </a>
+          </div>
+        )}
       </div>
     </Link>
   </motion.div>
