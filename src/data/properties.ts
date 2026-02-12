@@ -40,7 +40,7 @@ export const properties: Property[] = [
       "https://images.unsplash.com/photo-1595521624992-48a59aef95e3?w=800&q=80",
     ],
     amenities: ["WiFi", "Parkovanie", "Kuchyňa", "Krb", "Sauna", "Terasa", "Gril"],
-    contact: "0911 392 233",
+    contact: "+421 911 392 233",
   },
   {
     id: "apartman-centrum",
