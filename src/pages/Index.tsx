@@ -22,11 +22,11 @@ const Index = () => {
             className="text-center mb-12">
 
             <h2 className="text-3xl font-bold text-foreground mb-3">Jamy Resort</h2>
-            <p className="text-foreground/80 font-medium max-w-md mx-auto mb-1">
-              Celková kapacita ubytovania až 50 osôb.
-            </p>
             <p className="text-muted-foreground max-w-md mx-auto">
               Vyberte si z našej ponuky starostlivo vybraných ubytovaní.
+            </p>
+            <p className="text-foreground/80 font-medium max-w-md mx-auto mt-1">
+              Celková kapacita ubytovania až 50 osôb.
             </p>
           </motion.div>
 
