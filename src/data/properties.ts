@@ -80,6 +80,7 @@ export const properties: Property[] = [
       "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80",
     ],
     amenities: ["WiFi", "Parkovanie", "Raňajky", "Balkón", "Požičovňa bicyklov", "Pláž"],
+    contact: "+421 905 514 718",
   },
   {
     id: "chalupa-vinohrady",
