@@ -19,18 +19,18 @@ const Index = () => {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl font-bold text-foreground mb-3">Naše objekty</h2>
+            className="text-center mb-12">
+
+            <h2 className="text-3xl font-bold text-foreground mb-3">Jamy Resort</h2>
             <p className="text-muted-foreground max-w-md mx-auto">
               Vyberte si z našej ponuky starostlivo vybraných ubytovaní.
             </p>
           </motion.div>
 
           <div className="grid sm:grid-cols-2 gap-6">
-            {properties.map((p, i) => (
-              <PropertyCard key={p.id} property={p} index={i} />
-            ))}
+            {properties.map((p, i) =>
+            <PropertyCard key={p.id} property={p} index={i} />
+            )}
           </div>
         </div>
       </section>
@@ -38,8 +38,8 @@ const Index = () => {
       <AboutSection />
       <ContactSection />
       <Footer />
-    </div>
-  );
+    </div>);
+
 };
 
 export default Index;
