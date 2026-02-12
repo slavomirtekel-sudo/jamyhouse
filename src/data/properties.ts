@@ -1,5 +1,6 @@
 import chalupaGaboImg from "@/assets/chalupa-gabo.webp";
 import apartmanCentrumImg from "@/assets/apartman-centrum.webp";
+import domcekGabkoImg from "@/assets/domcek-gabko.jpg";
 
 export interface Property {
   id: string;
@@ -85,7 +86,7 @@ export const properties: Property[] = [
     bedrooms: 2,
     area: 95,
     priceFrom: 100,
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
+    image: domcekGabkoImg,
     gallery: [
       "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
       "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80",
