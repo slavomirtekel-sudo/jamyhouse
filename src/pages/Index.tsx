@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
+
 import PropertyCard from "@/components/PropertyCard";
 import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
@@ -11,11 +11,10 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <Hero />
 
       {/* Properties */}
-      <section id="objekty" className="py-20 bg-background">
-        <div className="container mx-auto px-4">
+      <section id="objekty" className="pt-28 pb-20 bg-background">
+        <div className="container mx-auto px-4 max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -28,7 +27,7 @@ const Index = () => {
             </p>
           </motion.div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 gap-6">
             {properties.map((p, i) => (
               <PropertyCard key={p.id} property={p} index={i} />
             ))}
