@@ -1,3 +1,5 @@
+import chalupaGaboImg from "@/assets/chalupa-gabo.webp";
+
 export interface Property {
   id: string;
   name: string;
@@ -63,7 +65,7 @@ export const properties: Property[] = [
     bedrooms: 1,
     area: 35,
     priceFrom: 55,
-    image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80",
+    image: chalupaGaboImg,
     gallery: [
       "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80",
       "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80",
