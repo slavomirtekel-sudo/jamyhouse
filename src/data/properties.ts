@@ -55,7 +55,7 @@ export const properties: Property[] = [
   {
     id: "penzion-jazero",
     name: "Penzión pri jazere",
-    type: "Chalupa GABO",
+    type: "Chalupa GABo",
     shortDescription: "Rodinný penzión s priamym prístupom k jazeru.",
     description:
       "Pokojný penzión na brehu jazera so súkromným mólo a pláži. Každá izba má vlastný balkón s výhľadom na vodu. Raňajky v cene, možnosť zapožičania člnov a bicyklov. Ideálne pre rodiny aj páry.",
