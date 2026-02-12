@@ -21,7 +21,7 @@ export interface Property {
 export const properties: Property[] = [
   {
     id: "horska-chata",
-    name: "Horská chata Smrek",
+    name: "Jamy House Penzión",
     type: "Jamy House",
     shortDescription: "Útulná drevená chata v lone prírody s výhľadom na hory.",
     description:
