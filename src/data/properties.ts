@@ -60,6 +60,7 @@ export const properties: Property[] = [
       "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
     ],
     amenities: ["WiFi", "Kuchyňa", "Práčka", "TV", "Klimatizácia"],
+    contact: "+421 907 218 788",
   },
   {
     id: "penzion-jazero",
