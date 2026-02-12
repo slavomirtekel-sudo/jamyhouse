@@ -100,6 +100,7 @@ export const properties: Property[] = [
       "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",
     ],
     amenities: ["WiFi", "Parkovanie", "Kuchyňa", "Záhrada", "Vírivka", "Pivnica"],
+    contact: "+421 905 514 718",
   },
   {
     id: "restauracia",
