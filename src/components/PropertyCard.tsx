@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Users, BedDouble, Maximize, Phone } from "lucide-react";
+import { Users, BedDouble, Maximize, Phone, MessageCircle } from "lucide-react";
 import type { Property } from "@/data/properties";
 
 const PropertyCard = ({ property, index }: { property: Property; index: number }) => (
@@ -50,6 +50,16 @@ const PropertyCard = ({ property, index }: { property: Property; index: number }
             <Phone size={14} className="text-primary" />
             <a href={`tel:${property.contact.replace(/\s/g, '')}`} className="hover:text-foreground transition-colors" onClick={(e) => e.stopPropagation()}>
               {property.contact}
+            </a>
+            <a
+              href={`https://wa.me/${property.contact.replace(/[\s+]/g, '')}?text=${encodeURIComponent('Dobrý deň, mám záujem o ' + property.name + '. Prosím o viac informácií.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-auto flex items-center gap-1 text-green-600 hover:text-green-500 transition-colors"
+              onClick={(e) => e.stopPropagation()}
+              title="Napísať cez WhatsApp"
+            >
+              <MessageCircle size={16} />
             </a>
           </div>
         )}
