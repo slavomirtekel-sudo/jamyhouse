@@ -55,11 +55,11 @@ const PropertyCard = ({ property, index }: { property: Property; index: number }
               href={`https://wa.me/${property.contact.replace(/[\s+]/g, '')}?text=${encodeURIComponent('Dobrý deň, mám záujem o ' + property.name + '. Prosím o viac informácií.')}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-auto flex items-center gap-1 text-green-600 hover:text-green-500 transition-colors"
+              className="ml-auto flex items-center justify-center w-9 h-9 rounded-full bg-green-500 hover:bg-green-600 text-white shadow-md hover:shadow-lg transition-all duration-200 hover:scale-110"
               onClick={(e) => e.stopPropagation()}
               title="Napísať cez WhatsApp"
             >
-              <MessageCircle size={16} />
+              <MessageCircle size={20} strokeWidth={2.5} />
             </a>
           </div>
         )}
