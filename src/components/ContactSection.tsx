@@ -2,14 +2,18 @@ import { motion } from "framer-motion";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { useLang } from "@/i18n/LanguageContext";
+import { translations } from "@/i18n/translations";
 
 const ContactSection = () => {
   const { toast } = useToast();
+  const { lang } = useLang();
+  const t = translations.contact;
   const [form, setForm] = useState({ name: "", email: "", message: "" });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast({ title: "Správa odoslaná", description: "Ďakujeme, ozveme sa vám čo najskôr." });
+    toast({ title: t.toastTitle[lang], description: t.toastDesc[lang] });
     setForm({ name: "", email: "", message: "" });
   };
 
@@ -22,10 +26,8 @@ const ContactSection = () => {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl font-bold text-foreground mb-3">Kontaktujte nás</h2>
-          <p className="text-muted-foreground max-w-md mx-auto">
-            Máte otázky? Neváhajte sa ozvať, radi vám pomôžeme.
-          </p>
+          <h2 className="text-3xl font-bold text-foreground mb-3">{t.title[lang]}</h2>
+          <p className="text-muted-foreground max-w-md mx-auto">{t.subtitle[lang]}</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
@@ -33,21 +35,21 @@ const ContactSection = () => {
             <div className="flex items-start gap-4">
               <Phone size={20} className="text-primary mt-1" />
               <div>
-                <p className="font-medium text-foreground">Telefón</p>
+                <p className="font-medium text-foreground">{t.phone[lang]}</p>
                 <p className="text-muted-foreground">+421 911 39 22 33</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
               <Mail size={20} className="text-primary mt-1" />
               <div>
-                <p className="font-medium text-foreground">Email</p>
+                <p className="font-medium text-foreground">{t.email[lang]}</p>
                 <p className="text-muted-foreground">penzionjamy@gmail.com</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
               <MapPin size={20} className="text-primary mt-1" />
               <div>
-                <p className="font-medium text-foreground">Adresa</p>
+                <p className="font-medium text-foreground">{t.address[lang]}</p>
                 <p className="text-muted-foreground">Andreja Pavču 476, 027 32 Habovka, Slovenská republika</p>
               </div>
             </div>
@@ -56,7 +58,7 @@ const ContactSection = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <input
               type="text"
-              placeholder="Vaše meno"
+              placeholder={t.namePlaceholder[lang]}
               required
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -64,14 +66,14 @@ const ContactSection = () => {
             />
             <input
               type="email"
-              placeholder="Váš email"
+              placeholder={t.emailPlaceholder[lang]}
               required
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
             />
             <textarea
-              placeholder="Vaša správa"
+              placeholder={t.messagePlaceholder[lang]}
               required
               rows={4}
               value={form.message}
@@ -82,7 +84,7 @@ const ContactSection = () => {
               type="submit"
               className="w-full py-3 rounded-lg bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity"
             >
-              Odoslať správu
+              {t.submit[lang]}
             </button>
           </form>
         </div>
