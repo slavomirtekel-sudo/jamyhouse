@@ -41,7 +41,7 @@ const ContactSection = () => {
               <Mail size={20} className="text-primary mt-1" />
               <div>
                 <p className="font-medium text-foreground">Email</p>
-                <p className="text-muted-foreground">info@ubytovanie.sk</p>
+                <p className="text-muted-foreground">penzionjamy@gmail.com</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
