@@ -48,7 +48,7 @@ const ContactSection = () => {
               <MapPin size={20} className="text-primary mt-1" />
               <div>
                 <p className="font-medium text-foreground">Adresa</p>
-                <p className="text-muted-foreground">Hlavná 123, 811 01 Bratislava</p>
+                <p className="text-muted-foreground">Andreja Pavču 476, 027 32 Habovka, Slovenská republika</p>
               </div>
             </div>
           </div>
