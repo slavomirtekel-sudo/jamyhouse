@@ -1,7 +1,12 @@
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
+import { useLang } from "@/i18n/LanguageContext";
+import { translations } from "@/i18n/translations";
 
 const Hero = () => {
+  const { lang } = useLang();
+  const t = translations.hero;
+
   const scrollToProperties = () => {
     const el = document.getElementById("objekty");
     if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -25,9 +30,9 @@ const Hero = () => {
           transition={{ duration: 0.8 }}
           className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight"
         >
-          Objavte ideálne
+          {t.title1[lang]}
           <br />
-          ubytovanie pre vás
+          {t.title2[lang]}
         </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -35,7 +40,7 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="text-lg md:text-xl text-white/80 mb-10"
         >
-          Chaty, apartmány a penzióny na tých najkrajších miestach Slovenska.
+          {t.subtitle[lang]}
         </motion.p>
         <motion.button
           initial={{ opacity: 0 }}

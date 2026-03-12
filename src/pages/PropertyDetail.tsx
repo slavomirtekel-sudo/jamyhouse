@@ -5,24 +5,33 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { useLang } from "@/i18n/LanguageContext";
+import { translations } from "@/i18n/translations";
 
 const PropertyDetail = () => {
   const { id } = useParams();
   const property = properties.find((p) => p.id === id);
   const [activeImg, setActiveImg] = useState(0);
+  const { lang } = useLang();
+  const t = translations.property;
 
   if (!property) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-foreground mb-4">Objekt sa nenašiel</h1>
+          <h1 className="text-2xl font-bold text-foreground mb-4">{t.notFound[lang]}</h1>
           <Link to="/" className="text-primary hover:underline">
-            Späť na hlavnú stránku
+            {t.backHome[lang]}
           </Link>
         </div>
       </div>
     );
   }
+
+  const pt = translations.properties[property.id as keyof typeof translations.properties];
+  const name = pt?.name[lang] ?? property.name;
+  const type = pt?.type[lang] ?? property.type;
+  const description = pt?.description[lang] ?? property.description;
 
   return (
     <div className="min-h-screen bg-background">
@@ -33,7 +42,7 @@ const PropertyDetail = () => {
             to="/"
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6"
           >
-            <ArrowLeft size={16} /> Späť na prehľad
+            <ArrowLeft size={16} /> {t.back[lang]}
           </Link>
 
           <motion.div
@@ -45,7 +54,7 @@ const PropertyDetail = () => {
             <div className="rounded-lg overflow-hidden mb-4">
               <img
                 src={property.gallery[activeImg]}
-                alt={property.name}
+                alt={name}
                 className="w-full aspect-[16/9] object-cover"
               />
             </div>
@@ -60,7 +69,7 @@ const PropertyDetail = () => {
                 >
                   <img
                     src={img}
-                    alt={`${property.name} ${i + 1}`}
+                    alt={`${name} ${i + 1}`}
                     className="w-20 h-14 object-cover"
                   />
                 </button>
@@ -71,46 +80,47 @@ const PropertyDetail = () => {
             <div className="grid md:grid-cols-3 gap-8">
               <div className="md:col-span-2">
                 <span className="text-xs font-medium text-primary uppercase tracking-wider">
-                  {property.type}
+                  {type}
                 </span>
-                <h1 className="text-3xl font-bold text-foreground mt-1 mb-4">{property.name}</h1>
-                <p className="text-muted-foreground leading-relaxed mb-6">
-                  {property.description}
-                </p>
+                <h1 className="text-3xl font-bold text-foreground mt-1 mb-4">{name}</h1>
+                <p className="text-muted-foreground leading-relaxed mb-6">{description}</p>
 
-                <h3 className="text-lg font-semibold text-foreground mb-3">Vybavenie</h3>
+                <h3 className="text-lg font-semibold text-foreground mb-3">{t.equipment[lang]}</h3>
                 <div className="grid grid-cols-2 gap-2">
-                  {property.amenities.map((a) => (
-                    <div key={a} className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <Check size={14} className="text-primary" /> {a}
-                    </div>
-                  ))}
+                  {property.amenities.map((a) => {
+                    const amenityT = translations.amenities[a as keyof typeof translations.amenities];
+                    return (
+                      <div key={a} className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <Check size={14} className="text-primary" /> {amenityT?.[lang] ?? a}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 
               <div className="bg-card border border-border rounded-lg p-6 h-fit">
                 <div className="text-center mb-6">
-                  <p className="text-sm text-muted-foreground">Cena od</p>
+                  <p className="text-sm text-muted-foreground">{t.priceFrom[lang]}</p>
                   <p className="text-3xl font-bold text-foreground">{property.priceFrom} €</p>
-                  <p className="text-sm text-muted-foreground">za noc</p>
+                  <p className="text-sm text-muted-foreground">{t.night[lang]}</p>
                 </div>
 
                 <div className="space-y-3 text-sm">
                   <div className="flex items-center justify-between text-muted-foreground">
                     <span className="flex items-center gap-2">
-                      <Users size={16} /> Kapacita
+                      <Users size={16} /> {t.capacity[lang]}
                     </span>
-                    <span className="font-medium text-foreground">{property.capacity} osôb</span>
+                    <span className="font-medium text-foreground">{property.capacity} {t.persons[lang]}</span>
                   </div>
                   <div className="flex items-center justify-between text-muted-foreground">
                     <span className="flex items-center gap-2">
-                      <BedDouble size={16} /> Spálne
+                      <BedDouble size={16} /> {t.bedrooms[lang]}
                     </span>
                     <span className="font-medium text-foreground">{property.bedrooms}</span>
                   </div>
                   <div className="flex items-center justify-between text-muted-foreground">
                     <span className="flex items-center gap-2">
-                      <Maximize size={16} /> Rozloha
+                      <Maximize size={16} /> {t.area[lang]}
                     </span>
                     <span className="font-medium text-foreground">{property.area} m²</span>
                   </div>
@@ -120,7 +130,7 @@ const PropertyDetail = () => {
                   href="#kontakt"
                   className="block mt-6 py-3 text-center rounded-lg bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity"
                 >
-                  Kontaktovať
+                  {t.contactBtn[lang]}
                 </a>
               </div>
             </div>
