@@ -34,7 +34,7 @@ const ContactSection = () => {
               <Phone size={20} className="text-primary mt-1" />
               <div>
                 <p className="font-medium text-foreground">Telefón</p>
-                <p className="text-muted-foreground">+421 900 123 456</p>
+                <p className="text-muted-foreground">+421 911 39 22 33</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
