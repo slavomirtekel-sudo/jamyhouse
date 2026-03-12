@@ -89,26 +89,19 @@ const Navbar = () => {
           </ul>
           {/* Mobile language switcher */}
           <div className="flex items-center gap-1 border border-border rounded-full p-0.5 mt-3 w-fit">
-            <button
-              onClick={() => { setLang("sk"); setOpen(false); }}
-              className={`px-2.5 py-1 text-xs font-medium rounded-full transition-colors ${
-                lang === "sk"
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              SK
-            </button>
-            <button
-              onClick={() => { setLang("pl"); setOpen(false); }}
-              className={`px-2.5 py-1 text-xs font-medium rounded-full transition-colors ${
-                lang === "pl"
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              PL
-            </button>
+            {(["sk", "pl", "en"] as const).map((l) => (
+              <button
+                key={l}
+                onClick={() => { setLang(l); setOpen(false); }}
+                className={`px-2.5 py-1 text-xs font-medium rounded-full transition-colors ${
+                  lang === l
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {l.toUpperCase()}
+              </button>
+            ))}
           </div>
         </div>
       )}
