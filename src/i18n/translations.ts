@@ -74,7 +74,7 @@ export const translations = {
     from: { sk: "od", pl: "od", en: "from" },
     perNight: { sk: "/ noc", pl: "/ noc", en: "/ night" },
     priceFrom: { sk: "Cena od", pl: "Cena od", en: "Price from" },
-    night: { sk: "za noc", pl: "za noc", en: "per night" },
+    night: { sk: "objekt/za noc", pl: "za noc", en: "per night" },
     equipment: { sk: "Vybavenie", pl: "Wyposażenie", en: "Amenities" },
     capacity: { sk: "Kapacita", pl: "Pojemność", en: "Capacity" },
     persons: { sk: "osôb", pl: "osób", en: "persons" },
@@ -128,7 +128,7 @@ export const translations = {
         en: "Family guesthouse with direct access to the lake.",
       },
       description: {
-        sk: "Nachádza sa v Habovke v okrese Tvrdošín, v Žilinskom kraji.",
+        sk: "Chalupa Gabo sa nachádza na okraji obce Habovka. 2 chaty ubytujú 20 osôb v 8 spálňach (5 kúpeľní, 5x WC). Ubytovanie je k dispozícii len pre Vás. Pobyt so psom je povolený za poplatok. Vonku sa nachádza altánok, kotlík, terasa, záhradná hojdačka, gril, ohnisko a vonkajšie posedenie. Ubytovanie je vhodné pre rodiny s deťmi, k dispozícii je hračky, detská postieľka, detská stolička a trampolína. Pozemok je oplotený. Parkovanie je možné pre 5 áut pri objekte.\nUbytovanie Gabo sa nachádza na Orave, v nádhernom prostredí Západných Tatier - Roháčov.\nNachádzame sa v Habovke v okrese Tvrdošín, v Žilinskom kraji.\n\n\nPonúkame ubytovanie v 2 samostatných objektoch s veľkou záhradou a uzavretým parkoviskom. K dispozícii je trampolína,stolný tenis, sauna v prírode, altánok. V chalupe sa nachádzajú v podkroví 2 apartmány s kuchynským kútom, kúpeľňou a televízorom. Na prízemí sú 2 izby, jedáleň, kuchyňa, 2 sociálne zariadenia a televízor. V samostatnom domčeku sú 3 izby, televízor, kuchynka a sociálne zariadenie.",
         pl: "Spokojny pensjonat nad brzegiem jeziora z prywatnym molo i plażą. Każdy pokój ma własny balkon z widokiem na wodę. Śniadanie v cenie, możliwość wypożyczenia łódek i rowerów. Idealny dla rodzin i par.",
         en: "Peaceful guesthouse on the lakeshore with a private pier and beach. Each room has its own balcony with a water view. Breakfast included, boat and bicycle rental available. Ideal for families and couples.",
       },
