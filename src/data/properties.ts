@@ -1,4 +1,5 @@
 import chalupaGaboImg from "@/assets/chalupa-gabo-2.jpg";
+import penzionJazeroMainImg from "@/assets/penzion-jazero-main.jpg";
 import apartmanCentrumImg from "@/assets/apartman-centrum.webp";
 import domcekGabkoImg from "@/assets/domcek-gabko.jpg";
 import jamyHouseImg from "@/assets/jamy-house.jpg";
@@ -73,9 +74,9 @@ export const properties: Property[] = [
     bedrooms: 1,
     area: 35,
     priceFrom: 55,
-    image: chalupaGaboImg,
+    image: penzionJazeroMainImg,
     gallery: [
-      "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80",
+      penzionJazeroMainImg,
       "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80",
       "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80",
     ],
