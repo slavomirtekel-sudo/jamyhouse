@@ -66,11 +66,11 @@ export const properties: Property[] = [
   },
   {
     id: "penzion-jazero",
-    name: "Penzión pri jazere",
-    type: "Chalupa GABo",
+    name: "Chalupa GABO",
+    type: "Chalupa GABO",
     shortDescription: "Rodinný penzión s priamym prístupom k jazeru.",
     description:
-      "Pokojný penzión na brehu jazera so súkromným mólo a pláži. Každá izba má vlastný balkón s výhľadom na vodu. Raňajky v cene, možnosť zapožičania člnov a bicyklov. Ideálne pre rodiny aj páry.",
+      "Nachádza sa v Habovke v okrese Tvrdošín, v Žilinskom kraji.",
     capacity: 2,
     bedrooms: 1,
     area: 35,

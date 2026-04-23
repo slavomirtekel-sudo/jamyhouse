@@ -120,16 +120,16 @@ export const translations = {
       },
     },
     "penzion-jazero": {
-      name: { sk: "Penzión pri jazere", pl: "Pensjonat nad jeziorem", en: "Lakeside Guesthouse" },
-      type: { sk: "Chalupa GABo", pl: "Chata GABo", en: "Cottage GABo" },
+      name: { sk: "Chalupa GABO", pl: "Pensjonat nad jeziorem", en: "Lakeside Guesthouse" },
+      type: { sk: "Chalupa GABO", pl: "Chata GABO", en: "Cottage GABO" },
       shortDescription: {
         sk: "Rodinný penzión s priamym prístupom k jazeru.",
         pl: "Rodzinny pensjonat z bezpośrednim dostępem do jeziora.",
         en: "Family guesthouse with direct access to the lake.",
       },
       description: {
-        sk: "Pokojný penzión na brehu jazera so súkromným mólo a pláži. Každá izba má vlastný balkón s výhľadom na vodu. Raňajky v cene, možnosť zapožičania člnov a bicyklov. Ideálne pre rodiny aj páry.",
-        pl: "Spokojny pensjonat nad brzegiem jeziora z prywatnym molo i plażą. Każdy pokój ma własny balkon z widokiem na wodę. Śniadanie w cenie, możliwość wypożyczenia łódek i rowerów. Idealny dla rodzin i par.",
+        sk: "Nachádza sa v Habovke v okrese Tvrdošín, v Žilinskom kraji.",
+        pl: "Spokojny pensjonat nad brzegiem jeziora z prywatnym molo i plażą. Każdy pokój ma własny balkon z widokiem na wodę. Śniadanie v cenie, możliwość wypożyczenia łódek i rowerów. Idealny dla rodzin i par.",
         en: "Peaceful guesthouse on the lakeshore with a private pier and beach. Each room has its own balcony with a water view. Breakfast included, boat and bicycle rental available. Ideal for families and couples.",
       },
     },
