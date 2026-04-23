@@ -1,5 +1,6 @@
 import chalupaGaboImg from "@/assets/chalupa-gabo-2.jpg";
 import penzionJazeroMainImg from "@/assets/penzion-jazero-main.jpg";
+import penzionJazeroInterierImg from "@/assets/penzion-jazero-interier.jpg";
 import apartmanCentrumImg from "@/assets/apartman-centrum.webp";
 import domcekGabkoImg from "@/assets/domcek-gabko.jpg";
 import jamyHouseImg from "@/assets/jamy-house.jpg";
@@ -77,7 +78,7 @@ export const properties: Property[] = [
     image: penzionJazeroMainImg,
     gallery: [
       penzionJazeroMainImg,
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80",
+      penzionJazeroInterierImg,
       "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80",
     ],
     amenities: ["WiFi", "Parkovanie", "Raňajky", "Balkón", "Požičovňa bicyklov", "Pláž"],
