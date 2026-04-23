@@ -70,11 +70,11 @@ export const properties: Property[] = [
     type: "Chalupa GABO",
     shortDescription: "Rodinný penzión s priamym prístupom k jazeru.",
     description:
-      "Nachádza sa v Habovke v okrese Tvrdošín, v Žilinskom kraji.",
-    capacity: 2,
-    bedrooms: 1,
-    area: 35,
-    priceFrom: 55,
+      "Chalupa Gabo sa nachádza na okraji obce Habovka. 2 chaty ubytujú 20 osôb v 8 spálňach (5 kúpeľní, 5x WC). Ubytovanie je k dispozícii len pre Vás. Pobyt so psom je povolený za poplatok. Vonku sa nachádza altánok, kotlík, terasa, záhradná hojdačka, gril, ohnisko a vonkajšie posedenie. Ubytovanie je vhodné pre rodiny s deťmi, k dispozícii je hračky, detská postieľka, detská stolička a trampolína. Pozemok je oplotený. Parkovanie je možné pre 5 áut pri objekte.\nUbytovanie Gabo sa nachádza na Orave, v nádhernom prostredí Západných Tatier - Roháčov.\nNachádzame sa v Habovke v okrese Tvrdošín, v Žilinskom kraji.\n\n\nPonúkame ubytovanie v 2 samostatných objektoch s veľkou záhradou a uzavretým parkoviskom. K dispozícii je trampolína,stolný tenis, sauna v prírode, altánok. V chalupe sa nachádzajú v podkroví 2 apartmány s kuchynským kútom, kúpeľňou a televízorom. Na prízemí sú 2 izby, jedáleň, kuchyňa, 2 sociálne zariadenia a televízor. V samostatnom domčeku sú 3 izby, televízor, kuchynka a sociálne zariadenie.",
+    capacity: 15,
+    bedrooms: 6,
+    area: 300,
+    priceFrom: 250,
     image: penzionJazeroMainImg,
     gallery: [
       penzionJazeroMainImg,
