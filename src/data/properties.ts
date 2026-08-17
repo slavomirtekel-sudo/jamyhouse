@@ -32,7 +32,7 @@ export const properties: Property[] = [
     description:
       "Tradičná horská chata s moderným interiérom, obklopená ihličnatými lesmi. Ideálne miesto na relax, turistiku aj lyžovanie. K dispozícii je plne vybavená kuchyňa, krb, sauna a veľká terasa s grilovacím kútikom.",
     capacity: 16,
-    bedrooms: 3,
+    bedrooms: 5,
     area: 120,
     priceFrom: 120,
     image: jamyHouseImg,
