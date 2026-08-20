@@ -21,11 +21,9 @@ const PropertyCard = ({ property, index }: { property: Property; index: number }
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
+      className="group bg-card rounded-lg overflow-hidden border border-border hover:shadow-lg transition-shadow"
     >
-      <Link
-        to={`/objekt/${property.id}`}
-        className="group block bg-card rounded-lg overflow-hidden border border-border hover:shadow-lg transition-shadow"
-      >
+      <Link to={`/objekt/${property.id}`} className="block">
         <div className="aspect-[4/3] overflow-hidden">
           <img
             src={property.image}
@@ -34,7 +32,7 @@ const PropertyCard = ({ property, index }: { property: Property; index: number }
             loading="lazy"
           />
         </div>
-        <div className="p-5">
+        <div className="p-5 pb-0">
           <span className="text-xs font-medium text-primary uppercase tracking-wider">
             {type}
           </span>
@@ -57,30 +55,28 @@ const PropertyCard = ({ property, index }: { property: Property; index: number }
               {property.priceFrom} € {t.perNight[lang]}
             </span>
           </div>
-          {property.contact && (
-            <div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-              <Phone size={14} className="text-primary" />
-              <a
-                href={`tel:${property.contact.replace(/\s/g, "")}`}
-                className="hover:text-foreground transition-colors"
-                onClick={(e) => e.stopPropagation()}
-              >
-                {property.contact}
-              </a>
-              <a
-                href={`https://wa.me/${property.contact.replace(/[\s+]/g, "")}?text=${encodeURIComponent(whatsappMsg)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ml-auto flex items-center justify-center w-9 h-9 rounded-full bg-green-500 hover:bg-green-600 text-white shadow-md hover:shadow-lg transition-all duration-200 hover:scale-110"
-                onClick={(e) => e.stopPropagation()}
-                title="WhatsApp"
-              >
-                <MessageCircle size={20} strokeWidth={2.5} />
-              </a>
-            </div>
-          )}
         </div>
       </Link>
+      {property.contact && (
+        <div className="px-5 pb-5 mt-3 flex items-center gap-2 text-sm text-muted-foreground">
+          <Phone size={14} className="text-primary" />
+          <a
+            href={`tel:${property.contact.replace(/\s/g, "")}`}
+            className="hover:text-foreground transition-colors"
+          >
+            {property.contact}
+          </a>
+          <a
+            href={`https://wa.me/${property.contact.replace(/[\s+]/g, "")}?text=${encodeURIComponent(whatsappMsg)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-auto flex items-center justify-center w-9 h-9 rounded-full bg-green-500 hover:bg-green-600 text-white shadow-md hover:shadow-lg transition-all duration-200 hover:scale-110"
+            title="WhatsApp"
+          >
+            <MessageCircle size={20} strokeWidth={2.5} />
+          </a>
+        </div>
+      )}
     </motion.div>
   );
 };
