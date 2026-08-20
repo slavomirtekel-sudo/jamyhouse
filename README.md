@@ -1,73 +1,58 @@
-# Welcome to your Lovable project
+# Jamy House — web
 
-## Project info
+Zdrojový kód webu **[www.jamy.sk](https://www.jamy.sk)** — ubytovanie Jamy House
+(penzión, apartmán, chalupy), reštaurácia a wellness.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+Toto je jediný zdroj pravdy pre tento web. Repozitár `jamy-web` je archív a
+neobsahuje žiadny kód.
 
-## How can I edit this code?
+## Technológie
 
-There are several ways of editing your application.
+Vite · React 18 · TypeScript · Tailwind CSS · shadcn/ui · React Router · Vitest
 
-**Use Lovable**
+## Spustenie lokálne
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Potrebuješ Node.js 20+.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+git clone https://github.com/slavomirtekel-sudo/jamyhouse
+cd jamyhouse
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Dev server beží na **http://localhost:8080**.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Príkazy
 
-**Use GitHub Codespaces**
+| Príkaz | Čo robí |
+|---|---|
+| `npm run dev` | Vývojový server s hot reloadom |
+| `npm run build` | Produkčný build do `dist/` |
+| `npm run preview` | Lokálne zobrazenie produkčného buildu |
+| `npm run lint` | ESLint |
+| `npm test` | Testy (Vitest) |
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Štruktúra
 
-## What technologies are used for this project?
+```
+src/
+  data/properties.ts     ← ubytovacie objekty (názvy, ceny, kapacity, vybavenie)
+  i18n/translations.ts   ← texty webu (SK / PL / EN)
+  components/            ← Hero, Navbar, PropertyCard, AboutSection,
+                            ContactSection, Footer + shadcn/ui v components/ui
+  pages/                 ← Index, PropertyDetail, NotFound
+  assets/                ← fotky objektov
+public/                  ← favicon, og-image.jpg, robots.txt
+```
 
-This project is built with:
+**Najčastejšie úpravy:** obsah objektov sa mení v `src/data/properties.ts`,
+texty a preklady v `src/i18n/translations.ts`.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Nasadenie
 
-## How can I deploy this project?
+Produkčný build (`npm run build`) vytvorí statické súbory v `dist/`, ktoré sa
+dajú hostovať kdekoľvek (Netlify, Vercel, GitHub Pages, vlastný hosting).
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+> **Pozn.:** Projekt bol pôvodne založený cez Lovable, ktorý sa už nepoužíva.
+> Automatický deploy zatiaľ nie je v repozitári nastavený — treba ho doplniť.
