@@ -1,0 +1,52 @@
+# Jamy House – konfigurácia pre Apache hosting (Websupport)
+
+# --- Podstránky Reactu ---------------------------------------------------
+# Web je jednostránková aplikácia: existuje len index.html a o adresách typu
+# /objekt/chalupa-gabo rozhoduje až JavaScript v prehliadači. Bez tohto
+# pravidla by hosting pri priamom otvorení takej adresy alebo po obnovení
+# stránky (F5) vrátil 404. Preto všetko, čo nie je reálny súbor, obslúži
+# index.html.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# --- Kompresia -----------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# --- Cache ---------------------------------------------------------------
+# Súbory v /assets/ majú v názve hash, ktorý sa pri každej zmene mení,
+# takže sa dajú cachovať natrvalo. index.html sa naopak cachovať nesmie,
+# inak by návštevníkom ostala stará verzia webu.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+</IfModule>
+
+<FilesMatch "\.(html)$">
+  Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
+
+# --- Bezpečnostné hlavičky ----------------------------------------------
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+ErrorDocument 404 /index.html

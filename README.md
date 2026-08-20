@@ -51,8 +51,31 @@ texty a preklady v `src/i18n/translations.ts`.
 
 ## Nasadenie
 
-Produkčný build (`npm run build`) vytvorí statické súbory v `dist/`, ktoré sa
-dajú hostovať kdekoľvek (Netlify, Vercel, GitHub Pages, vlastný hosting).
+Web beží na hostingu **Websupport**. Nasadzuje sa automaticky: po každej
+zmene v vetve `main` sa cez GitHub Actions spustia testy, web sa zbuilduje
+a výsledok z `dist/` sa nahrá na hosting cez FTPS.
 
-> **Pozn.:** Projekt bol pôvodne založený cez Lovable, ktorý sa už nepoužíva.
-> Automatický deploy zatiaľ nie je v repozitári nastavený — treba ho doplniť.
+Workflow: `.github/workflows/deploy.yml`. Dá sa spustiť aj ručne v záložke
+**Actions** tlačidlom *Run workflow*.
+
+### Čo treba nastaviť na GitHube (jednorazovo)
+
+V *Settings → Secrets and variables → Actions* pridaj tri **secrets**
+s prístupovými údajmi k FTP z Websupportu:
+
+| Secret | Hodnota |
+|---|---|
+| `FTP_SERVER` | FTP server, napr. `ftp.jamy.sk` |
+| `FTP_USERNAME` | FTP prihlasovacie meno |
+| `FTP_PASSWORD` | FTP heslo |
+
+Ak sa web na hostingu nenachádza v priečinku `/web/`, pridaj v tej istej
+sekcii ešte **variable** `FTP_SERVER_DIR` so správnou cestou.
+
+### Podstránky a `.htaccess`
+
+Súbor `public/.htaccess` je pre funkčnosť webu nutný. Web je jednostránková
+aplikácia — adresy ako `/objekt/chalupa-gabo` neexistujú ako súbory a
+rozhoduje o nich až JavaScript. Bez tohto súboru by hosting pri priamom
+otvorení takej adresy alebo po obnovení stránky (F5) vrátil chybu 404.
+Rieši aj kompresiu a cachovanie. Nemazať.

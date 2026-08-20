@@ -1,0 +1,59 @@
+name: Nasadenie na Websupport
+
+# Spustí sa po každej zmene v main, prípadne ručne cez tlačidlo
+# "Run workflow" v záložke Actions na GitHube.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Zbuildovať a nahrať na hosting
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Stiahnuť kód
+        uses: actions/checkout@v4
+
+      - name: Nastaviť Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Nainštalovať závislosti
+        run: npm ci
+
+      - name: Testy
+        run: npm test
+
+      - name: Zbuildovať web
+        run: npm run build
+
+      # Poistka: keby build zlyhal potichu, radšej nenahrávame prázdny
+      # priečinok a neprepíšeme tak funkčný web.
+      - name: Skontrolovať výsledok buildu
+        run: |
+          test -f dist/index.html || { echo "Chýba dist/index.html – build zlyhal"; exit 1; }
+          test -f dist/.htaccess || { echo "Chýba dist/.htaccess – podstránky by nefungovali"; exit 1; }
+          echo "Build v poriadku:"
+          du -sh dist
+
+      - name: Nahrať na Websupport cez FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ vars.FTP_SERVER_DIR || '/web/' }}
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
