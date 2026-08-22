@@ -53,6 +53,4 @@ texty a preklady v `src/i18n/translations.ts`.
 
 Produkčný build (`npm run build`) vytvorí statické súbory v `dist/`, ktoré sa
 dajú hostovať kdekoľvek (Netlify, Vercel, GitHub Pages, vlastný hosting).
-
-> **Pozn.:** Projekt bol pôvodne založený cez Lovable, ktorý sa už nepoužíva.
-> Automatický deploy zatiaľ nie je v repozitári nastavený — treba ho doplniť.
+Automatický deploy zatiaľ nie je v repozitári nastavený — treba ho doplniť.
