@@ -1,18 +1,18 @@
 name: Nahrať nový web na jamy.sk
 
 # Nahrá priečinok docs/ (nový vzhľad + ukážka admina) na hosting
-# Websupport cez FTPS. Spúšťa sa IBA ručne, tlačidlom "Run workflow".
+# Websupport cez FTPS. Spustí sa po zmene v docs/ alebo ručne.
 on:
+  push:
+    branches: [claude/jamy-sk-page-update-307lda]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/nasadit-na-jamy-sk.yml'
   workflow_dispatch:
-    inputs:
-      cielovy_priecinok:
-        description: 'Kam na hostingu nahrať (/web/novy/ = skúšobná podstránka, /web/ = hlavná stránka)'
-        required: true
-        default: '/web/novy/'
-        type: choice
-        options:
-          - '/web/novy/'
-          - '/web/'
+
+env:
+  # /web/novy/ = skuska na www.jamy.sk/novy/ , /web/ = hlavna stranka
+  CIEL: '/web/novy/'
 
 concurrency:
   group: jamy-sk-ftp
@@ -47,7 +47,7 @@ jobs:
         run: |
           test -f docs/index.html || { echo "Chýba docs/index.html"; exit 1; }
           test -f docs/admin/index.html || { echo "Chýba docs/admin/index.html"; exit 1; }
-          echo "Nahrávam do: ${{ inputs.cielovy_priecinok }}"
+          echo "Nahrávam do: ${{ env.CIEL }}"
           du -sh docs
 
       - name: Nahrať na Websupport
@@ -58,7 +58,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./docs/
-          server-dir: ${{ inputs.cielovy_priecinok }}
+          server-dir: ${{ env.CIEL }}
           dangerous-clean-slate: false
           exclude: |
             **/.git*
