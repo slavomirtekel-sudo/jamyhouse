@@ -7,12 +7,11 @@ on:
     branches: [claude/jamy-sk-page-update-307lda]
     paths:
       - 'docs/**'
-      - '.github/workflows/nasadit-na-jamy-sk.yml'
   workflow_dispatch:
 
 env:
-  # /web/novy/ = skuska na www.jamy.sk/novy/ , /web/ = hlavna stranka
-  CIEL: '/web/novy/'
+  # /web/ = hlavna stranka www.jamy.sk , /web/novy/ = skusobna podstranka
+  CIEL: '/web/'
 
 concurrency:
   group: jamy-sk-ftp
