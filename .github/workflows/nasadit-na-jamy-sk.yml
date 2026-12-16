@@ -1,6 +1,6 @@
 name: Nahrať nový web na jamy.sk
 
-# Nahrá priečinok docs/ (nový vzhľad + ukážka admina) na hosting
+# Nahrá priečinok docs/ (nový web + správcovské rozhranie) na hosting
 # Websupport cez FTPS. Spustí sa po zmene v docs/ alebo ručne.
 on:
   push:
@@ -45,7 +45,7 @@ jobs:
       - name: Skontrolovať, že web nie je prázdny
         run: |
           test -f docs/index.html || { echo "Chýba docs/index.html"; exit 1; }
-          test -f docs/admin/index.html || { echo "Chýba docs/admin/index.html"; exit 1; }
+          test -f docs/sprava/index.html || { echo "Chýba docs/sprava/index.html"; exit 1; }
           echo "Nahrávam do: ${{ env.CIEL }}"
           du -sh docs
 
