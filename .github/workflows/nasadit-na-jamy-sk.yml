@@ -1,0 +1,65 @@
+name: Nahrať nový web na jamy.sk
+
+# Nahrá priečinok docs/ (nový vzhľad + ukážka admina) na hosting
+# Websupport cez FTPS. Spúšťa sa IBA ručne, tlačidlom "Run workflow".
+on:
+  workflow_dispatch:
+    inputs:
+      cielovy_priecinok:
+        description: 'Kam na hostingu nahrať (/web/novy/ = skúšobná podstránka, /web/ = hlavná stránka)'
+        required: true
+        default: '/web/novy/'
+        type: choice
+        options:
+          - '/web/novy/'
+          - '/web/'
+
+concurrency:
+  group: jamy-sk-ftp
+  cancel-in-progress: false
+
+jobs:
+  nahrat:
+    name: Nahrať cez FTP
+    runs-on: ubuntu-latest
+    steps:
+      - name: Stiahnuť kód
+        uses: actions/checkout@v4
+
+      - name: Skontrolovať prístupové údaje
+        env:
+          S: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.FTP_USERNAME }}
+          P: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          chyba=0
+          [ -n "$S" ] || { echo "Chýba secret FTP_SERVER";   chyba=1; }
+          [ -n "$U" ] || { echo "Chýba secret FTP_USERNAME"; chyba=1; }
+          [ -n "$P" ] || { echo "Chýba secret FTP_PASSWORD"; chyba=1; }
+          if [ "$chyba" = "1" ]; then
+            echo "---"
+            echo "Pridajte ich v Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          echo "Prístupové údaje sú nastavené."
+
+      - name: Skontrolovať, že web nie je prázdny
+        run: |
+          test -f docs/index.html || { echo "Chýba docs/index.html"; exit 1; }
+          test -f docs/admin/index.html || { echo "Chýba docs/admin/index.html"; exit 1; }
+          echo "Nahrávam do: ${{ inputs.cielovy_priecinok }}"
+          du -sh docs
+
+      - name: Nahrať na Websupport
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./docs/
+          server-dir: ${{ inputs.cielovy_priecinok }}
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
