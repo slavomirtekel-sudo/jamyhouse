@@ -1,0 +1,50 @@
+name: Nový web na GitHub Pages
+
+# Nahrá priečinok docs/ (nový vzhľad jamy.sk + ukážka admina) na
+# bezplatnú adresu GitHub Pages. Živej stránky www.jamy.sk sa to netýka.
+on:
+  push:
+    branches: [claude/jamy-sk-page-update-307lda]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/novy-web.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  nasadit:
+    name: Nahrať na GitHub Pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.nasadenie.outputs.page_url }}
+    steps:
+      - name: Stiahnuť kód
+        uses: actions/checkout@v4
+
+      - name: Zapnúť GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Skontrolovať, že web nie je prázdny
+        run: |
+          test -f docs/index.html || { echo "Chýba docs/index.html"; exit 1; }
+          echo "Veľkosť webu:"; du -sh docs
+
+      - name: Zabaliť priečinok docs
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./docs
+
+      - name: Nasadiť
+        id: nasadenie
+        uses: actions/deploy-pages@v4
