@@ -60,7 +60,10 @@
                         pl: 'Otworzy się spacer po okolicy w Google Maps.',
                         en: 'Opens a street-level tour of the surroundings in Google Maps.' },
     'foto360':        { sk: '360° fotka',       pl: 'Zdjęcie 360°',  en: '360° photo' },
-    'bodov':          { sk: 'bodov',           pl: 'punktów',       en: 'points' }
+    'bodov':          { sk: 'bodov',           pl: 'punktów',       en: 'points' },
+    'od':             { sk: 'od',              pl: 'od',            en: 'from' },
+    'spalne':         { sk: 'spálne',          pl: 'sypialnie',     en: 'bedrooms' },
+    'zanoc':          { sk: 'objekt / noc',    pl: 'obiekt / noc',  en: 'per night' }
   };
   var MESIACE = {
     sk: ['Január','Február','Marec','Apríl','Máj','Jún','Júl','August','September','Október','November','December'],
@@ -265,6 +268,9 @@
       var v = UDAJE[el.dataset.db];
       if (v === undefined || v === null) return;
       el.textContent = typeof v === 'object' ? text(v) : v;
+    });
+    document.querySelectorAll('[data-cena]').forEach(function (el) {
+      if (UDAJE.price_from) el.textContent = t('od') + ' ' + UDAJE.price_from + ' €';
     });
     vyplnWhatsApp(text(UDAJE.name), UDAJE.contact);
   }

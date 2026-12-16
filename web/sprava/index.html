@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="sk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,sans-serif}
+img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Správa Jamy House</title>
+<meta name="claude:search" content="Ukážka správcovského rozhrania pre ubytovanie Jamy House v Habovke. Prepínaním roly vidno, čo smie vlastník a čo správca jedného objektu: zoznam objektov, úprava údajov a textov v troch jazykoch, fotky, pôdorysy, kalendáre z Booking.com a Airbnb, vybavenie a priradenie správcov. Vyzerá ako prehľadný administračný panel s bočným menu. Alternatívne názvy: admin panel jamy.sk, správa objektov, rezervačná administrácia.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap">
+
+<style>
+/* Rozloženie: horná lišta s prepínačom roly, vľavo zoznam sekcií, vpravo pracovná plocha so záložkami. */
+:root{
+  --bg:#F7F6F2; --panel:#FFFFFF; --panel-2:#F1EFE9; --line:#E2DFD7; --line-2:#CFCBC1;
+  --ink:#1A1A1C; --ink-2:#55554F; --ink-3:#86857D;
+  --accent:#8A6A3B; --accent-soft:#F2EADC;
+  --ok:#2F6B4F; --ok-soft:#E3F0E8;
+  --warn:#9A5B22; --warn-soft:#FBEBDC;
+  --stop:#A33A2E; --stop-soft:#FAE6E3;
+  --display:'Jost',Futura,'Century Gothic',system-ui,sans-serif;
+  --body:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --gl:max(16px,env(safe-area-inset-left,0px));
+  --gr:max(16px,env(safe-area-inset-right,0px));
+  --r:7px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141517; --panel:#1C1E21; --panel-2:#232528; --line:#31343A; --line-2:#44484F;
+  --ink:#EDEBE5; --ink-2:#B3B2AC; --ink-3:#86857D;
+  --accent:#C9A571; --accent-soft:#2E2721;
+  --ok:#7FC3A3; --ok-soft:#1E2B25;
+  --warn:#D9A05F; --warn-soft:#2D2318;
+  --stop:#E08478; --stop-soft:#2E1E1C;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#141517; --panel:#1C1E21; --panel-2:#232528; --line:#31343A; --line-2:#44484F;
+  --ink:#EDEBE5; --ink-2:#B3B2AC; --ink-3:#86857D;
+  --accent:#C9A571; --accent-soft:#2E2721;
+  --ok:#7FC3A3; --ok-soft:#1E2B25;
+  --warn:#D9A05F; --warn-soft:#2D2318;
+  --stop:#E08478; --stop-soft:#2E1E1C;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--panel)}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;line-height:1.2;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+.gut{padding-left:var(--gl);padding-right:var(--gr)}
+
+/* ---- pruh ukážky ---- */
+.demo{background:var(--warn-soft);border-bottom:1px solid var(--line)}
+.demo .in{padding-block:.55rem;display:flex;gap:.6rem;align-items:flex-start;max-width:1280px;margin-inline:auto}
+.demo b{color:var(--warn);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;white-space:nowrap;padding-top:.1rem}
+.demo span{font-size:.82rem;color:var(--ink-2)}
+
+/* ---- horná lišta ---- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.top .in{max-width:1280px;margin-inline:auto;padding-block:.7rem;display:flex;align-items:center;gap:1rem;justify-content:space-between}
+.logo{font-family:var(--display);font-size:1.02rem;letter-spacing:.015em;font-weight:500}
+.logo i{font-style:normal;color:var(--accent)}
+.logo small{display:block;font-family:var(--body);font-size:.7rem;color:var(--ink-3);letter-spacing:.03em;margin-top:.05rem}
+.who{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;justify-content:flex-end}
+.who label{font-size:.76rem;color:var(--ink-3)}
+.sel{background:var(--panel-2);border:1px solid var(--line-2);border-radius:999px;padding:.4rem .85rem;font-size:.85rem;cursor:pointer}
+.sel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---- rám ---- */
+.shell{max-width:1280px;margin-inline:auto;display:grid;grid-template-columns:208px 1fr;gap:1.5rem;padding-block:1.5rem 3rem;align-items:start}
+.shell>*{min-width:0}
+.panel,.head,.polia,.objs,.usr,.u,.pdor,.fotky,.vyb,.zdroje{min-width:0}
+.head>*{min-width:0}
+.u>*{min-width:0}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 4.2rem);display:flex;flex-direction:column;gap:.15rem}
+.side button{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;background:none;border:0;
+  padding:.6rem .7rem;border-radius:var(--r);color:var(--ink-2);cursor:pointer;font-size:.9rem}
+.side button svg{width:17px;height:17px;flex:none;opacity:.8}
+.side button:hover{background:var(--panel-2);color:var(--ink)}
+.side button[aria-current="true"]{background:var(--panel);color:var(--ink);font-weight:500;box-shadow:inset 0 0 0 1px var(--line)}
+.side button[aria-current="true"] svg{color:var(--accent);opacity:1}
+.side .zamok{margin-left:auto;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+  background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:.08rem .4rem}
+
+/* ---- hlava sekcie ---- */
+.head{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:flex-end;justify-content:space-between;margin-bottom:1.1rem}
+.head h1{font-size:1.5rem}
+.head p{margin:.3rem 0 0;color:var(--ink-3);font-size:.86rem}
+
+/* ---- tlačidlá ---- */
+.btn{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line-2);background:var(--panel);
+  border-radius:var(--r);padding:.5rem .9rem;font-size:.87rem;cursor:pointer;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn svg{width:15px;height:15px}
+.btn.prim{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.prim:hover{opacity:.88;color:var(--bg)}
+.btn.nebezp{color:var(--stop);border-color:var(--line-2)}
+.btn.nebezp:hover{border-color:var(--stop);background:var(--stop-soft)}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn:disabled:hover{border-color:var(--line-2);color:inherit;background:var(--panel)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---- karty objektov ---- */
+.objs{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:1rem}
+.obj{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
+.obj:hover{border-color:var(--accent);box-shadow:0 6px 22px rgba(20,20,22,.07)}
+.obj .th{aspect-ratio:4/3;background:var(--panel-2);overflow:hidden}
+.obj .th img{width:100%;height:100%;object-fit:cover}
+.obj .th.prazdne{display:grid;place-items:center;color:var(--ink-3);font-family:var(--display);font-size:.9rem;letter-spacing:.06em;text-align:center;padding:1rem}
+.obj .in{padding:.85rem .95rem 1rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.obj .kat{font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.obj h3{font-size:1.02rem}
+.obj h3 button{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.obj h3 button::after{content:"";position:absolute;inset:0}
+.obj .cisla{display:flex;flex-wrap:wrap;gap:.2rem .8rem;font-size:.82rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.obj .stav{margin-top:auto;padding-top:.6rem;display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{font-size:.7rem;padding:.16rem .5rem;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.wa{background:var(--warn-soft);color:var(--warn)}
+.chip.no{background:var(--stop-soft);color:var(--stop)}
+.chip.ne{background:var(--panel-2);color:var(--ink-3);border-color:var(--line)}
+
+/* ---- panel ---- */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.tabs{display:flex;gap:.1rem;overflow-x:auto;border-bottom:1px solid var(--line);padding:.35rem .35rem 0;scrollbar-width:thin}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:.6rem .85rem;
+  font-size:.87rem;color:var(--ink-3);cursor:pointer;white-space:nowrap;border-radius:var(--r) var(--r) 0 0}
+.tabs button:hover{color:var(--ink);background:var(--panel-2)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:500}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tabs .novy{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);
+  background:var(--accent-soft);border-radius:999px;padding:.08rem .34rem;margin-left:.4rem;vertical-align:1px}
+.pad{padding:clamp(1rem,2.4vw,1.5rem)}
+
+/* ---- polia ---- */
+.polia{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.9rem 1rem}
+.pole{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.pole label{font-size:.75rem;color:var(--ink-3);letter-spacing:.02em}
+.pole input,.pole select,.pole textarea{width:100%;background:var(--bg);border:1px solid var(--line-2);
+  border-radius:5px;padding:.48rem .6rem;font-size:.9rem}
+.pole textarea{resize:vertical;line-height:1.55}
+.pole input:focus,.pole select:focus,.pole textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.pole .hint{font-size:.72rem;color:var(--ink-3)}
+.sekcia-nadpis{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:0 0 .75rem}
+.deliac{height:1px;background:var(--line);margin:1.35rem 0}
+
+/* ---- jazyky ---- */
+.jaz{display:flex;gap:.3rem;margin-bottom:.9rem;flex-wrap:wrap}
+.jaz button{border:1px solid var(--line-2);background:var(--panel);border-radius:999px;padding:.3rem .8rem;font-size:.8rem;cursor:pointer}
+.jaz button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.jaz button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---- fotky ---- */
+.fotky{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:.7rem}
+.fot{position:relative;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--panel-2)}
+.fot img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.fot .nastroje{position:absolute;inset:auto 0 0;display:flex;gap:.25rem;padding:.3rem;
+  background:linear-gradient(0deg,rgba(18,18,20,.72),transparent);opacity:0;transition:opacity .2s}
+.fot:hover .nastroje,.fot:focus-within .nastroje{opacity:1}
+.fot .nastroje button{flex:1;background:rgba(255,255,255,.92);border:0;border-radius:3px;padding:.2rem;font-size:.68rem;cursor:pointer;color:#1A1A1C}
+.fot .nastroje button:hover{background:#fff}
+.fot .hl{position:absolute;top:.35rem;left:.35rem;background:var(--ink);color:var(--bg);font-size:.62rem;
+  letter-spacing:.06em;text-transform:uppercase;padding:.12rem .4rem;border-radius:999px}
+.nahraj{border:1.5px dashed var(--line-2);border-radius:5px;display:grid;place-items:center;aspect-ratio:4/3;
+  color:var(--ink-3);font-size:.8rem;text-align:center;padding:.6rem;cursor:pointer;background:none;gap:.3rem}
+.nahraj:hover{border-color:var(--accent);color:var(--accent)}
+.nahraj svg{width:20px;height:20px;margin-inline:auto}
+
+/* ---- pôdorysy ---- */
+.pdor{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.9rem}
+.pd{border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--panel)}
+.pd .obr{background:#fff;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.pd .obr img{max-height:100%;width:auto;object-fit:contain}
+.pd .popis{padding:.55rem .7rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-top:1px solid var(--line)}
+.pd .popis span{font-size:.84rem}
+.pd .popis button{background:none;border:0;color:var(--ink-3);cursor:pointer;font-size:.75rem;padding:.1rem .25rem}
+.pd .popis button:hover{color:var(--stop)}
+
+/* ---- kalendár ---- */
+.zdroje{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.2rem}
+.zdroj{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;background:var(--bg);border:1px solid var(--line);
+  border-radius:5px;padding:.6rem .75rem}
+.zdroj .nm{font-weight:500;font-size:.88rem;min-width:94px}
+.zdroj .url{flex:1;min-width:150px;font-size:.76rem;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.zdroj .syn{font-size:.73rem;color:var(--ink-3);white-space:nowrap}
+.tab-t{width:100%;border-collapse:collapse;font-size:.87rem}
+.tab-t th{text-align:left;font-weight:500;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-3);padding:.5rem .6rem;border-bottom:1px solid var(--line)}
+.tab-t td{padding:.6rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tab-t tr:last-child td{border-bottom:0}
+.obal{overflow-x:auto}
+
+/* ---- vybavenie ---- */
+.vyb{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:.45rem .9rem}
+.vyb label{display:flex;align-items:center;gap:.5rem;font-size:.88rem;cursor:pointer;padding:.25rem 0}
+.vyb input{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+
+/* ---- používatelia ---- */
+.usr{display:flex;flex-direction:column;gap:.7rem}
+.u{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:.95rem 1.05rem;
+  display:grid;grid-template-columns:1fr auto;gap:.7rem 1rem;align-items:start}
+.u .meno{font-weight:500}
+.u .rola{font-size:.75rem;color:var(--ink-3);margin-top:.1rem}
+.u .objekty{grid-column:1/-1;border-top:1px solid var(--line);padding-top:.7rem;display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.u .objekty .lb{font-size:.72rem;color:var(--ink-3);letter-spacing:.04em;margin-right:.3rem}
+.prir{font-size:.76rem;border:1px solid var(--line-2);background:var(--bg);border-radius:999px;padding:.22rem .6rem;cursor:pointer}
+.prir[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:500}
+.prir:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prir:disabled{opacity:.4;cursor:not-allowed}
+
+/* ---- hlásenie ---- */
+.hlas{position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(1.1rem + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);
+  padding:.6rem 1.1rem;border-radius:999px;font-size:.85rem;z-index:40;box-shadow:0 8px 28px rgba(0,0,0,.2)}
+.hlas[hidden]{display:none!important}
+.bez{color:var(--ink-3);font-size:.87rem;background:var(--bg);border:1px dashed var(--line-2);
+  border-radius:var(--r);padding:1.4rem;text-align:center}
+
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr;gap:1rem}
+  .side{position:static;flex-direction:row;overflow-x:auto;padding-bottom:.2rem;gap:.3rem}
+  .side button{width:auto;white-space:nowrap}
+  .side .zamok{display:none}
+}
+@media (max-width:560px){
+  .head{align-items:flex-start}
+  .head>div:last-child{width:100%}
+  .head .btn{flex:1 1 auto;justify-content:center}
+  .u{grid-template-columns:1fr}
+  .u>div:nth-child(2){justify-content:flex-start!important}
+  .zdroj .url{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+}
+
+.who .mail{font-size:.82rem;color:var(--ink-2)}
+.login{display:flex;justify-content:center;padding:clamp(2rem,8vh,5rem) 0}
+.login-box{width:min(380px,100%);background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--r);padding:clamp(1.4rem,4vw,2rem);display:flex;flex-direction:column;gap:.5rem}
+.login-box h1{font-size:1.4rem;margin:0}
+.login-box p{margin:0 0 .8rem;color:var(--ink-3);font-size:.86rem}
+.login-box label{font-size:.78rem;color:var(--ink-2);margin-top:.5rem}
+.login-box input{background:var(--bg);border:1px solid var(--line-2);border-radius:var(--r);
+  padding:.6rem .7rem;font:inherit;font-size:.9rem;color:var(--ink)}
+.login-box input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.login-box .btn{margin-top:1.1rem;justify-content:center}
+.chyba{color:#9B3B2E;background:#FBEDEA;border:1px solid #F0D2CB;border-radius:var(--r);
+  padding:.6rem .7rem;font-size:.84rem;margin:.9rem 0 0!important}
+.chyba[hidden]{display:none!important}
+.nahravam{opacity:.55;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top"><div class="in gut">
+  <div class="logo">jamy<i>.</i>sk <small>Správa objektov</small></div>
+  <div class="who" id="ucet" hidden>
+    <span class="mail" id="mojmail"></span>
+    <button class="btn" type="button" id="odhlasit">Odhlásiť sa</button>
+  </div>
+</div></header>
+
+<section class="login" id="prihlasenie" hidden>
+  <form class="login-box" id="formular">
+    <h1>Prihlásenie</h1>
+    <p>Prihláste sa tým istým e-mailom a heslom ako do admina na jamy.sk.</p>
+    <label for="email">E-mail</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="heslo">Heslo</label>
+    <input id="heslo" type="password" autocomplete="current-password" required>
+    <button class="btn prim" type="submit" id="prihlasit">Prihlásiť sa</button>
+    <p class="chyba" id="chyba" hidden></p>
+  </form>
+</section>
+
+<div class="shell gut" id="rozhranie" hidden>
+  <nav class="side" id="menu" aria-label="Sekcie"></nav>
+  <main id="plocha"></main>
+</div>
+
+<div class="hlas" id="hlas" hidden></div>
+
+<script src="app.js"></script>

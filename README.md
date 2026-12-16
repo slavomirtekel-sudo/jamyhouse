@@ -28,13 +28,15 @@ web/
   jamy.js               preklady SK/PL/EN, kalendár obsadenosti (Supabase), WhatsApp
   img/                  titulné fotky objektov, logo
   img/o/                fotogalérie (meno-01.jpg …) a titulky podstránok
+  img/p/                fotogaléria penziónu
   img/pod/              pôdorysy penziónu
+  sprava/               administrácia (prihlásenie e-mailom, úpravy v databáze)
 ```
 
 Fotogaléria podstránky je zoznam `FOTKY` v jej HTML; fotka `["chalupa-05", …]`
 sa načíta z `img/o/chalupa-05.jpg`.
 
-Obsadenosť sa načítava naživo zo Supabase (`jamy.js`); v HTML sa nemení.
+Ceny, čísla objektov a obsadenosť sa načítavajú naživo zo Supabase (`jamy.js`) a menia sa\ncez administráciu na **jamy.sk/sprava/**, nie v HTML.
 
 ## Nasadenie
 
@@ -47,7 +49,7 @@ Potrebuje v *Settings → Secrets and variables → Actions*:
 | `FTP_USERNAME` | FTP meno |
 | `FTP_PASSWORD` | FTP heslo |
 
-Cieľový priečinok je `/jamy.sk/web/`; ak je na FTP iný, nastav **variable**
+Cieľový priečinok je `/web/`; ak je na FTP iný (napr. `/jamy.sk/web/`), nastav **variable**
 `FTP_SERVER_DIR`.
 
 Na Websupporte musí byť pre FTP vypnutá **GEO ochrana** (alebo povolené USA) —

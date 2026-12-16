@@ -1,0 +1,534 @@
+/* Správa objektov Jamy House - napojené na rovnakú databázu ako jamy.sk */
+(function () {
+  'use strict';
+
+  var SB = 'https://xmdpgvtzxitrgrgobrlk.supabase.co';
+  var KLUC = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhtZHBndnR6eGl0cmdyZ29icmxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4MjUxMjIsImV4cCI6MjEwMDQwMTEyMn0.hYarYerZVZEq0QxU4qLu_OIV-gWcmAJ3MCw-nD3yrzs';
+  var BUCKET = 'property-photos';
+  var WEB = 'https://www.jamy.sk';           // kde ležia staré fotky s cestou /properties/...
+
+  /* ---------- prihlásenie ---------- */
+  var SEDENIE = null;
+  try { SEDENIE = JSON.parse(localStorage.getItem('jamy-sedenie') || 'null'); } catch (e) {}
+
+  function ulozSedenie(s) {
+    SEDENIE = s;
+    try {
+      if (s) localStorage.setItem('jamy-sedenie', JSON.stringify(s));
+      else localStorage.removeItem('jamy-sedenie');
+    } catch (e) {}
+  }
+
+  function prihlas(email, heslo) {
+    return fetch(SB + '/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      headers: { apikey: KLUC, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, password: heslo })
+    }).then(function (r) {
+      return r.json().then(function (d) {
+        if (!r.ok) throw new Error(d.error_description || d.msg || d.message || 'Prihlásenie zlyhalo');
+        ulozSedenie(d);
+        return d;
+      });
+    });
+  }
+
+  function obnovToken() {
+    if (!SEDENIE || !SEDENIE.refresh_token) return Promise.reject(new Error('bez sedenia'));
+    return fetch(SB + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      headers: { apikey: KLUC, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: SEDENIE.refresh_token })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('obnova zlyhala');
+      return r.json();
+    }).then(function (d) { ulozSedenie(d); return d; });
+  }
+
+  function token() { return SEDENIE ? SEDENIE.access_token : KLUC; }
+
+  /* ---------- volania do databázy ---------- */
+  function hlavicky(extra) {
+    var h = { apikey: KLUC, Authorization: 'Bearer ' + token() };
+    for (var k in (extra || {})) h[k] = extra[k];
+    return h;
+  }
+
+  function api(cesta, opt, druhyPokus) {
+    opt = opt || {};
+    var o = {
+      method: opt.method || 'GET',
+      headers: hlavicky(opt.telo !== undefined
+        ? { 'Content-Type': 'application/json', Prefer: opt.prefer || 'return=representation' }
+        : (opt.prefer ? { Prefer: opt.prefer } : null))
+    };
+    if (opt.telo !== undefined) o.body = JSON.stringify(opt.telo);
+    return fetch(SB + '/rest/v1' + cesta, o).then(function (r) {
+      if (r.status === 401 && !druhyPokus && SEDENIE) {
+        return obnovToken().then(function () { return api(cesta, opt, true); });
+      }
+      if (!r.ok) return r.text().then(function (t) { throw new Error(t || ('HTTP ' + r.status)); });
+      if (r.status === 204) return null;
+      return r.text().then(function (t) { return t ? JSON.parse(t) : null; });
+    });
+  }
+
+  function nahrajSubor(cesta, subor, druhyPokus) {
+    return fetch(SB + '/storage/v1/object/' + BUCKET + '/' + cesta, {
+      method: 'POST',
+      headers: hlavicky({ 'Content-Type': subor.type || 'application/octet-stream', 'x-upsert': 'true' }),
+      body: subor
+    }).then(function (r) {
+      if (r.status === 401 && !druhyPokus && SEDENIE) {
+        return obnovToken().then(function () { return nahrajSubor(cesta, subor, true); });
+      }
+      if (!r.ok) return r.text().then(function (t) { throw new Error(t || ('HTTP ' + r.status)); });
+      return SB + '/storage/v1/object/public/' + BUCKET + '/' + cesta;
+    });
+  }
+
+  function obrazok(u) {
+    if (!u) return '';
+    return u.charAt(0) === '/' ? WEB + u : u;
+  }
+
+  /* ---------- pomocné ---------- */
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+  var casovac;
+  function hlas(t, dlho) {
+    var el = document.getElementById('hlas');
+    el.textContent = t; el.hidden = false;
+    clearTimeout(casovac);
+    casovac = setTimeout(function () { el.hidden = true; }, dlho || 2600);
+  }
+  function datum(d) { return d ? d.split('T')[0].split('-').reverse().join('. ') + '.' : ''; }
+
+  var IK = {
+    domy: '<path d="M3 21h18M5 21V8l7-5 7 5v13M10 21v-5h4v5"/>',
+    ludia: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+    kal: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    ulozit: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+    obr: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>'
+  };
+  function svg(k) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IK[k] + '</svg>';
+  }
+
+  /* ---------- stav ---------- */
+  var stav = { sekcia: 'objekty', objekt: null, zalozka: 'udaje', jazyk: 'sk' };
+  var OBJEKTY = [], FOTKY = [], PANORAMY = [], REZERVACIE = [], ICAL = null, PROFILY = [];
+  var JAZYKY = [['sk', 'Slovensky'], ['pl', 'Po poľsky'], ['en', 'Po anglicky']];
+
+  function obj() { return OBJEKTY.filter(function (o) { return o.id === stav.objekt; })[0]; }
+  function viacjazyk(h) { return h && typeof h === 'object' ? (h[stav.jazyk] || '') : (h || ''); }
+
+  /* ---------- menu ---------- */
+  function kresliMenu() {
+    var p = [['objekty', 'Objekty', 'domy'], ['kalendar', 'Obsadenosť', 'kal'], ['uzivatelia', 'Používatelia', 'ludia']];
+    document.getElementById('menu').innerHTML = p.map(function (x) {
+      return '<button type="button" data-sekcia="' + x[0] + '"' +
+        (stav.sekcia === x[0] ? ' aria-current="true"' : '') + '>' + svg(x[2]) + x[1] + '</button>';
+    }).join('');
+  }
+
+  /* ---------- zoznam objektov ---------- */
+  function zoznamObjektov() {
+    if (!OBJEKTY.length) return '<div class="bez">Načítavam objekty…</div>';
+    return '<div class="head"><div><h1>Objekty</h1>' +
+      '<p>Zmeny sa ukladajú do tej istej databázy, z ktorej čerpá web.</p></div></div>' +
+      '<div class="objs">' + OBJEKTY.map(function (o) {
+        var f = FOTKY.filter(function (x) { return x.property_id === o.id; });
+        var th = f.length
+          ? '<div class="th"><img src="' + esc(obrazok(f[0].url)) + '" alt="" loading="lazy" decoding="async"></div>'
+          : '<div class="th prazdne">Bez fotografie</div>';
+        var c = [];
+        if (o.capacity) c.push(o.capacity + ' osôb');
+        if (o.bedrooms) c.push(o.bedrooms + ' izieb');
+        if (o.area) c.push(o.area + ' m²');
+        return '<article class="obj">' + th + '<div class="in">' +
+          '<p class="kat">' + esc(viacjazyk(o.type)) + '</p>' +
+          '<h3><button type="button" data-objekt="' + esc(o.id) + '">' + esc(viacjazyk(o.name)) + '</button></h3>' +
+          '<p class="cisla">' + c.map(esc).join('<span>·</span>') + '</p>' +
+          '<div class="stav">' +
+          (f.length ? '<span class="chip ne">' + f.length + ' fotiek</span>'
+                    : '<span class="chip wa">Chýbajú fotky</span>') +
+          '</div></div></article>';
+      }).join('') + '</div>';
+  }
+
+  /* ---------- záložky ---------- */
+  function pole(popis, kluc, typ, pripona) {
+    var o = obj();
+    return '<div class="pole"><label for="f-' + kluc + '">' + esc(popis) + '</label>' +
+      '<input id="f-' + kluc + '" type="' + typ + '" value="' + esc(o[kluc]) + '" data-pole="' + kluc + '">' +
+      (pripona ? '<span class="hint">' + esc(pripona) + '</span>' : '') + '</div>';
+  }
+
+  function zalozkaUdaje() {
+    return '<p class="sekcia-nadpis">Základné údaje</p><div class="polia">' +
+      pole('Kapacita (osôb)', 'capacity', 'number') +
+      pole('Spálne', 'bedrooms', 'number') +
+      pole('Rozloha (m²)', 'area', 'number') +
+      pole('Cena od (€)', 'price_from', 'number') +
+      pole('Telefónny kontakt', 'contact', 'text') +
+      '</div>';
+  }
+
+  function zalozkaTexty() {
+    var o = obj();
+    var polia = [['name', 'Názov objektu', 1], ['type', 'Typ / kategória', 1],
+                 ['short_description', 'Krátky popis — na karte', 2], ['description', 'Celý popis', 7]];
+    return '<div class="jaz">' + JAZYKY.map(function (j) {
+        return '<button type="button" data-jazyk="' + j[0] + '" aria-pressed="' + (stav.jazyk === j[0]) + '">' + j[1] + '</button>';
+      }).join('') + '</div><div class="polia" style="grid-template-columns:1fr">' +
+      polia.map(function (p) {
+        var v = (o[p[0]] && typeof o[p[0]] === 'object') ? (o[p[0]][stav.jazyk] || '') : '';
+        return '<div class="pole"><label for="t-' + p[0] + '">' + esc(p[1]) + '</label>' +
+          (p[2] > 1
+            ? '<textarea id="t-' + p[0] + '" rows="' + p[2] + '" data-text="' + p[0] + '">' + esc(v) + '</textarea>'
+            : '<input id="t-' + p[0] + '" type="text" value="' + esc(v) + '" data-text="' + p[0] + '">') +
+          '</div>';
+      }).join('') + '</div>' +
+      '<p class="hint" style="margin-top:1rem;display:block;color:var(--ink-3);font-size:.82rem">' +
+      'Každý jazyk sa ukladá zvlášť. Prepnite jazyk, doplňte text a dajte Uložiť zmeny.</p>';
+  }
+
+  function zalozkaFotky() {
+    var f = FOTKY.filter(function (x) { return x.property_id === stav.objekt; });
+    var h = '<p class="sekcia-nadpis">Fotogaléria — ' + f.length + ' fotiek</p>' +
+      '<p style="margin:0 0 1rem;color:var(--ink-2);font-size:.88rem">Prvá fotka sa zobrazuje na karte objektu. Poradie meníte šípkami.</p>' +
+      '<div class="fotky">';
+    h += f.map(function (x, i) {
+      return '<div class="fot"><img src="' + esc(obrazok(x.url)) + '" alt="Fotografia ' + (i + 1) + '" loading="lazy" decoding="async">' +
+        (i === 0 ? '<span class="hl">Hlavná</span>' : '') +
+        '<div class="nastroje">' +
+        (i > 0 ? '<button type="button" data-posun="' + esc(x.id) + '|-1">←</button>' : '') +
+        (i < f.length - 1 ? '<button type="button" data-posun="' + esc(x.id) + '|1">→</button>' : '') +
+        '<button type="button" data-zmazFotku="' + esc(x.id) + '">Zmazať</button></div></div>';
+    }).join('');
+    h += '<label class="nahraj" for="vyber">' + svg('plus') + 'Pridať fotky</label>' +
+         '<input id="vyber" type="file" accept="image/*" multiple hidden></div>';
+    return h;
+  }
+
+  function zalozkaPanoramy() {
+    var p = PANORAMY.filter(function (x) { return x.property_id === stav.objekt; });
+    return '<p class="sekcia-nadpis">360° prehliadky</p>' +
+      (p.length ? '<div class="pdor">' + p.map(function (x) {
+        return '<div class="pd"><div class="obr"><img src="' + esc(obrazok(x.url)) + '" alt="" loading="lazy"></div>' +
+          '<div class="popis"><span>' + esc(x.label || '360°') + '</span>' +
+          '<button type="button" data-zmazPano="' + esc(x.id) + '">Zmazať</button></div></div>';
+      }).join('') + '</div>'
+      : '<div class="bez">Tento objekt zatiaľ nemá 360° prehliadku.</div>');
+  }
+
+  function zalozkaKalendar() {
+    var r = REZERVACIE.filter(function (x) { return x.property_id === stav.objekt; });
+    var h = '<p class="sekcia-nadpis">Kalendár z Booking.com</p><div class="polia" style="grid-template-columns:1fr">' +
+      '<div class="pole"><label for="ical">Odkaz na export kalendára (.ics)</label>' +
+      '<input id="ical" type="url" value="' + esc(ICAL ? ICAL.ical_url : '') + '" placeholder="https://admin.booking.com/.../calendar.ics"></div></div>' +
+      '<div style="margin:.9rem 0 0"><button class="btn" type="button" data-akcia="ulozIcal">Uložiť odkaz</button></div>' +
+      '<div class="deliac"></div><p class="sekcia-nadpis">Obsadené termíny</p>';
+    if (!r.length) h += '<div class="bez">Zatiaľ žiadne obsadené termíny.</div>';
+    else h += '<div class="obal"><table class="tab-t"><thead><tr><th>Od</th><th>Do</th><th>Zdroj</th><th>Poznámka</th><th></th></tr></thead><tbody>' +
+      r.map(function (x) {
+        var rucne = x.source !== 'booking_com';
+        return '<tr><td>' + esc(datum(x.start_date)) + '</td><td>' + esc(datum(x.end_date)) + '</td>' +
+          '<td><span class="chip ' + (rucne ? 'ne' : 'ok') + '">' + (rucne ? 'Ručne' : 'Booking.com') + '</span></td>' +
+          '<td>' + (x.note ? esc(x.note) : '<span style="color:var(--ink-3)">—</span>') + '</td>' +
+          '<td style="text-align:right">' + (rucne
+            ? '<button class="btn" type="button" data-zmazTermin="' + esc(x.id) + '">Zmazať</button>'
+            : '<span style="color:var(--ink-3);font-size:.78rem">z Booking.com</span>') + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+    h += '<div class="deliac"></div><p class="sekcia-nadpis">Označiť termín ako obsadený</p>' +
+      '<div class="polia">' +
+      '<div class="pole"><label for="od">Od</label><input id="od" type="date"></div>' +
+      '<div class="pole"><label for="do">Do (deň odchodu)</label><input id="do" type="date"></div>' +
+      '<div class="pole"><label for="pozn">Poznámka</label><input id="pozn" type="text" placeholder="napr. rodina"></div>' +
+      '</div><div style="margin-top:.9rem"><button class="btn prim" type="button" data-akcia="pridajTermin">' +
+      svg('plus') + 'Pridať termín</button></div>';
+    return h;
+  }
+
+  var ZNAME = ['WiFi', 'Parkovanie', 'Kuchyňa', 'Krb', 'Sauna', 'Práčka', 'Terasa', 'Záhrada',
+    'Televízor', 'Umývačka riadu', 'Balkón', 'Detská postieľka', 'Gril', 'Bezbariérový prístup'];
+  function zalozkaVybavenie() {
+    var m = obj().amenities || [];
+    var vsetky = ZNAME.slice();
+    m.forEach(function (x) { if (vsetky.indexOf(x) < 0) vsetky.push(x); });
+    return '<p class="sekcia-nadpis">Vybavenie</p>' +
+      '<p style="margin:0 0 1rem;color:var(--ink-2);font-size:.88rem">Zaškrtnuté položky sa zobrazia na stránke objektu.</p>' +
+      '<div class="vyb">' + vsetky.map(function (v, i) {
+        return '<label><input type="checkbox" data-vyb="' + esc(v) + '" id="v-' + i + '"' +
+          (m.indexOf(v) >= 0 ? ' checked' : '') + '>' + esc(v) + '</label>';
+      }).join('') + '</div>';
+  }
+
+  var ZALOZKY = [['udaje', 'Údaje'], ['texty', 'Texty a preklady'], ['fotky', 'Fotky'],
+                 ['panoramy', '360°'], ['kalendar', 'Kalendár'], ['vybavenie', 'Vybavenie']];
+  function detail() {
+    var o = obj();
+    if (!o) { stav.objekt = null; return zoznamObjektov(); }
+    var telo = stav.zalozka === 'texty' ? zalozkaTexty()
+      : stav.zalozka === 'fotky' ? zalozkaFotky()
+      : stav.zalozka === 'panoramy' ? zalozkaPanoramy()
+      : stav.zalozka === 'kalendar' ? zalozkaKalendar()
+      : stav.zalozka === 'vybavenie' ? zalozkaVybavenie() : zalozkaUdaje();
+    var saUklada = ['udaje', 'texty', 'vybavenie'].indexOf(stav.zalozka) >= 0;
+    return '<div class="head"><div>' +
+      '<button class="btn" type="button" data-akcia="spat" style="margin-bottom:.7rem">← Späť na objekty</button>' +
+      '<h1>' + esc(viacjazyk(o.name)) + '</h1><p>' + esc(viacjazyk(o.type)) + ' · ' + esc(o.id) + '</p></div>' +
+      (saUklada ? '<div><button class="btn prim" type="button" data-akcia="ulozit">' + svg('ulozit') + 'Uložiť zmeny</button></div>' : '') +
+      '</div><div class="panel"><div class="tabs" role="tablist">' +
+      ZALOZKY.map(function (z) {
+        return '<button type="button" role="tab" data-zalozka="' + z[0] + '" aria-selected="' +
+          (stav.zalozka === z[0]) + '">' + z[1] + '</button>';
+      }).join('') + '</div><div class="pad">' + telo + '</div></div>';
+  }
+
+  function sekciaKalendar() {
+    return '<div class="head"><div><h1>Obsadenosť</h1><p>Prehľad cez všetky objekty.</p></div></div>' +
+      '<div class="panel"><div class="pad"><div class="obal"><table class="tab-t">' +
+      '<thead><tr><th>Objekt</th><th>Obsadených termínov</th><th>Najbližší</th></tr></thead><tbody>' +
+      OBJEKTY.map(function (o) {
+        var r = REZERVACIE.filter(function (x) { return x.property_id === o.id; });
+        return '<tr><td>' + esc(viacjazyk(o.name)) + '</td><td>' + r.length + '</td><td>' +
+          (r.length ? esc(datum(r[0].start_date) + ' – ' + datum(r[0].end_date))
+                    : '<span style="color:var(--ink-3)">—</span>') + '</td></tr>';
+      }).join('') + '</tbody></table></div></div></div>';
+  }
+
+  function sekciaUzivatelia() {
+    if (!PROFILY.length) {
+      return '<div class="head"><div><h1>Používatelia</h1></div></div>' +
+        '<div class="bez">Zoznam používateľov sa nepodarilo načítať — váš účet naň nemá právo.</div>';
+    }
+    return '<div class="head"><div><h1>Používatelia</h1><p>Účty, ktoré sa môžu prihlásiť do správy.</p></div></div>' +
+      '<div class="usr">' + PROFILY.map(function (u) {
+        return '<div class="u"><div><p class="meno">' + esc(u.email || u.id) + '</p>' +
+          '<p class="rola">' + esc(u.role === 'owner' ? 'Vlastník' : 'Editor') + '</p></div></div>';
+      }).join('') + '</div>';
+  }
+
+  function kresli() {
+    kresliMenu();
+    var h = stav.sekcia === 'uzivatelia' ? sekciaUzivatelia()
+      : stav.sekcia === 'kalendar' ? sekciaKalendar()
+      : stav.objekt ? detail() : zoznamObjektov();
+    document.getElementById('plocha').innerHTML = h;
+  }
+
+  /* ---------- načítanie dát ---------- */
+  function nacitajVsetko() {
+    return Promise.all([
+      api('/properties?select=*&order=sort_order.asc'),
+      api('/property_images?select=*&order=sort_order.asc'),
+      api('/property_panoramas?select=*&order=sort_order.asc'),
+      api('/property_bookings?select=*&order=start_date.asc'),
+      api('/profiles?select=*').catch(function () { return []; })
+    ]).then(function (d) {
+      OBJEKTY = d[0] || []; FOTKY = d[1] || []; PANORAMY = d[2] || [];
+      REZERVACIE = d[3] || []; PROFILY = d[4] || [];
+      kresli();
+    });
+  }
+
+  function nacitajIcal() {
+    return api('/property_ical_sources?property_id=eq.' + encodeURIComponent(stav.objekt) + '&select=*')
+      .then(function (d) { ICAL = (d && d[0]) || null; })
+      .catch(function () { ICAL = null; });
+  }
+
+  /* ---------- ukladanie ---------- */
+  function ulozObjekt() {
+    var o = obj(), zmeny = {};
+    document.querySelectorAll('[data-pole]').forEach(function (el) {
+      zmeny[el.dataset.pole] = el.type === 'number' ? (el.value === '' ? null : Number(el.value)) : el.value;
+    });
+    var textove = document.querySelectorAll('[data-text]');
+    if (textove.length) {
+      textove.forEach(function (el) {
+        var k = el.dataset.text;
+        var h = Object.assign({}, o[k] && typeof o[k] === 'object' ? o[k] : {});
+        h[stav.jazyk] = el.value;
+        zmeny[k] = h;
+      });
+    }
+    var vyb = document.querySelectorAll('[data-vyb]');
+    if (vyb.length) {
+      zmeny.amenities = [].filter.call(vyb, function (el) { return el.checked; })
+        .map(function (el) { return el.dataset.vyb; });
+    }
+    return api('/properties?id=eq.' + encodeURIComponent(o.id), { method: 'PATCH', telo: zmeny })
+      .then(function (d) {
+        if (d && d[0]) OBJEKTY = OBJEKTY.map(function (x) { return x.id === o.id ? d[0] : x; });
+        hlas('Uložené. Zmena je hneď aj na webe.');
+        kresli();
+      })
+      .catch(function (e) { hlas('Uložiť sa nepodarilo: ' + e.message, 6000); });
+  }
+
+  /* ---------- štart rozhrania ---------- */
+  function ukazAdmin() {
+    document.getElementById('prihlasenie').hidden = true;
+    document.getElementById('rozhranie').hidden = false;
+    document.getElementById('ucet').hidden = false;
+    var mail = (SEDENIE && SEDENIE.user && SEDENIE.user.email) || '';
+    document.getElementById('mojmail').textContent = mail;
+    kresli();
+    nacitajVsetko().catch(function (e) { hlas('Dáta sa nepodarilo načítať: ' + e.message, 6000); });
+  }
+  function ukazPrihlasenie() {
+    document.getElementById('prihlasenie').hidden = false;
+    document.getElementById('rozhranie').hidden = true;
+    document.getElementById('ucet').hidden = true;
+  }
+
+  document.getElementById('formular').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var b = document.getElementById('prihlasit'), ch = document.getElementById('chyba');
+    ch.hidden = true; b.disabled = true; b.textContent = 'Prihlasujem…';
+    prihlas(document.getElementById('email').value.trim(), document.getElementById('heslo').value)
+      .then(ukazAdmin)
+      .catch(function (err) {
+        ch.textContent = err.message === 'Invalid login credentials'
+          ? 'Nesprávny e-mail alebo heslo.' : err.message;
+        ch.hidden = false;
+      })
+      .then(function () { b.disabled = false; b.textContent = 'Prihlásiť sa'; });
+  });
+
+  document.getElementById('odhlasit').addEventListener('click', function () {
+    ulozSedenie(null); location.reload();
+  });
+
+  /* ---------- kliknutia ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || b.disabled) return;
+
+    if (b.dataset.sekcia) { stav.sekcia = b.dataset.sekcia; stav.objekt = null; kresli(); return; }
+    if (b.dataset.objekt) {
+      stav.objekt = b.dataset.objekt; stav.zalozka = 'udaje'; stav.sekcia = 'objekty';
+      kresli(); nacitajIcal(); return;
+    }
+    if (b.dataset.zalozka) {
+      stav.zalozka = b.dataset.zalozka;
+      if (stav.zalozka === 'kalendar') nacitajIcal().then(kresli); else kresli();
+      return;
+    }
+    if (b.dataset.jazyk) { stav.jazyk = b.dataset.jazyk; kresli(); return; }
+
+    if (b.dataset.posun) {
+      var c = b.dataset.posun.split('|'), smer = Number(c[1]);
+      var zoz = FOTKY.filter(function (x) { return x.property_id === stav.objekt; });
+      var i = zoz.findIndex(function (x) { return x.id === c[0]; });
+      var j = i + smer;
+      if (i < 0 || j < 0 || j >= zoz.length) return;
+      var a = zoz[i], d = zoz[j], sa = a.sort_order, sd = d.sort_order;
+      if (sa === sd) { sa = i; sd = j; }
+      Promise.all([
+        api('/property_images?id=eq.' + a.id, { method: 'PATCH', telo: { sort_order: sd } }),
+        api('/property_images?id=eq.' + d.id, { method: 'PATCH', telo: { sort_order: sa } })
+      ]).then(function () { return api('/property_images?select=*&order=sort_order.asc'); })
+        .then(function (f) { FOTKY = f || []; kresli(); })
+        .catch(function (err) { hlas('Nepodarilo sa: ' + err.message, 6000); });
+      return;
+    }
+
+    if (b.dataset.zmazfotku) {
+      api('/property_images?id=eq.' + b.dataset.zmazfotku, { method: 'DELETE' })
+        .then(function () {
+          FOTKY = FOTKY.filter(function (x) { return x.id !== b.dataset.zmazfotku; });
+          kresli(); hlas('Fotka zmazaná.');
+        }).catch(function (err) { hlas('Nepodarilo sa zmazať: ' + err.message, 6000); });
+      return;
+    }
+
+    if (b.dataset.zmazpano) {
+      api('/property_panoramas?id=eq.' + b.dataset.zmazpano, { method: 'DELETE' })
+        .then(function () {
+          PANORAMY = PANORAMY.filter(function (x) { return x.id !== b.dataset.zmazpano; });
+          kresli(); hlas('Prehliadka zmazaná.');
+        }).catch(function (err) { hlas('Nepodarilo sa: ' + err.message, 6000); });
+      return;
+    }
+
+    if (b.dataset.zmaztermin) {
+      api('/property_bookings?id=eq.' + b.dataset.zmaztermin, { method: 'DELETE' })
+        .then(function () {
+          REZERVACIE = REZERVACIE.filter(function (x) { return x.id !== b.dataset.zmaztermin; });
+          kresli(); hlas('Termín zmazaný.');
+        }).catch(function (err) { hlas('Nepodarilo sa: ' + err.message, 6000); });
+      return;
+    }
+
+    var a = b.dataset.akcia;
+    if (a === 'spat') { stav.objekt = null; kresli(); return; }
+    if (a === 'ulozit') { ulozObjekt(); return; }
+
+    if (a === 'ulozIcal') {
+      var url = document.getElementById('ical').value.trim();
+      var telo = { property_id: stav.objekt, ical_url: url };
+      var volanie = ICAL
+        ? api('/property_ical_sources?id=eq.' + ICAL.id, { method: 'PATCH', telo: { ical_url: url } })
+        : api('/property_ical_sources', { method: 'POST', telo: telo });
+      volanie.then(function (d) {
+        ICAL = (d && d[0]) || ICAL;
+        hlas('Odkaz na kalendár uložený.');
+      }).catch(function (err) { hlas('Nepodarilo sa uložiť: ' + err.message, 6000); });
+      return;
+    }
+
+    if (a === 'pridajTermin') {
+      var od = document.getElementById('od').value, dod = document.getElementById('do').value;
+      if (!od || !dod) { hlas('Vyplňte oba dátumy.'); return; }
+      if (dod <= od) { hlas('Deň odchodu musí byť neskôr ako deň príchodu.'); return; }
+      api('/property_bookings', { method: 'POST', telo: {
+        property_id: stav.objekt, start_date: od, end_date: dod,
+        source: 'manual', note: document.getElementById('pozn').value.trim() || null } })
+        .then(function (d) {
+          if (d && d[0]) REZERVACIE = REZERVACIE.concat(d).sort(function (x, y) {
+            return x.start_date < y.start_date ? -1 : 1;
+          });
+          kresli(); hlas('Termín pridaný. Na webe sa zobrazí ako obsadený.');
+        }).catch(function (err) { hlas('Nepodarilo sa pridať: ' + err.message, 6000); });
+      return;
+    }
+  });
+
+  /* ---------- nahrávanie fotiek ---------- */
+  document.addEventListener('change', function (e) {
+    if (e.target.id !== 'vyber') return;
+    var subory = [].slice.call(e.target.files || []);
+    if (!subory.length) return;
+    var zoz = FOTKY.filter(function (x) { return x.property_id === stav.objekt; });
+    var poradie = zoz.length ? Math.max.apply(null, zoz.map(function (x) { return x.sort_order || 0; })) : 0;
+    hlas('Nahrávam ' + subory.length + ' fotiek…', 20000);
+    var retaz = Promise.resolve();
+    subory.forEach(function (s, i) {
+      retaz = retaz.then(function () {
+        var meno = Date.now() + '-' + i + '-' + s.name.replace(/[^A-Za-z0-9._-]/g, '_');
+        return nahrajSubor(stav.objekt + '/' + meno, s).then(function (url) {
+          return api('/property_images', { method: 'POST', telo: {
+            property_id: stav.objekt, url: url, sort_order: poradie + i + 1 } });
+        });
+      });
+    });
+    retaz.then(function () { return api('/property_images?select=*&order=sort_order.asc'); })
+      .then(function (f) { FOTKY = f || []; kresli(); hlas('Fotky nahraté.'); })
+      .catch(function (err) { hlas('Nahrávanie zlyhalo: ' + err.message, 7000); });
+  });
+
+  /* ---------- začiatok ---------- */
+  if (SEDENIE && SEDENIE.access_token) {
+    obnovToken().then(ukazAdmin).catch(function () { ulozSedenie(null); ukazPrihlasenie(); });
+  } else {
+    ukazPrihlasenie();
+  }
+})();
