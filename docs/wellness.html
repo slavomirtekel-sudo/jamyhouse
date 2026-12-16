@@ -6,10 +6,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Inter+Tight:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styl.css">
 
-<header class="nav">
+<header class="nav" data-objekt="wellness">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="img/znacka-cierna.png" alt="" width="190" height="140"><span>JAMY HOUSE</span></a>
-    <nav><a href="#galeria">Fotogaléria</a><a href="#vybavenie">Vybavenie</a><a href="#rezervacia">Rezervácia</a></nav>
+    <nav><a href="#galeria"><span data-t="galeria">Fotogaléria</span></a><a href="#vybavenie"><span data-t="vybavenie">Vybavenie</span></a><a href="#rezervacia"><span data-t="rezervacia">Rezervácia</span></a></nav>
     <span class="call">+421 907 218 788</span>
   </div>
 </header>
@@ -18,13 +18,13 @@
   <img src="img/o/wellness-hero.jpg" alt="Drevený zrub s fínskou saunou a vonkajším posedením" width="1800" height="1350">
   <div class="wrap">
     <p class="eyebrow">Wellness · Habovka · Západné Tatry – Roháče</p>
-    <h1>Jamy House Wellness</h1>
-    <p class="lede">Fínska sauna v tradičnom drevenom zrube, oddychová miestnosť a vonkajšie posedenie. Celoročne.</p>
+    <h1 data-db="name">Jamy House Wellness</h1>
+    <p class="lede" data-db="short_description">Fínska sauna v tradičnom drevenom zrube, oddychová miestnosť a vonkajšie posedenie. Celoročne.</p>
   </div>
 </section>
 
 <section class="keys">
-  <div class="wrap"><div class="key"><b>8</b><span>osôb</span></div><div class="key"><b>40</b><span>m²</span></div><div class="key"><b>Fínska</b><span>sauna</span></div><div class="key"><b>Celoročne</b><span>po dohode</span></div></div>
+  <div class="wrap"><div class="key"><b>8</b><span data-t="osob">osôb</span></div><div class="key"><b>40</b><span>m²</span></div><div class="key"><b>Fínska</b><span>sauna</span></div><div class="key"><b>Celoročne</b><span>po dohode</span></div></div>
 </section>
 
 <section class="band">
@@ -66,9 +66,10 @@
   <div class="wrap">
     <div>
       <h2>Termín sauny si dohodnite vopred</h2>
-      <p>Zavolajte alebo napíšte — ozveme sa zvyčajne do hodiny.</p>
+      <p data-t="book.text">Zavolajte alebo napíšte — ozveme sa zvyčajne do hodiny.</p>
     </div>
     <div class="acts">
+      <a class="wa" data-wa href="https://wa.me/421911392233" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.6 9.3c.3 1.9 2.2 3.8 4.1 4.1l1-1.2 2 1-.5 1.5c-2.9.5-6.4-3-5.9-5.9l1.5-.5 1 2z"/></svg><span data-t="wa.napiste">Napísať na WhatsApp</span></a>
       <a class="btn fill" href="tel:+421907218788">+421 907 218 788</a>
       <a class="btn" href="mailto:penzionjamy@gmail.com">penzionjamy@gmail.com</a>
     </div>
@@ -148,4 +149,5 @@
   }, { passive: true });
 })();
 </script>
+<script src="jamy.js"></script>
 </html>

@@ -1,0 +1,215 @@
+/* Jamy.sk - spolocny modul: preklady, zivé dáta zo Supabase,
+   kalendár obsadenosti a priame písanie na WhatsApp. */
+(function () {
+  'use strict';
+
+  var DB = 'https://xmdpgvtzxitrgrgobrlk.supabase.co/rest/v1';
+  var KLUC = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhtZHBndnR6eGl0cmdyZ29icmxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4MjUxMjIsImV4cCI6MjEwMDQwMTEyMn0.hYarYerZVZEq0QxU4qLu_OIV-gWcmAJ3MCw-nD3yrzs';
+
+  function nacitaj(cesta) {
+    return fetch(DB + cesta, { headers: { apikey: KLUC, Authorization: 'Bearer ' + KLUC } })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+
+  /* ---------- jazyk ---------- */
+  var JAZYKY = ['sk', 'pl', 'en'];
+  var SLOVNIK = {
+    'nav.domov':      { sk: 'Domov',          pl: 'Strona główna', en: 'Home' },
+    'nav.objekty':    { sk: 'Objekty',        pl: 'Obiekty',       en: 'Stays' },
+    'nav.onas':       { sk: 'O nás',          pl: 'O nas',         en: 'About' },
+    'nav.kontakt':    { sk: 'Kontakt',        pl: 'Kontakt',       en: 'Contact' },
+    'spat':           { sk: 'Späť na prehľad', pl: 'Powrót do przeglądu', en: 'Back to all stays' },
+    'obsadenost':     { sk: 'Obsadenosť',     pl: 'Dostępność',    en: 'Availability' },
+    'obsadene':       { sk: 'Obsadené',       pl: 'Zajęte',        en: 'Booked' },
+    'volne':          { sk: 'Voľné',          pl: 'Wolne',         en: 'Available' },
+    'kal.nacitavam':  { sk: 'Načítavam obsadenosť…', pl: 'Wczytuję dostępność…', en: 'Loading availability…' },
+    'kal.chyba':      { sk: 'Obsadenosť sa nepodarilo načítať. Napíšte nám a radi vám termín potvrdíme.',
+                        pl: 'Nie udało się wczytać dostępności. Napisz do nas, chętnie potwierdzimy termin.',
+                        en: 'Availability could not be loaded. Message us and we will confirm your dates.' },
+    'kal.ziadne':     { sk: 'V najbližších mesiacoch nemáme zaznamenanú žiadnu obsadenosť.',
+                        pl: 'W najbliższych miesiącach nie mamy zapisanych rezerwacji.',
+                        en: 'No bookings recorded for the coming months.' },
+    'kal.skor':       { sk: 'Skoršie',        pl: 'Wcześniej',     en: 'Earlier' },
+    'kal.neskor':     { sk: 'Neskôr',         pl: 'Później',       en: 'Later' },
+    'wa.napiste':     { sk: 'Napísať na WhatsApp', pl: 'Napisz na WhatsApp', en: 'Message on WhatsApp' },
+    'wa.sprava':      { sk: 'Dobrý deň, mám záujem o {o}. Prosím o viac informácií.',
+                        pl: 'Dzień dobry, jestem zainteresowany/a {o}. Proszę o więcej informacji.',
+                        en: 'Hello, I am interested in {o}. Could you send me more information?' },
+    'zavolat':        { sk: 'Zavolať',        pl: 'Zadzwoń',       en: 'Call' },
+    'kapacita':       { sk: 'Kapacita',       pl: 'Pojemność',     en: 'Capacity' },
+    'spalne':         { sk: 'Spálne',         pl: 'Sypialnie',     en: 'Bedrooms' },
+    'rozloha':        { sk: 'Rozloha',        pl: 'Powierzchnia',  en: 'Area' },
+    'cenaod':         { sk: 'Cena od',        pl: 'Cena od',       en: 'From' },
+    'osob':           { sk: 'osôb',           pl: 'osób',          en: 'guests' },
+    'vybavenie':      { sk: 'Vybavenie',      pl: 'Wyposażenie',   en: 'Amenities' },
+    'galeria':        { sk: 'Fotogaléria',    pl: 'Galeria',       en: 'Gallery' },
+    'podorysy':       { sk: 'Pôdorysy',       pl: 'Rzuty',         en: 'Floor plans' },
+    'izby':           { sk: 'Izby',           pl: 'Pokoje',        en: 'Rooms' },
+    'rezervacia':     { sk: 'Rezervácia',     pl: 'Rezerwacja',    en: 'Booking' },
+    'izieb':          { sk: 'izieb',          pl: 'pokoi',         en: 'bedrooms' },
+    'plochy':         { sk: 'm² plochy',      pl: 'm² powierzchni', en: 'm² of space' },
+    'book.nadpis':    { sk: 'Voľný termín si overte telefonicky',
+                        pl: 'Wolny termin potwierdzimy telefonicznie',
+                        en: 'Check availability by phone' },
+    'book.text':      { sk: 'Zavolajte alebo napíšte — ozveme sa zvyčajne do hodiny.',
+                        pl: 'Zadzwoń lub napisz — zwykle odpowiadamy w ciągu godziny.',
+                        en: 'Call or message us — we usually reply within an hour.' }
+  };
+  var MESIACE = {
+    sk: ['Január','Február','Marec','Apríl','Máj','Jún','Júl','August','September','Október','November','December'],
+    pl: ['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'],
+    en: ['January','February','March','April','May','June','July','August','September','October','November','December']
+  };
+  var DNI = {
+    sk: ['Po','Ut','St','Št','Pi','So','Ne'],
+    pl: ['Pn','Wt','Śr','Cz','Pt','So','Nd'],
+    en: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
+  };
+
+  function zvolenyJazyk() {
+    var z = new URLSearchParams(location.search).get('lang');
+    if (JAZYKY.indexOf(z) < 0) { try { z = localStorage.getItem('jamy-jazyk'); } catch (e) { z = null; } }
+    if (JAZYKY.indexOf(z) < 0) {
+      var n = (navigator.language || 'sk').slice(0, 2).toLowerCase();
+      z = n === 'pl' ? 'pl' : 'sk';   // predvolene slovencina, EN si navstevnik prepne
+    }
+    return z;
+  }
+  var jazyk = zvolenyJazyk();
+  function t(k) { var z = SLOVNIK[k]; return z ? (z[jazyk] || z.sk) : k; }
+  function text(h) { return h && typeof h === 'object' ? (h[jazyk] || h.sk || '') : (h || ''); }
+
+  function nastavJazyk(z) {
+    if (JAZYKY.indexOf(z) < 0) return;
+    jazyk = z;
+    try { localStorage.setItem('jamy-jazyk', z); } catch (e) {}
+    document.documentElement.lang = z;
+    prelozStranku();
+    if (OBJEKT) { vyplnObjekt(); kresliKalendar(); }
+  }
+
+  function prelozStranku() {
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.lang === jazyk ? 'true' : 'false');
+    });
+  }
+
+  /* ---------- prepínač jazyka ---------- */
+  function vlozPrepinac() {
+    var nav = document.querySelector('.nav .wrap') || document.querySelector('.nav');
+    if (!nav || nav.querySelector('.lang')) return;
+    var d = document.createElement('div');
+    d.className = 'lang';
+    d.innerHTML = JAZYKY.map(function (z) {
+      return '<button type="button" data-lang="' + z + '" aria-pressed="' + (z === jazyk) + '">' + z.toUpperCase() + '</button>';
+    }).join('');
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-lang]');
+      if (b) nastavJazyk(b.dataset.lang);
+    });
+    nav.appendChild(d);
+  }
+
+  /* ---------- WhatsApp ---------- */
+  function wa(tel, nazov) {
+    return 'https://wa.me/' + String(tel).replace(/[^0-9]/g, '') +
+      '?text=' + encodeURIComponent(t('wa.sprava').replace('{o}', nazov));
+  }
+  function vyplnWhatsApp(nazov, tel) {
+    document.querySelectorAll('a[data-wa]').forEach(function (a) {
+      var ct = a.dataset.wa || tel;
+      a.href = wa(ct, a.dataset.waNazov || nazov || 'Jamy House');
+      a.rel = 'noopener';
+      a.target = '_blank';
+    });
+  }
+
+  /* ---------- kalendár obsadenosti ---------- */
+  var REZERVACIE = null, posun = 0;
+
+  function den(d) { return d.toISOString().slice(0, 10); }
+  function obsadene() {
+    var m = {};
+    (REZERVACIE || []).forEach(function (r) {
+      var a = new Date(r.start_date + 'T12:00:00'), b = new Date(r.end_date + 'T12:00:00');
+      for (var d = new Date(a); d < b; d.setDate(d.getDate() + 1)) m[den(d)] = r.source || 'rucne';
+    });
+    return m;
+  }
+
+  function mesiac(rok, mes, mapa, dnes) {
+    var prvy = new Date(Date.UTC(rok, mes, 1));
+    var posunPrvy = (prvy.getUTCDay() + 6) % 7;         // pondelok = 0
+    var pocet = new Date(Date.UTC(rok, mes + 1, 0)).getUTCDate();
+    var h = '<div class="kal-mes"><p class="kal-nadpis">' + MESIACE[jazyk][mes] + ' ' + rok + '</p>' +
+      '<div class="kal-mriezka">' + DNI[jazyk].map(function (d) { return '<span class="kal-dn">' + d + '</span>'; }).join('');
+    for (var i = 0; i < posunPrvy; i++) h += '<span></span>';
+    for (var c = 1; c <= pocet; c++) {
+      var k = rok + '-' + String(mes + 1).padStart(2, '0') + '-' + String(c).padStart(2, '0');
+      var tr = mapa[k] ? 'kal-obs' : 'kal-vol';
+      if (k < dnes) tr = 'kal-min';
+      h += '<span class="' + tr + '">' + c + '</span>';
+    }
+    return h + '</div></div>';
+  }
+
+  function kresliKalendar() {
+    var box = document.getElementById('obsadenost');
+    if (!box) return;
+    if (REZERVACIE === null) { box.innerHTML = '<p class="kal-stav">' + t('kal.nacitavam') + '</p>'; return; }
+    if (REZERVACIE === false) { box.innerHTML = '<p class="kal-stav">' + t('kal.chyba') + '</p>'; return; }
+    var mapa = obsadene(), dnes = den(new Date());
+    var z = new Date(); z.setDate(1); z.setMonth(z.getMonth() + posun);
+    var h = '<div class="kal-hlava"><h3 data-t="obsadenost">' + t('obsadenost') + '</h3>' +
+      '<div class="kal-ovl"><button type="button" data-kal="-1" aria-label="' + t('kal.skor') + '">←</button>' +
+      '<button type="button" data-kal="1" aria-label="' + t('kal.neskor') + '">→</button></div></div><div class="kal-par">';
+    h += mesiac(z.getFullYear(), z.getMonth(), mapa, dnes);
+    var d2 = new Date(z); d2.setMonth(d2.getMonth() + 1);
+    h += mesiac(d2.getFullYear(), d2.getMonth(), mapa, dnes);
+    h += '</div><p class="kal-leg"><span class="kal-obs"></span>' + t('obsadene') +
+         '<span class="kal-vol"></span>' + t('volne') + '</p>';
+    if (!REZERVACIE.length) h += '<p class="kal-stav">' + t('kal.ziadne') + '</p>';
+    box.innerHTML = h;
+    box.querySelectorAll('[data-kal]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        posun = Math.max(0, Math.min(18, posun + Number(b.dataset.kal)));
+        kresliKalendar();
+      });
+    });
+  }
+
+  /* ---------- živé údaje objektu ---------- */
+  var OBJEKT = document.querySelector('[data-objekt]');
+  OBJEKT = OBJEKT ? OBJEKT.dataset.objekt : null;
+  var UDAJE = null;
+
+  function vyplnObjekt() {
+    if (!UDAJE) return;
+    document.querySelectorAll('[data-db]').forEach(function (el) {
+      var v = UDAJE[el.dataset.db];
+      if (v === undefined || v === null) return;
+      el.textContent = typeof v === 'object' ? text(v) : v;
+    });
+    vyplnWhatsApp(text(UDAJE.name), UDAJE.contact);
+  }
+
+  /* ---------- štart ---------- */
+  document.documentElement.lang = jazyk;
+  vlozPrepinac();
+  prelozStranku();
+  vyplnWhatsApp(document.title.split('—')[0].trim(), '+421911392233');
+
+  if (OBJEKT) {
+    kresliKalendar();
+    nacitaj('/properties?id=eq.' + encodeURIComponent(OBJEKT) + '&select=*')
+      .then(function (d) { UDAJE = d[0]; vyplnObjekt(); })
+      .catch(function () {});
+    nacitaj('/property_bookings?property_id=eq.' + encodeURIComponent(OBJEKT) +
+            '&select=start_date,end_date,source&order=start_date.asc')
+      .then(function (d) { REZERVACIE = d; kresliKalendar(); })
+      .catch(function () { REZERVACIE = false; kresliKalendar(); });
+  }
+
+  window.JamySk = { jazyk: function () { return jazyk; }, nastavJazyk: nastavJazyk, wa: wa };
+})();

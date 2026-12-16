@@ -294,3 +294,54 @@ footer .wrap{padding-block:2.2rem;display:flex;flex-wrap:wrap;gap:1.25rem;align-
 @media (max-width:980px){.grid-svcs{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:720px){.grid-stays,.grid-svcs{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.card-stay:hover{transform:none}.card-stay:hover .ph img{transform:none}}
+
+/* ===== prepínač jazyka ===== */
+.lang{display:flex;gap:.15rem;margin-left:1rem;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:999px;padding:.15rem}
+.lang button{background:none;border:0;border-radius:999px;padding:.25rem .6rem;font:inherit;font-size:.74rem;
+  letter-spacing:.06em;color:var(--muted);cursor:pointer;line-height:1.6}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+/* ===== kalendár obsadenosti ===== */
+.kal{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(1rem,3vw,1.75rem)}
+.kal-hlava{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.1rem;flex-wrap:wrap}
+.kal-hlava h3{font-family:var(--display);font-size:1.15rem;font-weight:500;margin:0}
+.kal-ovl{display:flex;gap:.4rem}
+.kal-ovl button{width:34px;height:34px;border:1px solid var(--line);background:var(--surface);border-radius:999px;
+  color:var(--ink);cursor:pointer;font-size:.95rem;line-height:1}
+.kal-ovl button:hover{background:var(--surface-2)}
+.kal-ovl button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kal-par{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1rem,3vw,2rem)}
+.kal-mes{min-width:0}
+.kal-nadpis{font-family:var(--display);font-size:.92rem;font-weight:500;text-align:center;margin:0 0 .6rem;color:var(--ink)}
+.kal-mriezka{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.kal-mriezka span{display:flex;align-items:center;justify-content:center;aspect-ratio:1;
+  font-size:.76rem;border-radius:7px;font-variant-numeric:tabular-nums}
+.kal-dn{color:var(--muted);font-size:.66rem!important;letter-spacing:.04em;text-transform:uppercase}
+.kal-vol{background:#EDF4EE;color:#2E5B3A}
+.kal-obs{background:#F8E9E6;color:#8E4133;text-decoration:line-through}
+.kal-min{color:#C9C6BF}
+.kal-leg{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:1.1rem 0 0;
+  font-size:.78rem;color:var(--muted)}
+.kal-leg span{width:13px;height:13px;border-radius:4px;display:inline-block;flex:none}
+.kal-leg .kal-obs{margin-left:.9rem}
+.kal-stav{margin:.9rem 0 0;color:var(--muted);font-size:.84rem;text-align:center}
+@media (max-width:640px){
+  .kal-par{grid-template-columns:1fr}
+  .lang{margin-left:.5rem}
+}
+
+/* ===== WhatsApp tlačidlo ===== */
+.wa{display:inline-flex;align-items:center;gap:.55rem;background:#25D366;color:#073B22;border-radius:999px;
+  padding:.8rem 1.4rem;font-weight:600;font-size:.92rem;text-decoration:none;border:1px solid #1FBB59}
+.wa:hover{background:#1FBB59;color:#052C19}
+.wa:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wa svg{width:19px;height:19px;flex:none}
+.wa-mini{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;flex:none;border-radius:999px;border:1px solid #1FBB59;background:#25D366;
+  color:#073B22;text-decoration:none;margin-left:.45rem}
+.wa-mini:hover{background:#1FBB59}
+.wa-mini svg{width:17px;height:17px}
+.wa-mini:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
