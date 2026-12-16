@@ -5,7 +5,7 @@
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;font:14px/1.5 system-ui,-apple-system,sans-serif}
 img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Admin Jamy House</title>
+<title>Správa Jamy House</title>
 <meta name="claude:search" content="Ukážka správcovského rozhrania pre ubytovanie Jamy House v Habovke. Prepínaním roly vidno, čo smie vlastník a čo správca jedného objektu: zoznam objektov, úprava údajov a textov v troch jazykoch, fotky, pôdorysy, kalendáre z Booking.com a Airbnb, vybavenie a priradenie správcov. Vyzerá ako prehľadný administračný panel s bočným menu. Alternatívne názvy: admin panel jamy.sk, správa objektov, rezervačná administrácia.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap">
@@ -234,27 +234,47 @@ button,input,select,textarea{font:inherit;color:inherit}
   .u>div:nth-child(2){justify-content:flex-start!important}
   .zdroj .url{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 }
+
+.who .mail{font-size:.82rem;color:var(--ink-2)}
+.login{display:flex;justify-content:center;padding:clamp(2rem,8vh,5rem) 0}
+.login-box{width:min(380px,100%);background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--r);padding:clamp(1.4rem,4vw,2rem);display:flex;flex-direction:column;gap:.5rem}
+.login-box h1{font-size:1.4rem;margin:0}
+.login-box p{margin:0 0 .8rem;color:var(--ink-3);font-size:.86rem}
+.login-box label{font-size:.78rem;color:var(--ink-2);margin-top:.5rem}
+.login-box input{background:var(--bg);border:1px solid var(--line-2);border-radius:var(--r);
+  padding:.6rem .7rem;font:inherit;font-size:.9rem;color:var(--ink)}
+.login-box input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.login-box .btn{margin-top:1.1rem;justify-content:center}
+.chyba{color:#9B3B2E;background:#FBEDEA;border:1px solid #F0D2CB;border-radius:var(--r);
+  padding:.6rem .7rem;font-size:.84rem;margin:.9rem 0 0!important}
+.chyba[hidden]{display:none!important}
+.nahravam{opacity:.55;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
-<div class="demo"><div class="in gut">
-  <b>Ukážka</b>
-  <span>Takto by mohol vyzerať admin po doplnení. Nie je napojený na jamy.sk — zmeny tu sa nikam neukladajú a živú stránku neovplyvnia.</span>
-</div></div>
-
 <header class="top"><div class="in gut">
   <div class="logo">jamy<i>.</i>sk <small>Správa objektov</small></div>
-  <div class="who">
-    <label for="rola">Prihlásený ako</label>
-    <select class="sel" id="rola">
-      <option value="owner">Vlastník — vidí všetko</option>
-      <option value="penzion">Správca penziónu</option>
-      <option value="gabo">Správca objektov Gabo</option>
-    </select>
+  <div class="who" id="ucet" hidden>
+    <span class="mail" id="mojmail"></span>
+    <button class="btn" type="button" id="odhlasit">Odhlásiť sa</button>
   </div>
 </div></header>
 
-<div class="shell gut">
+<section class="login" id="prihlasenie" hidden>
+  <form class="login-box" id="formular">
+    <h1>Prihlásenie</h1>
+    <p>Prihláste sa tým istým e-mailom a heslom ako do admina na jamy.sk.</p>
+    <label for="email">E-mail</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="heslo">Heslo</label>
+    <input id="heslo" type="password" autocomplete="current-password" required>
+    <button class="btn prim" type="submit" id="prihlasit">Prihlásiť sa</button>
+    <p class="chyba" id="chyba" hidden></p>
+  </form>
+</section>
+
+<div class="shell gut" id="rozhranie" hidden>
   <nav class="side" id="menu" aria-label="Sekcie"></nav>
   <main id="plocha"></main>
 </div>

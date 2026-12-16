@@ -53,7 +53,14 @@
                         en: 'Check availability by phone' },
     'book.text':      { sk: 'Zavolajte alebo napíšte — ozveme sa zvyčajne do hodiny.',
                         pl: 'Zadzwoń lub napisz — zwykle odpowiadamy w ciągu godziny.',
-                        en: 'Call or message us — we usually reply within an hour.' }
+                        en: 'Call or message us — we usually reply within an hour.' },
+    'prehliadky':     { sk: '360° prehliadka',  pl: 'Wirtualny spacer', en: '360° tour' },
+    'maps':           { sk: 'Prehliadka v Google Maps', pl: 'Spacer w Google Maps', en: 'Google Maps tour' },
+    'maps.popis':     { sk: 'Otvorí sa prehliadka okolia priamo v Google Maps.',
+                        pl: 'Otworzy się spacer po okolicy w Google Maps.',
+                        en: 'Opens a street-level tour of the surroundings in Google Maps.' },
+    'foto360':        { sk: '360° fotka',       pl: 'Zdjęcie 360°',  en: '360° photo' },
+    'bodov':          { sk: 'bodov',           pl: 'punktów',       en: 'points' }
   };
   var MESIACE = {
     sk: ['Január','Február','Marec','Apríl','Máj','Jún','Júl','August','September','Október','November','December'],
@@ -85,7 +92,7 @@
     try { localStorage.setItem('jamy-jazyk', z); } catch (e) {}
     document.documentElement.lang = z;
     prelozStranku();
-    if (OBJEKT) { vyplnObjekt(); kresliKalendar(); }
+    if (OBJEKT) { vyplnObjekt(); kresliKalendar(); kresliPrehliadky(); }
   }
 
   function prelozStranku() {
@@ -179,6 +186,74 @@
     });
   }
 
+  /* ---------- 360° prehliadky ---------- */
+  var MAPS = 'https://www.google.com/maps/@49.2722222,19.6045222,3a,75y,90t/data=!3m7!1e1!3m5!1sCIABIhCLW0Yjbh-r4szZo1UhuTIE!2e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAFP8RcOv1oqSsuYpxgHPYN7Avdlvdr0BNknGn2Ko8ik425ysA1GPDityUGN7umFIChm9T_CwaVGBJvAsh6KUPIwD5y4Q1f6vh2p8oQEjRUVKznWkpMOpKuuVw3kQhQAEmook_N8EhQd23lSjYU2S%3Dw900-h600-k-no-pi0-ya22-ro0-fo100!7i8192!8i4096?entry=ttu';
+  var PANORAMY = null;
+
+  function obrazok360(u) { return u && u.charAt(0) === '/' ? 'https://www.jamy.sk' + u : u; }
+
+  function kresliPrehliadky() {
+    var box = document.getElementById('prehliadky');
+    if (!box) return;
+    var p = PANORAMY || [];
+    box.hidden = false;
+    var dlazdice = '';
+    if (p.length) {
+      dlazdice = '<button type="button" class="p360-k" data-p360="0">' +
+        '<img src="' + obrazok360(p[0].url) + '" alt="" loading="lazy" decoding="async">' +
+        '<span>' + t('prehliadky') + (p.length > 1 ? ' — ' + p.length + ' ' + t('bodov') : '') + '</span></button>';
+    }
+    if (OBJEKT === 'horska-chata') {   // prehliadka Google Maps je nasnimana pri penzione
+      dlazdice += '<a class="p360-k p360-maps" href="' + MAPS + '" target="_blank" rel="noopener">' +
+        '<span class="p360-ik" aria-hidden="true">⌖</span><span data-t="maps">' + t('maps') + '</span></a>';
+    }
+    if (!dlazdice) { box.hidden = true; return; }
+    box.innerHTML = '<div class="wrap"><h2 data-t="prehliadky">' + t('prehliadky') + '</h2>' +
+      '<div class="p360">' + dlazdice + '</div>' +
+      (OBJEKT === 'horska-chata' ? '<p class="p360-pozn" data-t="maps.popis">' + t('maps.popis') + '</p>' : '') +
+      '</div>';
+  }
+
+  /* prezeranie panorám */
+  var prehliadkaIndex = 0, vrstva = null;
+  function otvorPrehliadku(i) {
+    var p = PANORAMY || [];
+    if (!p.length) return;
+    prehliadkaIndex = (i + p.length) % p.length;
+    if (!vrstva) {
+      vrstva = document.createElement('div');
+      vrstva.className = 'p360-lb';
+      vrstva.innerHTML = '<button class="p360-x" type="button" aria-label="Zavrieť">×</button>' +
+        '<button class="p360-sip p360-vlavo" type="button" aria-label="←">←</button>' +
+        '<img alt=""><button class="p360-sip p360-vpravo" type="button" aria-label="→">→</button>' +
+        '<span class="p360-poc"></span>';
+      document.body.appendChild(vrstva);
+      vrstva.addEventListener('click', function (e) {
+        if (e.target.classList.contains('p360-x') || e.target === vrstva) zavriPrehliadku();
+        else if (e.target.classList.contains('p360-vlavo')) otvorPrehliadku(prehliadkaIndex - 1);
+        else if (e.target.classList.contains('p360-vpravo')) otvorPrehliadku(prehliadkaIndex + 1);
+      });
+    }
+    vrstva.querySelector('img').src = obrazok360(p[prehliadkaIndex].url);
+    vrstva.querySelector('.p360-poc').textContent = (prehliadkaIndex + 1) + ' / ' + p.length;
+    vrstva.classList.add('je-vidno');
+    document.body.style.overflow = 'hidden';
+  }
+  function zavriPrehliadku() {
+    if (vrstva) vrstva.classList.remove('je-vidno');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-p360]');
+    if (b) otvorPrehliadku(Number(b.dataset.p360));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!vrstva || !vrstva.classList.contains('je-vidno')) return;
+    if (e.key === 'Escape') zavriPrehliadku();
+    if (e.key === 'ArrowLeft') otvorPrehliadku(prehliadkaIndex - 1);
+    if (e.key === 'ArrowRight') otvorPrehliadku(prehliadkaIndex + 1);
+  });
+
   /* ---------- živé údaje objektu ---------- */
   var OBJEKT = document.querySelector('[data-objekt]');
   OBJEKT = OBJEKT ? OBJEKT.dataset.objekt : null;
@@ -205,6 +280,10 @@
     nacitaj('/properties?id=eq.' + encodeURIComponent(OBJEKT) + '&select=*')
       .then(function (d) { UDAJE = d[0]; vyplnObjekt(); })
       .catch(function () {});
+    nacitaj('/property_panoramas?property_id=eq.' + encodeURIComponent(OBJEKT) +
+            '&select=url,label,sort_order&order=sort_order.asc')
+      .then(function (d) { PANORAMY = d; kresliPrehliadky(); })
+      .catch(function () { PANORAMY = []; kresliPrehliadky(); });
     nacitaj('/property_bookings?property_id=eq.' + encodeURIComponent(OBJEKT) +
             '&select=start_date,end_date,source&order=start_date.asc')
       .then(function (d) { REZERVACIE = d; kresliKalendar(); })
