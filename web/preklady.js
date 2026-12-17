@@ -607,4 +607,6 @@ window.JAMY_PREKLADY = {
   "Facebook": ["Facebook", "Facebook"],
   "Jamy House na Facebooku": ["Jamy House na Facebooku", "Jamy House on Facebook"],
   "Sociálne siete": ["Media społecznościowe", "Social media"],
+  "Instagram": ["Instagram", "Instagram"],
+  "Jamy Resort na Instagrame": ["Jamy Resort na Instagramie", "Jamy Resort on Instagram"],
 };

@@ -545,3 +545,4 @@ a.plan{text-decoration:none}
 .soc svg{width:20px;height:20px;flex:none}
 .soc a[href*="facebook"] svg{color:#1877F2}
 footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.soc a[href*="instagram"] svg{color:#E1306C}
