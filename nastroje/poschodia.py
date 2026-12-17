@@ -50,7 +50,7 @@ def tabs(aktivny):
         cls = ' class="je"' if p['subor'] == aktivny else ''
         cur = ' aria-current="page"' if p['subor'] == aktivny else ''
         out.append('<a%s%s href="%s"><img src="img/pod/%s.jpg" alt="" width="1680" height="1120" loading="lazy"><span>%s</span></a>' % (
-            cls, cur, p['subor'], {'penzion-prizemie.html': 'pod-0-prizemie', 'penzion-poschodie.html': 'pod-1-poschodie', 'penzion-podkrovie.html': 'podkrovie-11'}[p['subor']], p['kratko']))
+            cls, cur, p['subor'], {'penzion-prizemie.html': 'pod-0-prizemie', 'penzion-poschodie.html': 'pod-1-poschodie', 'penzion-podkrovie.html': 'pod-2-podkrovie-zhora'}[p['subor']], p['kratko']))
     return '<nav class="poschodia" aria-label="Poschodia penziónu">' + ''.join(out) + '</nav>'
 
 def strana(p):
