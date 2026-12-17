@@ -506,4 +506,7 @@ window.JAMY_PREKLADY = {
   "každý večer": ["każdego wieczoru", "every evening"],
   "17 – 22 h": ["17 – 22", "5 – 10 pm"],
   "30 € / 2 hodiny": ["30 € / 2 godziny", "€30 / 2 hours"],
+  "Rezervovať cez WhatsApp": ["Zarezerwuj przez WhatsApp", "Book via WhatsApp"],
+  "Rezervovať saunu cez WhatsApp": ["Zarezerwuj saunę przez WhatsApp", "Book the sauna via WhatsApp"],
+  "Saunu si rezervujte cez formulár vyššie": ["Zarezerwuj saunę przez formularz powyżej", "Book the sauna using the form above"],
 };

@@ -33,17 +33,36 @@
     });
   }
 
-  function obnovToken() {
-    if (!SEDENIE || !SEDENIE.refresh_token) return Promise.reject(new Error('bez sedenia'));
-    return fetch(SB + '/auth/v1/token?grant_type=refresh_token', {
-      method: 'POST',
-      headers: { apikey: KLUC, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refresh_token: SEDENIE.refresh_token })
-    }).then(function (r) {
-      if (!r.ok) throw new Error('obnova zlyhala');
-      return r.json();
-    }).then(function (d) { ulozSedenie(d); return d; });
+  function citajUlozene() { try { return JSON.parse(localStorage.getItem('jamy-sedenie') || 'null'); } catch (e) { return null; } }
+  /* Prístupový kľúč ešte platí aspoň minútu? Potom netreba obnovovať. */
+  function platnyKluc(s) {
+    try {
+      var p = JSON.parse(atob(s.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      return p.exp * 1000 - Date.now() > 60000;
+    } catch (e) { return false; }
   }
+  /* Obnova prihlásenia, ktorá funguje aj pri viacerých otvorených kartách:
+     vždy vezme najnovší kľúč z pamäte prehliadača a odhlási len vtedy,
+     keď server kľúč naozaj odmietne (nie pri výpadku internetu). */
+  var obnovaBezi = null;
+  function obnovToken() {
+    var ul = citajUlozene();
+    if (ul && ul.refresh_token) SEDENIE = ul;
+    if (!SEDENIE || !SEDENIE.refresh_token) return Promise.reject(new Error('prihlas'));
+    if (obnovaBezi) return obnovaBezi;
+    var pouzity = SEDENIE.refresh_token;
+    obnovaBezi = fetch(SB + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST', headers: { apikey: KLUC, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: pouzity })
+    }).then(function (r) {
+      if (r.ok) return r.json().then(function (d) { ulozSedenie(d); return d; });
+      var nove = citajUlozene();
+      if (nove && nove.refresh_token && nove.refresh_token !== pouzity) { SEDENIE = nove; return nove; }
+      var e = new Error('prihlas'); e.neplatne = r.status === 400 || r.status === 401; throw e;
+    }).then(function (d) { obnovaBezi = null; return d; }, function (e) { obnovaBezi = null; throw e; });
+    return obnovaBezi;
+  }
+  window.addEventListener('storage', function (e) { if (e.key === 'jamy-sedenie') SEDENIE = citajUlozene(); });
 
   function token() { return SEDENIE ? SEDENIE.access_token : KLUC; }
 
@@ -673,7 +692,11 @@
 
   /* ---------- začiatok ---------- */
   if (SEDENIE && SEDENIE.access_token) {
-    obnovToken().then(ukazAdmin).catch(function () { ulozSedenie(null); ukazPrihlasenie(); });
+    if (platnyKluc(SEDENIE)) ukazAdmin();
+    else obnovToken().then(ukazAdmin).catch(function (e) {
+      if (e && e.neplatne) { ulozSedenie(null); ukazPrihlasenie(); }
+      else { ukazAdmin(); hlas('Slabé pripojenie — ak sa nič nenačíta, obnovte stránku.', 6000); }
+    });
   } else {
     ukazPrihlasenie();
   }
