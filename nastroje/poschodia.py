@@ -4,7 +4,8 @@ a doplní ich texty do preklady.js. Spustenie: python3 nastroje/poschodia.py"""
 import os, re, json
 WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'web')
 pen = open(os.path.join(WEB, 'penzion.html'), encoding='utf-8').read()
-SAUNA_A = re.search(r'<a class="nav-sauna".*?</a>\s*<a class="nav-pov".*?</a>', pen, re.S).group(0)
+SAUNA_A = re.search(r'<a class="nav-sauna".*?</a>', pen, re.S).group(0)
+POV_A = re.search(r'<a class="nav-pov".*?</a>', pen, re.S).group(0)
 BOOK = re.search(r'<section class="book" id="rezervacia">.*?</section>', pen, re.S).group(0)
 WA_SVG = ''
 
@@ -92,6 +93,7 @@ def strana(p):
     </nav>
     %(sauna)s
     <span class="call">+421 911 392 233</span>
+    %(pov)s
   </div>
 </header>
 
@@ -214,7 +216,7 @@ def strana(p):
 <script src="preklady.js"></script>
 <script src="jamy.js"></script>
 </html>
-''' % dict(p, snimky=p['video'].split('-')[0], sauna=SAUNA_A, tabs=tabs(p['subor']), obsah=obsah, sekcia_pohlady=sekcia_pohlady,
+''' % dict(p, snimky=p['video'].split('-')[0], sauna=SAUNA_A, pov=POV_A, tabs=tabs(p['subor']), obsah=obsah, sekcia_pohlady=sekcia_pohlady,
            fotky=fotky, book=BOOK, js=js)
 
 for p in POSCHODIA:

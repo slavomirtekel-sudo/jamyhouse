@@ -72,8 +72,8 @@ STRANA = HEAD + '''<title>Povinnosti hostí a online registrácia — Jamy House
     <a class="brand" href="/"><img src="img/znacka-cierna.png" alt="" width="190" height="140"><span>JAMY HOUSE</span></a>
     <nav><a href="#povinnosti">Povinnosti</a><a href="#registracia">Registrácia</a><a href="#osobne-udaje">Osobné údaje</a></nav>
     ''' + SAUNA + '''
-    ''' + POV + '''
     <span class="call">+421 911 392 233</span>
+    ''' + POV + '''
   </div>
 </header>
 

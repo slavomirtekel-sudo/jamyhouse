@@ -609,13 +609,9 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 .reg [hidden]{display:none!important}
 .pov-hlava .pos-lede{margin-top:1rem}
 .foot-pov{color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
-/* tlačidlo Povinnosti hostí (§) v hornej lište — rovnaká veľkosť ako Sauna */
-.nav-pov{display:inline-flex;align-items:center;gap:.4rem;flex:none;padding:.42rem .9rem .42rem .75rem;border-radius:999px;
-  box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--on-deep,inherit);text-decoration:none;font-size:.85rem;font-weight:600;letter-spacing:.01em;white-space:nowrap}
-.nav-pov:hover,.nav-pov[aria-current]{background:var(--accent);color:#fff}
-.ik-par{display:inline-grid;place-items:center;width:19px;height:19px;flex:none;border-radius:50%;background:var(--accent);color:#fff;
-  font:700 14px/1 Georgia,"Times New Roman",serif}
-.nav-pov:hover .ik-par,.nav-pov[aria-current] .ik-par{background:#fff;color:var(--accent)}
-.nav-sauna+.nav-pov{margin-left:-.5rem}
-@media (max-width:420px){.nav-pov{padding:.38rem .7rem .38rem .6rem;font-size:.8rem}}
-@media (max-width:520px){.nav-pov span:not(.ik-par){display:none}.nav-pov{padding:7px}}
+/* tlačidlo § (povinnosti hostí) v hornej lište — vedľa prepínača jazykov */
+.nav-pov{display:inline-grid;place-items:center;flex:none;width:35px;height:35px;border-radius:50%;
+  background:var(--accent);color:#fff;text-decoration:none;font:700 19px/1 Georgia,"Times New Roman",serif;margin-right:-.4rem}
+.nav-pov:hover,.nav-pov[aria-current]{background:#755a31;color:#fff}
+.ik-par{display:block;transform:translateY(1px)}
+@media (max-width:420px){.nav-pov{width:32px;height:32px;font-size:17px}}
