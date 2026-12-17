@@ -43,6 +43,15 @@ jobs:
       - name: Skontrolovať preklady (PL/EN)
         run: python3 nastroje/kontrola-prekladov.py
 
+      # Každé nasadenie dostane novú verziu skriptov a štýlov, aby prehliadače
+      # návštevníkov nepoužívali staré súbory z pamäte (cache).
+      - name: Označiť verziu súborov
+        run: |
+          V=$(echo "${{ github.sha }}" | cut -c1-8)
+          sed -i -E "s#(src|href)=\"(jamy\.js|preklady\.js|styl\.css)(\?v=[^\"]*)?\"#\1=\"\2?v=$V\"#g" web/*.html
+          sed -i -E "s#/uprava\.js\?v=[^']*#/uprava.js?v=$V#" web/jamy.js
+          grep -ho '\(jamy\.js\|preklady\.js\|styl\.css\)?v=[0-9a-f]*' web/*.html | sort | uniq -c
+
       # Nahrávanie cez curl (FTPS s overeným certifikátom). Websupport zhadzoval
       # spojenie pri FTP-Deploy-Action, curl funguje spoľahlivo.
       - name: Nahrať na Websupport (FTPS)
