@@ -341,12 +341,16 @@
       var potvrd = 'Dobrý deň, ' + r.meno + ', potvrdzujeme vašu rezerváciu sauny v Jamy House: ' + denText(r.datum) + ', ' + cas +
         ', ' + r.osoby + ' os. Tešíme sa na vás! Jamy House';
       h += '<p class="sk-meno">' + esc(r.meno) + ' · ' + r.osoby + ' os.</p>' +
+        (r.cena ? '<p class="sk-cena">' + r.cena + ' €' + (r.vs ? ' · VS ' + esc(r.vs) : '') + ' · ' +
+          (r.zaplatene ? '<span class="chip ok">Zaplatené</span>' : '<span class="chip wa">Nezaplatené</span>') + '</p>' : '') +
         '<p class="sk-tel"><a href="tel:' + esc(r.telefon.replace(/[^0-9+]/g, '')) + '">' + esc(r.telefon) + '</a>' +
         (r.ubytovanie ? ' · ' + esc(r.ubytovanie) : '') + '</p>' +
         (r.poznamka ? '<p class="sk-pozn">„' + esc(r.poznamka) + '“</p>' : '') +
         '<div class="sk-akcie"><a class="btn sk-wa" target="_blank" rel="noopener" href="https://wa.me/' + esc(waCislo(r.telefon)) +
         '?text=' + esc(encodeURIComponent(potvrd)) + '">Chatovať cez WhatsApp</a>' +
         (r.stav === 'nova' ? '<button type="button" class="btn prim" data-sauna-stav="' + esc(r.id) + '|potvrdena">Potvrdiť</button>' : '') +
+        (r.stav !== 'zrusena' ? '<button type="button" class="btn" data-sauna-plat="' + esc(r.id) + '|' + (r.zaplatene ? '0' : '1') + '">' +
+          (r.zaplatene ? 'Zrušiť „zaplatené“' : 'Označiť ako zaplatené') + '</button>' : '') +
         (r.stav !== 'zrusena' ? '<button type="button" class="btn nebezp" data-sauna-stav="' + esc(r.id) + '|zrusena">Zrušiť</button>'
                               : '<button type="button" class="btn" data-sauna-stav="' + esc(r.id) + '|nova">Obnoviť</button>') +
         '</div>';
@@ -382,14 +386,14 @@
       '</div>';
     var buduce = SAUNA.filter(function (r) { return r.datum >= dnes && r.stav !== 'zrusena' && r.stav !== 'blokovane'; });
     var zoz = '<div class="panel"><div class="pad"><h2 class="sk-nad">Najbližšie rezervácie</h2>' +
-      (buduce.length ? '<div class="obal"><table class="tab-t"><thead><tr><th>Deň</th><th>Čas</th><th>Meno</th><th>Telefón</th><th>Osoby</th><th>Stav</th></tr></thead><tbody>' +
+      (buduce.length ? '<div class="obal"><table class="tab-t"><thead><tr><th>Deň</th><th>Čas</th><th>Meno</th><th>Telefón</th><th>Osoby</th><th>Cena</th><th>Stav</th></tr></thead><tbody>' +
         buduce.map(function (r) {
           var st = STAV_SAUNY[r.stav] || [r.stav, 'ne'];
           return '<tr><td><button type="button" class="sk-link" data-sauna-den="' + r.datum + '">' + esc(denText(r.datum)) + '</button></td><td>' +
             r.od_hod + ':00 – ' + r.do_hod + ':00</td><td>' + esc(r.meno) + '</td><td><a href="https://wa.me/' + esc(waCislo(r.telefon)) +
-            '" target="_blank" rel="noopener">' + esc(r.telefon) + '</a></td><td>' + r.osoby + '</td><td><span class="chip ' + st[1] + '">' + esc(st[0]) + '</span></td></tr>';
+            '" target="_blank" rel="noopener">' + esc(r.telefon) + '</a></td><td>' + r.osoby + '</td><td>' + (r.cena ? r.cena + ' €' + (r.zaplatene ? ' ✓' : '') : '') + '</td><td><span class="chip ' + st[1] + '">' + esc(st[0]) + '</span></td></tr>';
         }).join('') + '</tbody></table></div>' : '<p class="sk-prazdne">Zatiaľ žiadne rezervácie.</p>') + '</div></div>';
-    return '<div class="head"><div><h1>Sauna</h1><p>Rezervácie z webu jamy.sk/wellness. Večery 17:00 – 22:00, najviac 6 osôb.</p></div></div>' +
+    return '<div class="head"><div><h1>Sauna</h1><p>Rezervácie z webu jamy.sk/wellness. Večery 17:00 – 22:00, najviac 6 osôb, 15 € / hod. (min. 2 h). Platba QR kódom na účet SK18 5600 0000 0085 6568 7002.</p></div></div>' +
       '<div class="sk-grid">' + kal + den + '</div>' + zoz;
   }
   function nacitajSaunu() {
@@ -531,6 +535,13 @@
       }).then(function () { return nacitajSaunu(); }).then(function () {
         kresli(); hlas(cs[1] === 'potvrdena' ? 'Potvrdené. Napíšte hosťovi cez WhatsApp.' : 'Uložené.');
       }).catch(function (err) { b.disabled = false; hlas('Nepodarilo sa: ' + err.message, 6000); });
+      return;
+    }
+    if (b.dataset.saunaPlat) {
+      var pz = b.dataset.saunaPlat.split('|'); b.disabled = true;
+      api('/sauna_rezervacie?id=eq.' + encodeURIComponent(pz[0]), { method: 'PATCH', telo: { zaplatene: pz[1] === '1' } })
+        .then(function () { return nacitajSaunu(); }).then(function () { kresli(); hlas('Uložené.'); })
+        .catch(function (err) { b.disabled = false; hlas('Nepodarilo sa: ' + err.message, 6000); });
       return;
     }
     if (b.dataset.saunaBlok) {

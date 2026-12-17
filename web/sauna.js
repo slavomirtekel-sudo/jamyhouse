@@ -7,6 +7,8 @@
   var KLUC = (window.JamySk && JamySk.uprava && JamySk.uprava.KLUC) || '';
   var TEL_SPRAVCA = '421907218788';
   var OD_MIN = 17, OD_MAX = 20, KONIEC = 22, MAX_OSOB = 6, DNI_DOPREDU = 90;
+  var MIN_HOD = 2, CENA_HOD = 15;                       // 30 € za 2 hodiny
+  var IBAN = 'SK1856000000008565687002', PRIJEMCA = 'JAMY HOUSE';
   var box = document.getElementById('sauna');
   if (!box || !KLUC) return;
 
@@ -50,6 +52,14 @@
                   en: 'Please also send the WhatsApp message so the manager knows right away. You will get a confirmation at {t}.' },
     waZnova: { sk: 'Odoslať správu na WhatsApp', pl: 'Wyślij wiadomość na WhatsApp', en: 'Send the WhatsApp message' },
     dalsia: { sk: 'Nová rezervácia', pl: 'Nowa rezerwacja', en: 'New booking' },
+    cena: { sk: 'Cena', pl: 'Cena', en: 'Price' },
+    hodiny: { sk: 'h', pl: 'godz.', en: 'h' },
+    zaplatte: { sk: 'Zaplaťte cez QR kód', pl: 'Zapłać kodem QR', en: 'Pay by QR code' },
+    qrText: { sk: 'Naskenujte ho v bankovej aplikácii — suma aj údaje sa vyplnia samé.', pl: 'Zeskanuj go w aplikacji bankowej (słowackiej) — kwota i dane uzupełnią się same. Możesz też zapłacić przelewem na poniższe konto.', en: 'Scan it in your (Slovak) banking app — the amount and details fill in automatically. You can also pay by bank transfer to the account below.' },
+    suma: { sk: 'Suma', pl: 'Kwota', en: 'Amount' },
+    ucet: { sk: 'Účet (IBAN)', pl: 'Konto (IBAN)', en: 'Account (IBAN)' },
+    prijemca: { sk: 'Príjemca', pl: 'Odbiorca', en: 'Beneficiary' },
+    vs: { sk: 'Variabilný symbol', pl: 'Symbol zmienny (tytuł)', en: 'Variable symbol (reference)' },
     legObs: { sk: 'obsadené', pl: 'zajęte', en: 'booked' },
     legVyb: { sk: 'vybraný deň', pl: 'wybrany dzień', en: 'selected day' }
   };
@@ -107,6 +117,7 @@
   }
   function moznyZaciatok(den, h) {
     if (obsadenaHodina(den, h)) return false;
+    if (maxKoniec(den, h) < h + MIN_HOD) return false;
     var z = zKluca(den); z.setHours(h, 0, 0, 0);
     return z - terazSk() >= 2 * 3600 * 1000;
   }
@@ -151,7 +162,7 @@
       var b = e.target.closest('button[data-d]'); if (!b || b.disabled) return;
       S.den = b.dataset.d; S.od = null; S.do = null;
       for (var h = OD_MIN; h <= OD_MAX; h++) if (moznyZaciatok(S.den, h)) { S.od = h; break; }
-      if (S.od !== null) S.do = Math.min(S.od + 2, maxKoniec(S.den, S.od));
+      if (S.od !== null) S.do = S.od + MIN_HOD;
       kresliKal(); kresliCasy(); chyba('');
     });
     box.querySelector('.sa-casy').addEventListener('click', function (e) {
@@ -159,7 +170,7 @@
       if (b.dataset.od) {
         S.od = +b.dataset.od;
         var mx = maxKoniec(S.den, S.od);
-        if (S.do === null || S.do <= S.od || S.do > mx) S.do = Math.min(S.od + 2, mx);
+        if (S.do === null || S.do < S.od + MIN_HOD || S.do > mx) S.do = S.od + MIN_HOD;
       }
       if (b.dataset.do) S.do = +b.dataset.do;
       kresliCasy(); chyba('');
@@ -215,12 +226,15 @@
     h += '</div></div><div class="sa-riadok"><span>' + esc(t('koniec')) + '</span><div class="sa-hod">';
     var mx = maxKoniec(S.den, S.od);
     for (var k = OD_MIN + 1; k <= KONIEC; k++) {
-      var ok2 = k > S.od && k <= mx;
+      var ok2 = k >= S.od + MIN_HOD && k <= mx;
       h += '<button type="button" data-do="' + k + '"' + (k === S.do ? ' aria-pressed="true"' : '') + (ok2 ? '' : ' disabled') + '>' + hod(k) + '</button>';
     }
-    el.innerHTML = h + '</div></div>';
+    if (S.do !== null) h += '</div></div><p class="sa-cena">' + esc(t('cena')) + ': <b>' + cena(S.od, S.do) + ' €</b> <span>(' + (S.do - S.od) + ' ' + esc(t('hodiny')) + ' × ' + CENA_HOD + ' €)</span></p>';
+    else h += '</div></div>';
+    el.innerHTML = h;
   }
 
+  function cena(od, dO) { return (dO - od) * CENA_HOD; }
   function chyba(s) { var c = box.querySelector('.sa-chyba'); c.textContent = s; c.hidden = !s; }
 
   function sprava(r) {
@@ -228,6 +242,7 @@
       'Dátum: ' + datumSk(r.den) + '\n' +
       'Čas: ' + hod(r.od) + ' – ' + hod(r.do) + '\n' +
       'Počet osôb: ' + r.osoby + '\n' +
+      'Cena: ' + r.cena + ' € (VS ' + r.vs + ')\n' +
       'Meno: ' + r.meno + '\n' +
       'Telefón: ' + r.telefon + '\n' +
       'Napísať hosťovi na WhatsApp: https://wa.me/' + waCislo(r.telefon) + '\n' +
@@ -264,7 +279,9 @@
     rpc('sauna_rezervuj', {
       p_datum: r.den, p_od: r.od, p_do: r.do, p_osoby: r.osoby, p_meno: r.meno, p_telefon: r.telefon,
       p_ubytovanie: r.ubyt, p_poznamka: r.pozn || null, p_jazyk: jaz()
-    }).then(function () {
+    }).then(function (d) {
+      r.cena = (d && d.cena) || cena(r.od, r.do);
+      r.vs = (d && d.vs) || '';
       (S.obs[r.den] = S.obs[r.den] || []).push([r.od, r.do]);
       S.hotovo = r;
       var u = waOdkaz(r);
@@ -288,12 +305,26 @@
     if (j === 'pl') return n === 1 ? 'osoba' : n < 5 ? 'osoby' : 'osób';
     return n === 1 ? 'osoba' : n < 5 ? 'osoby' : 'osôb';
   }
+  function iban4(i) { return i.replace(/(.{4})/g, '$1 ').trim(); }
+  function platbaHtml(r) {
+    var poznamka = 'Sauna ' + datumKratko(r.den).replace(/ /g, '') + ' ' + r.od + '-' + r.do + ' h';
+    var qr = '';
+    try { if (window.JamyPlatba) qr = JamyPlatba.qrSvg({ suma: r.cena, vs: r.vs, sprava: poznamka, prijemca: PRIJEMCA, iban: IBAN }); } catch (e) { qr = ''; }
+    return '<div class="sa-platba"><h4>' + esc(t('zaplatte')) + '</h4>' +
+      (qr ? '<div class="sa-qr">' + qr + '<span class="sa-qr-suma">' + r.cena + ' €</span></div>' : '') +
+      '<p class="sa-qr-text">' + esc(t('qrText')) + '</p>' +
+      '<dl><dt>' + esc(t('suma')) + '</dt><dd><b>' + r.cena + ' €</b></dd>' +
+      '<dt>' + esc(t('ucet')) + '</dt><dd>' + esc(iban4(IBAN)) + '</dd>' +
+      '<dt>' + esc(t('prijemca')) + '</dt><dd>' + esc(PRIJEMCA) + '</dd>' +
+      (r.vs ? '<dt>' + esc(t('vs')) + '</dt><dd>' + esc(r.vs) + '</dd>' : '') + '</dl></div>';
+  }
   function kresliHotovo() {
     var r = S.hotovo, h = box.querySelector('.sa-hotovo');
     box.querySelector('.sa-kal').hidden = true; box.querySelector('.sa-form').hidden = true; h.hidden = false;
     h.innerHTML = '<p class="sa-ok">✓</p><h3>' + esc(t('hotovo')) + '</h3>' +
       '<p class="sa-suhrn"><b>' + esc(datumKratko(r.den)) + '</b> · ' + hod(r.od) + ' – ' + hod(r.do) + ' · ' + r.osoby + ' ' + esc(osobSlovo(r.osoby)) + '</p>' +
       '<p>' + esc(t('hotovoText').replace('{t}', r.telefon)) + '</p>' +
+      platbaHtml(r) +
       '<a class="btn fill dopyt-poslat" rel="noopener" target="_blank" href="' + esc(waOdkaz(r)) + '">' + esc(t('waZnova')) + '</a>' +
       '<button type="button" class="btn sa-znova">' + esc(t('dalsia')) + '</button>';
     h.querySelector('.sa-znova').addEventListener('click', function () {

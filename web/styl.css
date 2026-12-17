@@ -467,3 +467,13 @@ dialog.dopyt h3{font-size:1.25rem;padding-right:2rem}
 @media (max-width:420px){.nav-sauna{padding:.38rem .7rem .38rem .6rem;font-size:.8rem}.nav .wrap{gap:.5rem}.nav .brand span{font-size:.8rem}}
 @media (max-width:360px){.nav-sauna span{display:none}.nav-sauna{padding:.42rem}}
 @media (max-width:860px){.nav-sauna{margin-left:auto}}
+.sa-cena{font-size:1rem;padding:.55rem .75rem;border-radius:8px;background:var(--surface-2);margin-top:.2rem}
+.sa-cena b{font-size:1.15rem}.sa-cena span{color:var(--muted);font-size:.85rem}
+.sa-platba{width:100%;border:1px solid var(--line);border-radius:12px;padding:1.1rem;display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;background:#fff}
+.sa-platba h4{font-size:1.1rem;font-weight:600}
+.sa-qr{position:relative;width:250px;max-width:100%;padding:10px 10px 26px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.sa-qr svg{display:block;width:100%;height:auto}
+.sa-qr-suma{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:#E8A64A;color:#1a1a1c;font-weight:700;font-size:1.15rem;padding:.2rem .9rem;border-radius:999px;white-space:nowrap}
+.sa-qr-text{font-size:.88rem;color:var(--muted);margin-top:.6rem}
+.sa-platba dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .9rem;font-size:.92rem}
+.sa-platba dt{color:var(--muted)}.sa-platba dd{font-variant-numeric:tabular-nums;word-break:break-word}
