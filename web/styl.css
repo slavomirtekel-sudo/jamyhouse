@@ -121,7 +121,11 @@ p{margin:0}
 .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:2.25rem}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:1.3rem}
 .card .who{font-size:.78rem;color:var(--muted);margin-bottom:.6rem;min-height:2.4em}
-.card .num{font-family:var(--display);font-size:1.35rem;font-weight:600;font-variant-numeric:tabular-nums}
+.card .num{font-family:var(--display);font-size:1.35rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.card a.num:hover{color:var(--accent)}
+.num-row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.num-row .wa-mini{margin-left:0;width:40px;height:40px}
+.num-row .wa-mini svg{width:22px;height:22px}
 .card button{margin-top:.9rem}
 .meta{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;padding-top:1.9rem;border-top:1px solid var(--line)}
 .meta .eyebrow{display:block;margin-bottom:.4rem;color:var(--accent)}
