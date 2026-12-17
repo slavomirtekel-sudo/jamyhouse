@@ -36,10 +36,10 @@ POSCHODIA = [
   dict(subor='penzion-podkrovie.html', kratko='2. poschodie', h1='2. poschodie — podkrovie',
     titul='Podkrovie penziónu — Jamy House Habovka',
     lede='Drevené podkrovie so strešnými oknami — pre partiu alebo väčšiu rodinu.',
-    video='podkrovie-otacanie', plan='pod-2-podkrovie-full',
+    video='podkrovie-otacanie', plan='podkrovie-11',
     popis_videa='Podkrovie v 3D — otáča sa dookola, aby ste videli celé rozloženie.',
     obsah=['Podkrovná izba pre partiu', 'Samostatné lôžka', 'Strešné okná', 'Vlastné sociálne zariadenie'],
-    pohlady=[('podkrovie-%02d' % i, 'Podkrovie penziónu v 3D — pohľad %d' % i) for i in range(1, 12)],
+    pohlady=[('podkrovie-%02d' % i, 'Podkrovie penziónu v 3D — pohľad %d' % i) for i in range(1, 11)] + [('pod-2-podkrovie-full', 'Pôdorys podkrovia penziónu')],
     fotky=[('img/p/g-podkrovie.jpg', 'Podkrovná izba s dreveným obkladom a strešnými oknami'),
            ('img/p/g-viac.jpg', 'Viaclôžková podkrovná izba pre partiu')]),
 ]
@@ -50,17 +50,17 @@ def tabs(aktivny):
         cls = ' class="je"' if p['subor'] == aktivny else ''
         cur = ' aria-current="page"' if p['subor'] == aktivny else ''
         out.append('<a%s%s href="%s"><img src="img/pod/%s.jpg" alt="" width="1680" height="1120" loading="lazy"><span>%s</span></a>' % (
-            cls, cur, p['subor'], p['plan'].replace('-full', ''), p['kratko']))
+            cls, cur, p['subor'], {'penzion-prizemie.html': 'pod-0-prizemie', 'penzion-poschodie.html': 'pod-1-poschodie', 'penzion-podkrovie.html': 'podkrovie-11'}[p['subor']], p['kratko']))
     return '<nav class="poschodia" aria-label="Poschodia penziónu">' + ''.join(out) + '</nav>'
 
 def strana(p):
     obrazky = [('img/pod/%s.jpg' % p['plan'], 'Pôdorys — ' + p['h1'])] + [('img/pod/%s.jpg' % n, a) for n, a in p['pohlady']] + p['fotky']
     js = json.dumps(obrazky, ensure_ascii=False)
-    pohlady = ''.join('<button type="button" class="pohlad" data-i="%d"><img src="%s" alt="%s" loading="lazy" decoding="async"></button>' % (i + 1, s, a)
-                      for i, (s, a) in enumerate(obrazky[1:1 + len(p['pohlady'])]))
+    pohlady = ''.join('<button type="button" class="pohlad" data-i="%d"><img src="%s" alt="%s" loading="lazy" decoding="async"></button>' % (i, s, a)
+                      for i, (s, a) in enumerate(obrazky[:1 + len(p['pohlady'])]))
     zac = 1 + len(p['pohlady'])
-    fotky = ''.join('<button type="button" data-i="%d"%s><img src="%s" alt="%s" loading="lazy" decoding="async"></button>' % (
-        zac + i, ' class="wide"' if i == 0 and len(p['fotky']) > 2 else '', s, a) for i, (s, a) in enumerate(p['fotky']))
+    fotky = '<button type="button" class="wide pos-plan-tile" data-i="0"><img src="%s" alt="%s" loading="lazy" decoding="async"></button>' % obrazky[0] + ''.join('<button type="button" data-i="%d"%s><img src="%s" alt="%s" loading="lazy" decoding="async"></button>' % (
+        zac + i, '', s, a) for i, (s, a) in enumerate(p['fotky']))
     obsah = ''.join('<li>%s</li>' % x for x in p['obsah'])
     sekcia_pohlady = ('''
 <section class="band" id="pohlady" style="padding-top:0">
@@ -82,8 +82,8 @@ def strana(p):
     <a class="brand" href="/"><img src="img/znacka-cierna.png" alt="" width="190" height="140"><span>JAMY HOUSE</span></a>
     <nav>
       <a href="penzion.html">← Penzión</a>
-      <a href="#prehliadka">3D prehliadka</a>
       <a href="#podorys">Pôdorys</a>
+      <a href="#prehliadka">3D prehliadka</a>
       <a href="#rezervacia"><span data-t="rezervacia">Rezervácia</span></a>
     </nav>
     %(sauna)s
@@ -100,12 +100,6 @@ def strana(p):
   </div>
 </section>
 
-<section class="band" id="prehliadka" style="padding-top:0">
-  <div class="wrap"><div class="pos-video" style="margin-inline:auto">
-    <video src="img/pod/%(video)s.mp4" poster="img/pod/%(video)s-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1200" height="800" aria-label="%(popis_videa)s"></video>
-    <p class="plans-note">%(popis_videa)s</p></div>
-  </div>
-</section>
 
 <section class="band" id="podorys" style="padding-top:0">
   <div class="wrap">
@@ -117,6 +111,12 @@ def strana(p):
       <button type="button" class="pos-plan" data-i="0"><img src="img/pod/%(plan)s.jpg" alt="Pôdorys — %(h1)s" width="1680" height="1120" loading="lazy"><span>Zväčšiť pôdorys</span></button>
     </div>
     <p class="plans-note">Pôdorysy sú orientačné — rozmiestnenie nábytku sa môže mierne líšiť.</p>
+  </div>
+</section>
+<section class="band" id="prehliadka" style="padding-top:0">
+  <div class="wrap"><div class="pos-video" style="margin-inline:auto">
+    <video src="img/pod/%(video)s.mp4" poster="img/pod/%(video)s-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1200" height="800" aria-label="%(popis_videa)s"></video>
+    <p class="plans-note">%(popis_videa)s</p></div>
   </div>
 </section>
 %(sekcia_pohlady)s
