@@ -39,33 +39,40 @@ jobs:
           [ "$chyby" -eq 0 ] || { echo "Nájdených chýb: $chyby"; exit 1; }
           echo "Všetky odkazy sú v poriadku."
 
-      # Websupport občas zhodí FTP spojenie (ECONNRESET) – preto 2. pokus.
+      # Nahrávanie cez curl (FTPS s overeným certifikátom). Websupport zhadzoval
+      # spojenie pri FTP-Deploy-Action, curl funguje spoľahlivo.
       - name: Nahrať na Websupport (FTPS)
-        id: ftp1
-        continue-on-error: true
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./web/
-          server-dir: ${{ vars.FTP_SERVER_DIR || '/jamy.sk/web/' }}
-          log-level: verbose
-          timeout: 120000
-
-      - name: Nahrať na Websupport (2. pokus)
-        if: steps.ftp1.outcome == 'failure'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./web/
-          server-dir: ${{ vars.FTP_SERVER_DIR || '/jamy.sk/web/' }}
-          log-level: verbose
-          timeout: 120000
+        env:
+          S: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.FTP_USERNAME }}
+          P: ${{ secrets.FTP_PASSWORD }}
+          CIEL: ${{ vars.FTP_SERVER_DIR || '/jamy.sk/web/' }}
+        run: |
+          set -u
+          umask 077
+          printf 'user = "%s:%s"\n' "$U" "$P" > "$RUNNER_TEMP/ftp.cfg"
+          # Vyber hostiteľa, ktorého TLS certifikát sa dá overiť.
+          HOST=""
+          for h in "$S" ftp.websupport.sk; do
+            if curl -sS --ssl-reqd --max-time 30 -K "$RUNNER_TEMP/ftp.cfg" -l "ftp://$h$CIEL" >/dev/null; then HOST="$h"; break; fi
+          done
+          [ -n "$HOST" ] || { echo "::error::Nepodarilo sa bezpečne pripojiť na FTP."; exit 1; }
+          echo "Pripojené, cieľ: $CIEL"
+          cd web
+          # Všetky súbory v jednom spojení; index.html až na koniec.
+          { find . -type f ! -name index.html ! -name '.DS_Store' | sed 's#^\./##' | sort; echo index.html; } > "$RUNNER_TEMP/zoznam.txt"
+          cp "$RUNNER_TEMP/ftp.cfg" "$RUNNER_TEMP/upload.cfg"
+          while read -r f; do
+            printf 'upload-file = "%s"\nurl = "ftp://%s%s%s"\n' "$f" "$HOST" "$CIEL" "$f" >> "$RUNNER_TEMP/upload.cfg"
+          done < "$RUNNER_TEMP/zoznam.txt"
+          for pokus in 1 2 3; do
+            if curl -sS --ssl-reqd --ftp-create-dirs --retry 3 --max-time 600 -K "$RUNNER_TEMP/upload.cfg"; then
+              echo "Nahraných $(wc -l < "$RUNNER_TEMP/zoznam.txt") súborov."; ok=1; break
+            fi
+            echo "Pokus $pokus zlyhal, skúšam znova o 20 s..."; sleep 20
+          done
+          rm -f "$RUNNER_TEMP/ftp.cfg" "$RUNNER_TEMP/upload.cfg"
+          [ "${ok:-0}" = 1 ] || { echo "::error::Nahrávanie na FTP zlyhalo."; exit 1; }
 
       # Ak sa súbory nahrali do zlého priečinka, FTP krok prejde, ale web sa
       # nezmení. Toto to odhalí: živá úvodná stránka musí byť tá z commitu.
