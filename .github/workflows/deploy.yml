@@ -39,7 +39,10 @@ jobs:
           [ "$chyby" -eq 0 ] || { echo "Nájdených chýb: $chyby"; exit 1; }
           echo "Všetky odkazy sú v poriadku."
 
+      # Websupport občas zhodí FTP spojenie (ECONNRESET) – preto 2. pokus.
       - name: Nahrať na Websupport (FTPS)
+        id: ftp1
+        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -48,6 +51,21 @@ jobs:
           protocol: ftps
           local-dir: ./web/
           server-dir: ${{ vars.FTP_SERVER_DIR || '/jamy.sk/web/' }}
+          log-level: verbose
+          timeout: 120000
+
+      - name: Nahrať na Websupport (2. pokus)
+        if: steps.ftp1.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./web/
+          server-dir: ${{ vars.FTP_SERVER_DIR || '/jamy.sk/web/' }}
+          log-level: verbose
+          timeout: 120000
 
       # Ak sa súbory nahrali do zlého priečinka, FTP krok prejde, ale web sa
       # nezmení. Toto to odhalí: živá úvodná stránka musí byť tá z commitu.
