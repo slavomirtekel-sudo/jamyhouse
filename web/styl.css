@@ -504,3 +504,33 @@ a.plan{text-decoration:none}
 .pos-video{max-width:980px}
 .gal .pos-plan-tile{background:#fff;border:1px solid var(--line)}
 .gal .pos-plan-tile img{object-fit:contain}
+
+/* ovládateľná 3D prehliadka (otacanie.js) */
+.otoc{max-width:980px;margin-inline:auto}
+.otoc-okno{position:relative;overflow:hidden;aspect-ratio:3/2;background:#fff;border:1px solid var(--line);border-radius:2px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline-offset:3px}
+.otoc-okno.zoom{touch-action:none;cursor:move}
+.otoc-okno.taha{cursor:grabbing}
+.otoc-scena{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.otoc-scena video,.otoc-scena img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;margin:0;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.otoc-scena img{background:#fff}
+.otoc-tip{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);margin:0;background:rgba(26,26,28,.78);color:#fff;font-size:13px;line-height:1.3;padding:7px 14px;border-radius:99px;pointer-events:none;transition:opacity .5s;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+.otoc-okno.pouzite .otoc-tip{opacity:0}
+.otoc-ovl{display:flex;align-items:center;gap:6px;margin-top:10px}
+.otoc-ovl button{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:2px;cursor:pointer}
+.otoc-ovl button:hover{border-color:var(--ink)}
+.otoc-ovl button:focus-visible,.otoc-okno:focus-visible{outline:2px solid var(--accent)}
+.otoc-ovl svg{width:20px;height:20px}
+.otoc .i-hraj{display:none}
+.otoc:not(.hra) .i-hraj{display:block}
+.otoc:not(.hra) .i-pauza{display:none}
+.otoc-uhol{flex:1;min-width:0;height:44px;accent-color:var(--accent);cursor:pointer}
+.otoc-zoom{flex:none;font-size:13px;color:var(--muted);min-width:3.4em;text-align:center;font-variant-numeric:tabular-nums}
+.otoc:fullscreen{background:#fff;padding:16px;max-width:none;display:flex;flex-direction:column}
+.otoc:fullscreen .otoc-okno{flex:1;aspect-ratio:auto}
+.otoc:fullscreen .plans-note{display:none}
+@media (max-width:600px){
+  .otoc-ovl{flex-wrap:wrap}
+  .otoc-uhol{order:-1;flex-basis:100%}
+  .otoc-ovl .otoc-krok,.otoc-ovl .otoc-zoom{display:none}
+}
+@media (prefers-reduced-motion:reduce){.otoc-tip{transition:none}}
