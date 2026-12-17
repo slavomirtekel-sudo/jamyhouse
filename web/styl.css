@@ -280,7 +280,9 @@ footer .wrap{padding-block:2.2rem;display:flex;flex-wrap:wrap;gap:1.25rem;align-
 .card-foot .suma{font-family:var(--display);font-size:clamp(1.15rem,2.4vw,1.4rem);font-weight:600;font-variant-numeric:tabular-nums}
 .card-foot .suma small{font-family:var(--body);font-size:.8rem;font-weight:400;color:var(--muted);margin-left:.15rem}
 .card-foot .suma small.izba{display:block;text-align:right;margin:.15rem 0 0;font-size:.85rem;color:var(--ink,inherit)}
-.card-cta{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-top:.85rem}
+.card-cta{display:flex;align-items:center;justify-content:flex-start;gap:.75rem;padding-top:.85rem}
+.card-cta .wa-mini{margin-left:0}
+.card-cta .go{margin-left:auto}
 .card-cta a.tel-link{position:relative;z-index:1;display:flex;align-items:center;gap:.5rem;
   font-size:.92rem;font-variant-numeric:tabular-nums;color:var(--ink);text-decoration:none}
 .card-cta a.tel-link svg{width:16px;height:16px;color:var(--accent)}
