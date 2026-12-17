@@ -376,3 +376,46 @@ button.p360-k{padding:0;font:inherit;cursor:pointer;text-align:left}
 .p360-sip:hover,.p360-x:hover{background:rgba(0,0,0,.72)}
 .p360-poc{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 1rem);left:50%;transform:translateX(-50%);
   color:#E9E6E0;font-size:.82rem;font-variant-numeric:tabular-nums}
+
+/* dopyt na termín */
+.dopyt-mini{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.35rem;height:34px;padding:0 .8rem;flex:none;
+  border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.dopyt-mini:hover{background:var(--accent);color:#fff}
+.dopyt-mini svg,.dopyt-btn svg{width:17px;height:17px;flex:none}
+.dopyt-btn{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;font:inherit}
+@media (max-width:420px){.dopyt-mini span{display:none}.dopyt-mini{width:34px;padding:0;justify-content:center}}
+dialog.dopyt{border:0;border-radius:14px;padding:0;width:min(400px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--surface,#fff);color:var(--ink,#141416);
+  box-shadow:0 24px 60px rgba(0,0,0,.25)}
+dialog.dopyt::backdrop{background:rgba(20,20,22,.45)}
+dialog.dopyt form{padding:1.4rem 1.3rem 1.3rem;display:flex;flex-direction:column;gap:.9rem;position:relative}
+dialog.dopyt h3{font-size:1.25rem;padding-right:2rem}
+.dopyt-obj{color:var(--muted);margin-top:-.6rem;font-size:.92rem}
+.dopyt-x{position:absolute;top:.7rem;right:.7rem;width:36px;height:36px;border-radius:50%;border:0;background:transparent;font-size:1.5rem;line-height:1;cursor:pointer;color:inherit}
+.dopyt-vyber{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.dopyt-vyber div{display:flex;flex-direction:column;gap:.15rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:8px;font-size:.78rem;color:var(--muted)}
+.dopyt-vyber b{font-size:1rem;color:var(--ink,#141416);font-weight:600}
+.dk-hlava{display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem}
+.dk-mes{font-weight:600;text-transform:capitalize}
+.dk-sip{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.3rem;line-height:1;cursor:pointer;color:inherit}
+.dk-sip:disabled{opacity:.3;cursor:default}
+.dk-mriezka{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.dk-dn{font-size:.7rem;color:var(--muted);padding:.2rem 0;text-transform:uppercase}
+.dk-mriezka button{aspect-ratio:1;border:0;border-radius:8px;background:transparent;font:inherit;font-size:.9rem;cursor:pointer;color:inherit;font-variant-numeric:tabular-nums}
+.dk-mriezka button:hover:not(:disabled){background:var(--surface-2,#f1efea)}
+.dk-mriezka button:disabled{cursor:default}
+.dk-mriezka .dk-min{color:#c4c1ba}
+.dk-mriezka .dk-obs{color:#b8473c;background:#fbe9e7;text-decoration:line-through}
+.dk-mriezka .dk-obs:not(:disabled){text-decoration:none;outline:1px dashed #b8473c}
+.dk-mriezka .dk-dnes{box-shadow:inset 0 0 0 1px var(--line)}
+.dk-mriezka .dk-v{background:rgba(141,104,58,.15)!important;border-radius:0}
+.dk-mriezka .dk-od,.dk-mriezka .dk-do{background:var(--accent)!important;color:#fff!important;text-decoration:none;font-weight:600}
+.dk-leg{display:flex;align-items:center;gap:.4rem;font-size:.75rem;color:var(--muted);margin-top:.5rem;flex-wrap:wrap}
+.dk-l{width:12px;height:12px;border-radius:3px;display:inline-block}.dk-l-obs{background:#fbe9e7;border:1px solid #b8473c}.dk-l-vyb{background:var(--accent);margin-left:.6rem}
+.dopyt-noci{font-size:.85rem;color:var(--accent);min-height:1.1em;margin-top:-.4rem}
+.dopyt-osoby{display:flex;align-items:center;justify-content:space-between;font-size:.95rem}
+.dopyt-osoby .krok{display:flex;align-items:center;gap:.4rem}
+.dopyt-osoby .krok button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.2rem;cursor:pointer;color:inherit}
+.dopyt-osoby output{min-width:2ch;text-align:center;font-size:1.15rem;font-weight:600}
+.dopyt-chyba{color:#b3261e;font-size:.85rem}
+.dopyt-poslat{justify-content:center;width:100%;cursor:pointer;font:inherit;font-weight:600}
+@media (max-width:480px){dialog.dopyt form{padding:1.1rem 1rem 1rem;gap:.7rem}.dk-mriezka button{aspect-ratio:auto;height:38px}}

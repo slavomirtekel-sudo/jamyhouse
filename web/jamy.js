@@ -35,6 +35,21 @@
     'wa.sprava':      { sk: 'Dobrý deň, mám záujem o {o}. Prosím o viac informácií.',
                         pl: 'Dzień dobry, jestem zainteresowany/a {o}. Proszę o więcej informacji.',
                         en: 'Hello, I am interested in {o}. Could you send me more information?' },
+    'dopyt.btn':      { sk: 'Termín',         pl: 'Termin',        en: 'Dates' },
+    'dopyt.btn2':     { sk: 'Overiť voľný termín', pl: 'Sprawdź wolny termin', en: 'Check availability' },
+    'dopyt.nadpis':   { sk: 'Overiť voľný termín', pl: 'Sprawdź wolny termin', en: 'Check availability' },
+    'dopyt.od':       { sk: 'Príchod',        pl: 'Przyjazd',      en: 'Check-in' },
+    'dopyt.do':       { sk: 'Odchod',         pl: 'Wyjazd',        en: 'Check-out' },
+    'dopyt.osoby':    { sk: 'Počet osôb',     pl: 'Liczba osób',   en: 'Guests' },
+    'dopyt.poslat':   { sk: 'Poslať cez WhatsApp', pl: 'Wyślij przez WhatsApp', en: 'Send via WhatsApp' },
+    'dopyt.chyba':    { sk: 'V kalendári vyberte deň príchodu a deň odchodu.', pl: 'Wybierz w kalendarzu dzień przyjazdu i wyjazdu.', en: 'Choose your check-in and check-out day in the calendar.' },
+    'dopyt.vybrane':  { sk: 'Váš termín',     pl: 'Twój termin',   en: 'Your dates' },
+    'dopyt.vyberprichod': { sk: 'Ťuknite na deň príchodu', pl: 'Kliknij dzień przyjazdu', en: 'Tap your check-in day' },
+    'dopyt.vyberodchod':  { sk: 'Teraz ťuknite na deň odchodu', pl: 'Teraz kliknij dzień wyjazdu', en: 'Now tap your check-out day' },
+    'dopyt.zavriet':  { sk: 'Zavrieť',        pl: 'Zamknij',       en: 'Close' },
+    'dopyt.sprava':   { sk: 'Dobrý deň, mám záujem o ubytovanie: {o}\nTermín: {od} – {do} ({n})\nPočet osôb: {p}\nJe tento termín voľný? Ďakujem.',
+                        pl: 'Dzień dobry, jestem zainteresowany/a noclegiem: {o}\nTermin: {od} – {do} ({n})\nLiczba osób: {p}\nCzy ten termin jest wolny? Dziękuję.',
+                        en: 'Hello, I am interested in staying at: {o}\nDates: {od} – {do} ({n})\nGuests: {p}\nAre these dates available? Thank you.' },
     'zavolat':        { sk: 'Zavolať',        pl: 'Zadzwoń',       en: 'Call' },
     'kapacita':       { sk: 'Kapacita',       pl: 'Pojemność',     en: 'Capacity' },
     'spalne':         { sk: 'Spálne',         pl: 'Sypialnie',     en: 'Bedrooms' },
@@ -389,6 +404,141 @@
     });
     vyplnWhatsApp(text(UDAJE.name), UDAJE.contact);
   }
+
+  /* ---------- dopyt na termín: kalendárik s obsadenými dňami + počet osôb -> WhatsApp ---------- */
+  function noci(n) {
+    if (jazyk === 'en') return n + (n === 1 ? ' night' : ' nights');
+    if (jazyk === 'pl') return n + (n === 1 ? ' noc' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? ' noce' : ' nocy');
+    return n + (n === 1 ? ' noc' : n <= 4 ? ' noci' : ' nocí');
+  }
+  function datum(s) { var p = s.split('-'); return +p[2] + '. ' + +p[1] + '. ' + p[0]; }
+  function plusDni(k, n) { var d = new Date(k + 'T12:00:00'); d.setDate(d.getDate() + n); return den(d); }
+  var OBSADENE_CACHE = {};
+  function nacitajObsadene(id) {
+    if (!id) return Promise.resolve({});
+    if (OBSADENE_CACHE[id]) return OBSADENE_CACHE[id];
+    OBSADENE_CACHE[id] = nacitaj('/property_bookings?property_id=eq.' + encodeURIComponent(id) + '&select=start_date,end_date')
+      .then(function (rows) {
+        var m = {};
+        rows.forEach(function (r) {
+          for (var k = r.start_date; k < r.end_date; k = plusDni(k, 1)) m[k] = 1;   // obsadené noci
+        });
+        return m;
+      }).catch(function () { delete OBSADENE_CACHE[id]; return {}; });
+    return OBSADENE_CACHE[id];
+  }
+
+  var dlg = null, D = null;   // D = stav dopytu
+  function dialogDopytu() {
+    if (dlg) return dlg;
+    dlg = document.createElement('dialog');
+    dlg.className = 'dopyt';
+    dlg.innerHTML =
+      '<form method="dialog">' +
+      '<button class="dopyt-x" value="x" type="submit">×</button>' +
+      '<h3 data-t="dopyt.nadpis"></h3><p class="dopyt-obj"></p>' +
+      '<div class="dopyt-vyber"><div><span data-t="dopyt.od"></span><b class="v-od">—</b></div>' +
+      '<div><span data-t="dopyt.do"></span><b class="v-do">—</b></div></div>' +
+      '<div class="dk"><div class="dk-hlava"><button type="button" class="dk-sip" data-m="-1" aria-label="←">‹</button>' +
+      '<b class="dk-mes"></b><button type="button" class="dk-sip" data-m="1" aria-label="→">›</button></div>' +
+      '<div class="dk-mriezka"></div>' +
+      '<p class="dk-leg"><span class="dk-l dk-l-obs"></span><span data-t="obsadene"></span><span class="dk-l dk-l-vyb"></span><span data-t="dopyt.vybrane"></span></p></div>' +
+      '<p class="dopyt-noci" aria-live="polite"></p>' +
+      '<div class="dopyt-osoby"><span data-t="dopyt.osoby"></span><div class="krok">' +
+      '<button type="button" data-k="-1" aria-label="−">−</button><output name="p">2</output>' +
+      '<button type="button" data-k="1" aria-label="+">+</button></div></div>' +
+      '<p class="dopyt-chyba" hidden data-t="dopyt.chyba"></p>' +
+      '<button type="button" class="wa dopyt-poslat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg><span data-t="dopyt.poslat"></span></button>' +
+      '</form>';
+    document.body.appendChild(dlg);
+    dlg.querySelectorAll('[data-k]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var o = dlg.querySelector('output');
+        o.value = Math.max(1, Math.min(40, (+o.value || 1) + (+b.dataset.k)));
+      });
+    });
+    dlg.querySelectorAll('[data-m]').forEach(function (b) {
+      b.addEventListener('click', function () { D.mes += +b.dataset.m; kresliDopyt(); });
+    });
+    dlg.querySelector('.dk-mriezka').addEventListener('click', function (e) {
+      var c = e.target.closest('button[data-d]');
+      if (c && !c.disabled) klikDen(c.dataset.d);
+    });
+    dlg.querySelector('.dopyt-poslat').addEventListener('click', function () {
+      if (!D.od || !D.do) { dlg.querySelector('.dopyt-chyba').hidden = false; return; }
+      var n = Math.round((new Date(D.do) - new Date(D.od)) / 864e5);
+      var text = t('dopyt.sprava').replace('{o}', D.nazov).replace('{od}', datum(D.od))
+        .replace('{do}', datum(D.do)).replace('{n}', noci(n)).replace('{p}', dlg.querySelector('output').value);
+      window.open('https://wa.me/' + D.tel + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      dlg.close();
+    });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    return dlg;
+  }
+
+  function volnyRozsah(od, k) {          // noci od..k-1 musia byť voľné
+    for (var d = od; d < k; d = plusDni(d, 1)) if (D.obs[d]) return false;
+    return true;
+  }
+  function klikDen(k) {
+    if (D.od && !D.do && k > D.od && volnyRozsah(D.od, k)) D.do = k;
+    else if (!D.obs[k]) { D.od = k; D.do = null; }
+    dlg.querySelector('.dopyt-chyba').hidden = true;
+    kresliDopyt();
+  }
+  function kresliDopyt() {
+    var dnes = den(new Date());
+    var z = new Date(); z.setDate(1); z.setMonth(z.getMonth() + D.mes);
+    if (D.mes < 0) { D.mes = 0; z = new Date(); z.setDate(1); }
+    var rok = z.getFullYear(), mes = z.getMonth();
+    dlg.querySelector('.dk-mes').textContent = MESIACE[jazyk][mes] + ' ' + rok;
+    dlg.querySelector('[data-m="-1"]').disabled = D.mes <= 0;
+    var posunPrvy = (new Date(rok, mes, 1).getDay() + 6) % 7, pocet = new Date(rok, mes + 1, 0).getDate();
+    var h = DNI[jazyk].map(function (d) { return '<span class="dk-dn">' + d + '</span>'; }).join('');
+    for (var i = 0; i < posunPrvy; i++) h += '<span></span>';
+    var hladaOdchod = D.od && !D.do;
+    for (var c = 1; c <= pocet; c++) {
+      var k = rok + '-' + String(mes + 1).padStart(2, '0') + '-' + String(c).padStart(2, '0');
+      var cls = [], ok = true;
+      if (k < dnes) { cls.push('dk-min'); ok = false; }
+      else if (D.obs[k]) {
+        cls.push('dk-obs');
+        ok = hladaOdchod && k > D.od && volnyRozsah(D.od, k);   // v obsadený deň sa dá odísť
+      }
+      if (hladaOdchod && ok && k <= D.od && D.obs[k]) ok = false;
+      if (D.od && k === D.od) cls.push('dk-od');
+      if (D.do && k === D.do) cls.push('dk-do');
+      if (D.od && D.do && k > D.od && k < D.do) cls.push('dk-v');
+      if (k === dnes) cls.push('dk-dnes');
+      h += '<button type="button" data-d="' + k + '" class="' + cls.join(' ') + '"' + (ok ? '' : ' disabled') + '>' + c + '</button>';
+    }
+    dlg.querySelector('.dk-mriezka').innerHTML = h;
+    dlg.querySelector('.v-od').textContent = D.od ? datum(D.od) : '—';
+    dlg.querySelector('.v-do').textContent = D.do ? datum(D.do) : '—';
+    var n = D.od && D.do ? Math.round((new Date(D.do) - new Date(D.od)) / 864e5) : 0;
+    dlg.querySelector('.dopyt-noci').textContent = n ? noci(n) : (D.od ? t('dopyt.vyberodchod') : t('dopyt.vyberprichod'));
+  }
+
+  function otvorDopyt(btn) {
+    var box = btn.closest('.card-cta, .acts, .wrap') || document;
+    var wa = box.querySelector('a[data-wa]') || document.querySelector('a[data-wa]');
+    var tel = ((wa && wa.getAttribute('href')) || '').replace(/^https:\/\/wa\.me\//, '').split('?')[0].replace(/[^0-9]/g, '') || '421911392233';
+    var nazov = btn.dataset.waNazov ? tr(btn.dataset.waNazov) : (UDAJE && UDAJE.name ? text(UDAJE.name) : document.title.split('—')[0].trim());
+    var id = btn.dataset.objektId || OBJEKT;
+    var d = dialogDopytu();
+    D = { tel: tel, nazov: nazov, od: null, do: null, mes: 0, obs: {} };
+    d.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.dataset.t); });
+    d.querySelector('.dopyt-x').setAttribute('aria-label', t('dopyt.zavriet'));
+    d.querySelector('.dopyt-obj').textContent = nazov;
+    d.querySelector('.dopyt-chyba').hidden = true;
+    kresliDopyt();
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    nacitajObsadene(id).then(function (m) { if (D && D.tel === tel) { D.obs = m; kresliDopyt(); } });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-dopyt]');
+    if (b) { e.preventDefault(); otvorDopyt(b); }
+  });
 
   /* ---------- štart ---------- */
   document.documentElement.lang = jazyk;
