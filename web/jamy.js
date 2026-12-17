@@ -112,6 +112,7 @@
     prelozStranku();
     if (OBJEKT) { vyplnObjekt(); kresliKalendar(); kresliPrehliadky(); }
     if (!OBJEKT || !UDAJE) vyplnWhatsApp(document.title.split('—')[0].trim(), '+421911392233');
+    try { document.dispatchEvent(new CustomEvent('jamy-jazyk', { detail: z })); } catch (e) {}
   }
 
   /* Texty priamo v HTML: slovenčina ostáva v stránke, PL/EN sú v preklady.js. */

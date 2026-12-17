@@ -419,3 +419,35 @@ dialog.dopyt h3{font-size:1.25rem;padding-right:2rem}
 .dopyt-chyba{color:#b3261e;font-size:.85rem}
 .dopyt-poslat{justify-content:center;width:100%;cursor:pointer;font:inherit;font-weight:600}
 @media (max-width:480px){dialog.dopyt form{padding:1.1rem 1rem 1rem;gap:.7rem}.dk-mriezka button{aspect-ratio:auto;height:38px}}
+
+/* ---------- rezervácia sauny (wellness) ---------- */
+.sauna{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.4rem 2.2rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.5rem}
+.sauna > p{grid-column:1/-1;color:var(--muted)}
+.sa-kal,.sa-form{display:flex;flex-direction:column;gap:.75rem;min-width:0}
+.sa-krok{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.sa-form .sa-krok:not(:first-child){margin-top:.5rem}
+.sa-pozn{color:var(--muted);font-size:.92rem}
+.sa-den{font-weight:600}
+.sa-riadok{display:flex;flex-direction:column;gap:.35rem}
+.sa-riadok > span{font-size:.8rem;color:var(--muted)}
+.sa-hod{display:flex;flex-wrap:wrap;gap:.4rem}
+.sa-hod button{min-width:64px;height:40px;padding:0 .7rem;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:.95rem;font-variant-numeric:tabular-nums;cursor:pointer;color:inherit}
+.sa-hod button:hover:not(:disabled){border-color:var(--accent)}
+.sa-hod button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.sa-hod button:disabled{color:#c4c1ba;background:#f6f5f2;text-decoration:line-through;cursor:default}
+.sa-pole{display:flex;flex-direction:column;gap:.25rem;font-size:.8rem;color:var(--muted)}
+.sa-pole input,.sa-pole select,.sa-pole textarea{font:inherit;font-size:1rem;color:var(--ink);padding:.6rem .7rem;border:1px solid var(--line);border-radius:8px;background:#fff;width:100%}
+.sa-pole input:focus,.sa-pole select:focus,.sa-pole textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.sa-poslat{display:inline-flex;align-items:center;gap:.5rem;margin-top:.3rem}
+.sa-poslat svg{width:19px;height:19px}
+.sa-poslat:disabled{opacity:.6;cursor:wait}
+.sa-info{font-size:.82rem;color:var(--muted)}
+.sa-hotovo{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-start;gap:.8rem;max-width:34rem}
+.sa-hotovo[hidden],.sa-kal[hidden],.sa-form[hidden]{display:none}
+.sa-ok{width:48px;height:48px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;font-size:1.5rem;font-weight:700}
+.sa-hotovo h3{font-size:1.4rem}
+.sa-suhrn{font-size:1.05rem}
+.sa-hotovo .dopyt-poslat{width:auto}
+@media (max-width:760px){.sauna{grid-template-columns:1fr;padding:1.1rem}}
+.sa-mriezka button{aspect-ratio:auto;height:42px}
+.sa-hotovo .dopyt-poslat{background:#25D366;border-color:#25D366;color:#fff}

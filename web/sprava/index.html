@@ -251,6 +251,41 @@ button,input,select,textarea{font:inherit;color:inherit}
 .chyba[hidden]{display:none!important}
 .nahravam{opacity:.55;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* sauna */
+.sk-grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:1.2rem;margin-bottom:1.2rem}
+.sk-kal,.sk-den{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem}
+.sk-hl{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.sk-hl b{text-transform:capitalize}
+.sk-m{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.sk-dn{font-size:.68rem;color:var(--ink-3);text-transform:uppercase;padding:.2rem 0}
+.sk-m button{position:relative;height:42px;border:0;border-radius:8px;background:none;font:inherit;font-size:.9rem;cursor:pointer;color:inherit}
+.sk-m button:hover{background:var(--panel-2)}
+.sk-m button.sk-min{color:var(--ink-3)}
+.sk-m button.sk-dnes{box-shadow:inset 0 0 0 1px var(--line-2)}
+.sk-m button.sk-vyb{background:var(--ink);color:var(--bg)}
+.sk-m i,.sk-leg i{position:absolute;top:2px;right:3px;min-width:16px;height:16px;border-radius:8px;background:var(--ok);color:#fff;font-style:normal;font-size:.62rem;line-height:16px;font-weight:600}
+.sk-m i.nova,.sk-leg i.nova{background:var(--warn)}
+.sk-leg{font-size:.72rem;color:var(--ink-3);margin-top:.7rem;display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.sk-leg i{position:static;display:inline-block;text-align:center;margin-left:.5rem}
+.sk-den{display:flex;flex-direction:column;gap:.8rem;align-items:flex-start}
+.sk-den h2,.sk-nad{font-size:1.05rem;font-weight:600;text-transform:none;letter-spacing:0;margin:0 0 .3rem}
+.sk-r{width:100%;border:1px solid var(--line);border-radius:8px;padding:.8rem .9rem;display:flex;flex-direction:column;gap:.3rem}
+.sk-r.sk-zrus{opacity:.55}
+.sk-r-hl{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.sk-r-hl b{font-size:1.1rem;font-variant-numeric:tabular-nums}
+.sk-meno{font-weight:500}
+.sk-tel,.sk-pozn{font-size:.88rem;color:var(--ink-2)}
+.sk-tel a{color:inherit}
+.sk-akcie{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+.sk-wa{background:#25D366;border-color:#25D366;color:#fff}
+.sk-wa:hover{color:#fff;opacity:.9;border-color:#25D366}
+.sk-prazdne{color:var(--ink-3);font-size:.9rem}
+.sk-link{background:none;border:0;padding:0;font:inherit;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:900px){.sk-grid{grid-template-columns:1fr}}
+.sk-r p{margin:0}
+.sk-wa,.sk-wa:hover{text-decoration:none}
+.sk-den > h2{margin:0}
 </style>
 
 <header class="top"><div class="in gut">

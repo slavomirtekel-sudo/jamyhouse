@@ -112,6 +112,7 @@
     kal: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     ulozit: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+    ohen: '<path d="M12 22c4 0 7-2.7 7-6.6 0-3.1-2-5.4-3.6-7.2-.4 1.6-1.4 2.8-2.6 3.3C13.3 8 12.1 4.6 9.5 2c.2 3.3-1.6 5.6-3 7.4C5.3 11 4.5 12.8 4.5 15.4 4.5 19.3 8 22 12 22z"/>',
     obr: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>'
   };
   function svg(k) {
@@ -121,6 +122,7 @@
 
   /* ---------- stav ---------- */
   var stav = { sekcia: 'objekty', objekt: null, zalozka: 'udaje', jazyk: 'sk' };
+  var SAUNA = [];
   var OBJEKTY = [], FOTKY = [], PANORAMY = [], REZERVACIE = [], ICAL = null, PROFILY = [];
   var JAZYKY = [['sk', 'Slovensky'], ['pl', 'Po poľsky'], ['en', 'Po anglicky']];
 
@@ -129,7 +131,7 @@
 
   /* ---------- menu ---------- */
   function kresliMenu() {
-    var p = [['objekty', 'Objekty', 'domy'], ['kalendar', 'Obsadenosť', 'kal'], ['uzivatelia', 'Používatelia', 'ludia']];
+    var p = [['objekty', 'Objekty', 'domy'], ['kalendar', 'Obsadenosť', 'kal'], ['sauna', 'Sauna', 'ohen'], ['uzivatelia', 'Používatelia', 'ludia']];
     document.getElementById('menu').innerHTML = p.map(function (x) {
       return '<button type="button" data-sekcia="' + x[0] + '"' +
         (stav.sekcia === x[0] ? ' aria-current="true"' : '') + '>' + svg(x[2]) + x[1] + '</button>';
@@ -315,9 +317,99 @@
       }).join('') + '</div>';
   }
 
+  /* ---------- sauna: rezervácie z webu ---------- */
+  var MES_SK = ['január','február','marec','apríl','máj','jún','júl','august','september','október','november','december'];
+  var DEN_SK = ['nedeľa','pondelok','utorok','streda','štvrtok','piatok','sobota'];
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function klucDna(d) { return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+  function dnesKluc() { return klucDna(new Date()); }
+  function denText(k) { var p = k.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]); return DEN_SK[d.getDay()] + ' ' + (+p[2]) + '. ' + (+p[1]) + '. ' + p[0]; }
+  function waCislo(tel) {
+    var c = String(tel || '').replace(/[^0-9+]/g, '');
+    if (c.charAt(0) === '+') return c.slice(1).replace(/\+/g, '');
+    c = c.replace(/\+/g, '');
+    if (c.indexOf('00') === 0) return c.slice(2);
+    if (c.charAt(0) === '0') return '421' + c.slice(1);
+    return c;
+  }
+  var STAV_SAUNY = { nova: ['Nová — čaká na potvrdenie', 'wa'], potvrdena: ['Potvrdená', 'ok'], zrusena: ['Zrušená', 'no'], blokovane: ['Zablokované správcom', 'ne'] };
+  function kartaSauny(r) {
+    var st = STAV_SAUNY[r.stav] || [r.stav, 'ne'], cas = r.od_hod + ':00 – ' + r.do_hod + ':00';
+    var h = '<div class="sk-r' + (r.stav === 'zrusena' ? ' sk-zrus' : '') + '">' +
+      '<div class="sk-r-hl"><b>' + esc(cas) + '</b><span class="chip ' + st[1] + '">' + esc(st[0]) + '</span></div>';
+    if (r.stav !== 'blokovane') {
+      var potvrd = 'Dobrý deň, ' + r.meno + ', potvrdzujeme vašu rezerváciu sauny v Jamy House: ' + denText(r.datum) + ', ' + cas +
+        ', ' + r.osoby + ' os. Tešíme sa na vás! Jamy House';
+      h += '<p class="sk-meno">' + esc(r.meno) + ' · ' + r.osoby + ' os.</p>' +
+        '<p class="sk-tel"><a href="tel:' + esc(r.telefon.replace(/[^0-9+]/g, '')) + '">' + esc(r.telefon) + '</a>' +
+        (r.ubytovanie ? ' · ' + esc(r.ubytovanie) : '') + '</p>' +
+        (r.poznamka ? '<p class="sk-pozn">„' + esc(r.poznamka) + '“</p>' : '') +
+        '<div class="sk-akcie"><a class="btn sk-wa" target="_blank" rel="noopener" href="https://wa.me/' + esc(waCislo(r.telefon)) +
+        '?text=' + esc(encodeURIComponent(potvrd)) + '">Chatovať cez WhatsApp</a>' +
+        (r.stav === 'nova' ? '<button type="button" class="btn prim" data-sauna-stav="' + esc(r.id) + '|potvrdena">Potvrdiť</button>' : '') +
+        (r.stav !== 'zrusena' ? '<button type="button" class="btn nebezp" data-sauna-stav="' + esc(r.id) + '|zrusena">Zrušiť</button>'
+                              : '<button type="button" class="btn" data-sauna-stav="' + esc(r.id) + '|nova">Obnoviť</button>') +
+        '</div>';
+    } else {
+      h += '<div class="sk-akcie"><button type="button" class="btn nebezp" data-sauna-stav="' + esc(r.id) + '|zrusena">Odblokovať</button></div>';
+    }
+    return h + '</div>';
+  }
+  function sekciaSauna() {
+    var dnes = dnesKluc();
+    if (!stav.saunaDen) stav.saunaDen = dnes;
+    var p = stav.saunaDen.split('-'), rok = +p[0], mes = +p[1] - 1;
+    if (stav.saunaMes) { rok = stav.saunaMes[0]; mes = stav.saunaMes[1]; }
+    var poDnoch = {};
+    SAUNA.forEach(function (r) { if (r.stav !== 'zrusena') (poDnoch[r.datum] = poDnoch[r.datum] || []).push(r); });
+    var kal = '<div class="sk-kal"><div class="sk-hl"><button type="button" class="btn" data-sauna-mes="-1" aria-label="Predchádzajúci mesiac">‹</button>' +
+      '<b>' + MES_SK[mes] + ' ' + rok + '</b><button type="button" class="btn" data-sauna-mes="1" aria-label="Ďalší mesiac">›</button></div><div class="sk-m">' +
+      ['Po','Ut','St','Št','Pi','So','Ne'].map(function (d) { return '<span class="sk-dn">' + d + '</span>'; }).join('');
+    var prvy = (new Date(rok, mes, 1).getDay() + 6) % 7;
+    for (var i = 0; i < prvy; i++) kal += '<span></span>';
+    var dni = new Date(rok, mes + 1, 0).getDate();
+    for (var d = 1; d <= dni; d++) {
+      var k = rok + '-' + p2(mes + 1) + '-' + p2(d), z = poDnoch[k] || [];
+      var nove = z.filter(function (r) { return r.stav === 'nova'; }).length;
+      kal += '<button type="button" data-sauna-den="' + k + '" class="' + (k === stav.saunaDen ? 'sk-vyb ' : '') + (k === dnes ? 'sk-dnes ' : '') +
+        (k < dnes ? 'sk-min ' : '') + '">' + d + (z.length ? '<i class="' + (nove ? 'nova' : '') + '">' + z.length + '</i>' : '') + '</button>';
+    }
+    kal += '</div><p class="sk-leg"><i class="nova">1</i> čaká na potvrdenie <i>1</i> potvrdená / blokovaná</p></div>';
+    var dnaRez = SAUNA.filter(function (r) { return r.datum === stav.saunaDen; });
+    var den = '<div class="sk-den"><h2>' + esc(denText(stav.saunaDen)) + '</h2>' +
+      (dnaRez.length ? dnaRez.map(kartaSauny).join('') : '<p class="sk-prazdne">Na tento deň nie je žiadna rezervácia.</p>') +
+      (stav.saunaDen >= dnes ? '<button type="button" class="btn" data-sauna-blok="' + stav.saunaDen + '">Zablokovať celý večer (17:00 – 22:00)</button>' : '') +
+      '</div>';
+    var buduce = SAUNA.filter(function (r) { return r.datum >= dnes && r.stav !== 'zrusena' && r.stav !== 'blokovane'; });
+    var zoz = '<div class="panel"><div class="pad"><h2 class="sk-nad">Najbližšie rezervácie</h2>' +
+      (buduce.length ? '<div class="obal"><table class="tab-t"><thead><tr><th>Deň</th><th>Čas</th><th>Meno</th><th>Telefón</th><th>Osoby</th><th>Stav</th></tr></thead><tbody>' +
+        buduce.map(function (r) {
+          var st = STAV_SAUNY[r.stav] || [r.stav, 'ne'];
+          return '<tr><td><button type="button" class="sk-link" data-sauna-den="' + r.datum + '">' + esc(denText(r.datum)) + '</button></td><td>' +
+            r.od_hod + ':00 – ' + r.do_hod + ':00</td><td>' + esc(r.meno) + '</td><td><a href="https://wa.me/' + esc(waCislo(r.telefon)) +
+            '" target="_blank" rel="noopener">' + esc(r.telefon) + '</a></td><td>' + r.osoby + '</td><td><span class="chip ' + st[1] + '">' + esc(st[0]) + '</span></td></tr>';
+        }).join('') + '</tbody></table></div>' : '<p class="sk-prazdne">Zatiaľ žiadne rezervácie.</p>') + '</div></div>';
+    return '<div class="head"><div><h1>Sauna</h1><p>Rezervácie z webu jamy.sk/wellness. Večery 17:00 – 22:00, najviac 6 osôb.</p></div></div>' +
+      '<div class="sk-grid">' + kal + den + '</div>' + zoz;
+  }
+  function nacitajSaunu() {
+    var od = new Date(); od.setDate(od.getDate() - 60);
+    return api('/sauna_rezervacie?select=*&datum=gte.' + klucDna(od) + '&order=datum.asc,od_hod.asc')
+      .then(function (d) { SAUNA = d || []; }).catch(function () { SAUNA = []; });
+  }
+  function saunaZHashu() {
+    var m = /^#sauna(?:\/(\d{4}-\d{2}-\d{2}))?/.exec(location.hash);
+    if (!m) return false;
+    stav.sekcia = 'sauna'; stav.objekt = null; stav.saunaMes = null;
+    if (m[1]) stav.saunaDen = m[1];
+    return true;
+  }
+  window.addEventListener('hashchange', function () { if (saunaZHashu()) nacitajSaunu().then(kresli); });
+
   function kresli() {
     kresliMenu();
-    var h = stav.sekcia === 'uzivatelia' ? sekciaUzivatelia()
+    var h = stav.sekcia === 'sauna' ? sekciaSauna()
+      : stav.sekcia === 'uzivatelia' ? sekciaUzivatelia()
       : stav.sekcia === 'kalendar' ? sekciaKalendar()
       : stav.objekt ? detail() : zoznamObjektov();
     document.getElementById('plocha').innerHTML = h;
@@ -330,7 +422,8 @@
       api('/property_images?select=*&order=sort_order.asc'),
       api('/property_panoramas?select=*&order=sort_order.asc'),
       api('/property_bookings?select=*&order=start_date.asc'),
-      api('/profiles?select=*').catch(function () { return []; })
+      api('/profiles?select=*').catch(function () { return []; }),
+      nacitajSaunu()
     ]).then(function (d) {
       OBJEKTY = d[0] || []; FOTKY = d[1] || []; PANORAMY = d[2] || [];
       REZERVACIE = d[3] || []; PROFILY = d[4] || [];
@@ -380,6 +473,7 @@
     document.getElementById('ucet').hidden = false;
     var mail = (SEDENIE && SEDENIE.user && SEDENIE.user.email) || '';
     document.getElementById('mojmail').textContent = mail;
+    saunaZHashu();
     kresli();
     nacitajVsetko().catch(function (e) { hlas('Dáta sa nepodarilo načítať: ' + e.message, 6000); });
   }
@@ -412,7 +506,48 @@
     var b = e.target.closest('button');
     if (!b || b.disabled) return;
 
-    if (b.dataset.sekcia) { stav.sekcia = b.dataset.sekcia; stav.objekt = null; kresli(); return; }
+    if (b.dataset.sekcia) {
+      stav.sekcia = b.dataset.sekcia; stav.objekt = null; kresli();
+      if (stav.sekcia === 'sauna') nacitajSaunu().then(kresli);
+      return;
+    }
+    if (b.dataset.saunaDen) {
+      stav.saunaDen = b.dataset.saunaDen; stav.saunaMes = null;
+      try { history.replaceState(null, '', '#sauna/' + stav.saunaDen); } catch (x) {}
+      kresli(); return;
+    }
+    if (b.dataset.saunaMes) {
+      var sp = stav.saunaMes || [+stav.saunaDen.slice(0, 4), +stav.saunaDen.slice(5, 7) - 1];
+      var nm = sp[1] + +b.dataset.saunaMes, nr = sp[0];
+      if (nm < 0) { nm = 11; nr--; } if (nm > 11) { nm = 0; nr++; }
+      stav.saunaMes = [nr, nm]; kresli(); return;
+    }
+    if (b.dataset.saunaStav) {
+      var cs = b.dataset.saunaStav.split('|');
+      if (cs[1] === 'zrusena' && !confirm('Naozaj zrušiť túto rezerváciu?')) return;
+      b.disabled = true;
+      api('/sauna_rezervacie?id=eq.' + encodeURIComponent(cs[0]), {
+        method: 'PATCH', telo: { stav: cs[1] }
+      }).then(function () { return nacitajSaunu(); }).then(function () {
+        kresli(); hlas(cs[1] === 'potvrdena' ? 'Potvrdené. Napíšte hosťovi cez WhatsApp.' : 'Uložené.');
+      }).catch(function (err) { b.disabled = false; hlas('Nepodarilo sa: ' + err.message, 6000); });
+      return;
+    }
+    if (b.dataset.saunaBlok) {
+      if (SAUNA.some(function (r) { return r.datum === b.dataset.saunaBlok && r.stav !== 'zrusena'; })) {
+        hlas('V tento deň už je rezervácia — najprv ju zrušte, potom večer zablokujte.', 6000); return;
+      }
+      b.disabled = true;
+      api('/sauna_rezervacie', {
+        method: 'POST',
+        telo: { datum: b.dataset.saunaBlok, od_hod: 17, do_hod: 22, osoby: 1, meno: 'Blokované správcom', telefon: '000000', stav: 'blokovane' }
+      }).then(function () { return nacitajSaunu(); }).then(function () { kresli(); hlas('Večer je zablokovaný.'); })
+        .catch(function (err) {
+          b.disabled = false;
+          hlas('Nepodarilo sa zablokovať' + (/overlap|obsaden|duplicate/i.test(err.message) ? ' — v ten deň už je rezervácia.' : ': ' + err.message), 6000);
+        });
+      return;
+    }
     if (b.dataset.objekt) {
       stav.objekt = b.dataset.objekt; stav.zalozka = 'udaje'; stav.sekcia = 'objekty';
       kresli(); nacitajIcal(); return;
