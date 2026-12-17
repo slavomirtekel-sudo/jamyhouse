@@ -470,4 +470,12 @@ window.JAMY_PREKLADY = {
   "Detská postieľka": ["Łóżeczko dla dziecka", "Baby cot"],
   "15:00 – 18:00": ["15:00 – 18:00", "3 pm – 6 pm"],
   "detská postieľka do 3 rokov 20 € / noc": ["łóżeczko dla dziecka do 3 lat 20 € / noc", "cot for children under 3 €20 / night"],
+  "Kuchyňa s veľkou chladničkou": ["Kuchnia z dużą lodówką", "Kitchen with a large fridge"],
+  "Kuchyňa s rúrou a mikrovlnkou": ["Kuchnia z piekarnikiem i mikrofalówką", "Kitchen with oven and microwave"],
+  "Obývačka s rohovou sedačkou": ["Salon z narożną kanapą", "Living room with a corner sofa"],
+  "Kuchynka a jedálenský kút": ["Aneks kuchenny i kącik jadalny", "Kitchenette and dining nook"],
+  "Schody do podkrovia pri jedálenskom stole": ["Schody na poddasze przy stole jadalnym", "Stairs to the attic by the dining table"],
+  "Sedačka a skriňa v obytnej časti": ["Kanapa i szafa w części dziennej", "Sofa and wardrobe in the living area"],
+  "Kuchyňa a obývacia časť so sedačkou": ["Kuchnia i część dzienna z kanapą", "Kitchen and living area with a sofa"],
+  "Overiť voľný termín:": ["Sprawdź wolny termin:", "Check availability:"],
 };
