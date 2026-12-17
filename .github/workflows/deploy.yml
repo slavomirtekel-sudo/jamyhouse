@@ -51,13 +51,21 @@ jobs:
           set -u
           umask 077
           printf 'user = "%s:%s"\n' "$U" "$P" > "$RUNNER_TEMP/ftp.cfg"
-          # Vyber hostiteľa, ktorého TLS certifikát sa dá overiť.
+          # Certifikát FTP servera Websupportu nie je vystavený na meno domény,
+          # ale na meno servera. Prečítame mená z certifikátu a pripojíme sa
+          # na rovnakú IP adresu pod menom z certifikátu – s plným overením TLS.
+          IP=$(getent ahostsv4 "$S" | awk '{print $1; exit}')
+          MENA=$(echo | timeout 20 openssl s_client -starttls ftp -connect "$IP:21" 2>/dev/null \
+                 | openssl x509 -noout -ext subjectAltName 2>/dev/null | grep -o 'DNS:[^,]*' | sed 's/DNS://')
+          echo "Mená v certifikáte servera: $MENA"
           HOST=""
-          for h in "$S" ftp.websupport.sk; do
-            if curl -sS --ssl-reqd --max-time 30 -K "$RUNNER_TEMP/ftp.cfg" -l "ftp://$h$CIEL" >/dev/null; then HOST="$h"; break; fi
+          for h in "$S" $MENA; do
+            case "$h" in \*.*) h="ftp.${h#*.}";; esac
+            if curl -sS --ssl-reqd --max-time 30 -K "$RUNNER_TEMP/ftp.cfg" --resolve "$h:21:$IP" -l "ftp://$h$CIEL" >/dev/null; then HOST="$h"; break; fi
           done
           [ -n "$HOST" ] || { echo "::error::Nepodarilo sa bezpečne pripojiť na FTP."; exit 1; }
-          echo "Pripojené, cieľ: $CIEL"
+          printf 'resolve = "%s:21:%s"\n' "$HOST" "$IP" >> "$RUNNER_TEMP/ftp.cfg"
+          echo "Pripojené cez $HOST, cieľ: $CIEL"
           cd web
           # Všetky súbory v jednom spojení; index.html až na koniec.
           { find . -type f ! -name index.html ! -name '.DS_Store' | sed 's#^\./##' | sort; echo index.html; } > "$RUNNER_TEMP/zoznam.txt"
