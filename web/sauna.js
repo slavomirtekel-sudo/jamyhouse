@@ -257,6 +257,7 @@
     c = c.replace(/\+/g, '');
     if (c.indexOf('00') === 0) return c.slice(2);
     if (c.indexOf('0') === 0) return '421' + c.slice(1);
+    if (c.length === 9 && c.charAt(0) === '9') return '421' + c;   // 911 392 233 bez nuly
     return c;
   }
   function waOdkaz(r) { return 'https://wa.me/' + TEL_SPRAVCA + '?text=' + encodeURIComponent(sprava(r)); }
