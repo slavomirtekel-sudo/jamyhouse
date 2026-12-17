@@ -413,7 +413,7 @@
             r.od_hod + ':00 – ' + r.do_hod + ':00</td><td>' + esc(r.meno) + '</td><td><a href="https://wa.me/' + esc(waCislo(r.telefon)) +
             '" target="_blank" rel="noopener">' + esc(r.telefon) + '</a></td><td>' + r.osoby + '</td><td>' + (r.cena ? r.cena + ' €' + (r.zaplatene ? ' ✓' : '') : '') + '</td><td><span class="chip ' + st[1] + '">' + esc(st[0]) + '</span></td></tr>';
         }).join('') + '</tbody></table></div>' : '<p class="sk-prazdne">Zatiaľ žiadne rezervácie.</p>') + '</div></div>';
-    return '<div class="head"><div><h1>Sauna</h1><p>Rezervácie z webu jamy.sk/wellness. Večery 17:00 – 22:00, najviac 6 osôb, 15 € / hod. (min. 2 h). Platba QR kódom na účet SK18 5600 0000 0085 6568 7002.</p></div></div>' +
+    return '<div class="head"><div><h1>Sauna</h1><p>Rezervácie z webu jamy.sk/wellness. Večery 17:00 – 22:00, najviac 6 osôb, min. 30 €, nad 2 hodiny 15 € / hod.. Platba QR kódom na účet SK18 5600 0000 0085 6568 7002.</p></div></div>' +
       '<div class="sk-grid">' + kal + den + '</div>' + zoz;
   }
   function nacitajSaunu() {

@@ -7,7 +7,7 @@
   var KLUC = (window.JamySk && JamySk.uprava && JamySk.uprava.KLUC) || '';
   var TEL_SPRAVCA = '421907218788';
   var OD_MIN = 17, OD_MAX = 20, KONIEC = 22, MAX_OSOB = 6, DNI_DOPREDU = 90;
-  var MIN_HOD = 2, CENA_HOD = 15;                       // 30 € za 2 hodiny
+  var MIN_HOD = 1, CENA_HOD = 15, CENA_MIN = 30;        // min. 30 €, potom 15 € / hod.
   var IBAN = 'SK1856000000008565687002', PRIJEMCA = 'JAMY HOUSE';
   var box = document.getElementById('sauna');
   if (!box || !KLUC) return;
@@ -162,7 +162,7 @@
       var b = e.target.closest('button[data-d]'); if (!b || b.disabled) return;
       S.den = b.dataset.d; S.od = null; S.do = null;
       for (var h = OD_MIN; h <= OD_MAX; h++) if (moznyZaciatok(S.den, h)) { S.od = h; break; }
-      if (S.od !== null) S.do = S.od + MIN_HOD;
+      if (S.od !== null) S.do = Math.min(S.od + 2, maxKoniec(S.den, S.od));
       kresliKal(); kresliCasy(); chyba('');
     });
     box.querySelector('.sa-casy').addEventListener('click', function (e) {
@@ -170,7 +170,7 @@
       if (b.dataset.od) {
         S.od = +b.dataset.od;
         var mx = maxKoniec(S.den, S.od);
-        if (S.do === null || S.do < S.od + MIN_HOD || S.do > mx) S.do = S.od + MIN_HOD;
+        if (S.do === null || S.do < S.od + MIN_HOD || S.do > mx) S.do = Math.min(S.od + 2, mx);
       }
       if (b.dataset.do) S.do = +b.dataset.do;
       kresliCasy(); chyba('');
@@ -229,12 +229,12 @@
       var ok2 = k >= S.od + MIN_HOD && k <= mx;
       h += '<button type="button" data-do="' + k + '"' + (k === S.do ? ' aria-pressed="true"' : '') + (ok2 ? '' : ' disabled') + '>' + hod(k) + '</button>';
     }
-    if (S.do !== null) h += '</div></div><p class="sa-cena">' + esc(t('cena')) + ': <b>' + cena(S.od, S.do) + ' €</b> <span>(' + (S.do - S.od) + ' ' + esc(t('hodiny')) + ' × ' + CENA_HOD + ' €)</span></p>';
+    if (S.do !== null) h += '</div></div><p class="sa-cena">' + esc(t('cena')) + ': <b>' + cena(S.od, S.do) + ' €</b> <span>(' + (S.do - S.od) + ' ' + esc(t('hodiny')) + (S.do - S.od > 2 ? ' × ' + CENA_HOD + ' €' : ', min. ' + CENA_MIN + ' €') + ')</span></p>';
     else h += '</div></div>';
     el.innerHTML = h;
   }
 
-  function cena(od, dO) { return (dO - od) * CENA_HOD; }
+  function cena(od, dO) { return Math.max(CENA_MIN, (dO - od) * CENA_HOD); }
   function chyba(s) { var c = box.querySelector('.sa-chyba'); c.textContent = s; c.hidden = !s; }
 
   function sprava(r) {
