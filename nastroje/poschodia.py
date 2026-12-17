@@ -38,7 +38,7 @@ POSCHODIA = [
     lede='Drevené podkrovie so strešnými oknami — pre partiu alebo väčšiu rodinu.',
     video='podkrovie-otacanie', plan='podkrovie-11',
     popis_videa='Podkrovie v 3D — otáča sa dookola, aby ste videli celé rozloženie.',
-    obsah=['Podkrovná izba pre partiu', 'Samostatné lôžka', 'Strešné okná', 'Vlastné sociálne zariadenie'],
+    obsah=['Podkrovná izba pre partiu', 'Sedem samostatných lôžok', 'Strešné okná', 'Vlastné sociálne zariadenie'],
     pohlady=[('podkrovie-%02d' % i, 'Podkrovie penziónu v 3D — pohľad %d' % i) for i in range(1, 11)] + [('pod-2-podkrovie-full', 'Pôdorys podkrovia penziónu')],
     fotky=[('img/p/g-podkrovie.jpg', 'Podkrovná izba s dreveným obkladom a strešnými oknami'),
            ('img/p/g-viac.jpg', 'Viaclôžková podkrovná izba pre partiu')]),
