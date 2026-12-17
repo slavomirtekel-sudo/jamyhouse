@@ -528,3 +528,12 @@ a.plan{text-decoration:none}
 .otoc:not(.hra) .i-hraj{display:block}
 .otoc:not(.hra) .i-pauza{display:none}
 .otoc + .plans-note,.otoc .plans-note{margin-top:10px}
+
+/* plávajúce tlačidlo WhatsApp */
+.wa-plava{position:fixed;z-index:30;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.22);transition:transform .15s}
+.wa-plava svg{width:32px;height:32px}
+.wa-plava:hover{transform:scale(1.06)}
+.wa-plava:focus-visible{outline:3px solid #1A1A1C;outline-offset:3px}
+@media (max-width:600px){.wa-plava{width:56px;height:56px;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px))}.wa-plava svg{width:30px;height:30px}}
+@media (prefers-reduced-motion:reduce){.wa-plava{transition:none}}
+@media print{.wa-plava{display:none}}
