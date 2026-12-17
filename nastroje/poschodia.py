@@ -4,7 +4,7 @@ a doplní ich texty do preklady.js. Spustenie: python3 nastroje/poschodia.py"""
 import os, re, json
 WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'web')
 pen = open(os.path.join(WEB, 'penzion.html'), encoding='utf-8').read()
-SAUNA_A = re.search(r'<a class="nav-sauna".*?</a>', pen, re.S).group(0)
+SAUNA_A = re.search(r'<a class="nav-sauna".*?</a>\s*<a class="nav-pov".*?</a>', pen, re.S).group(0)
 BOOK = re.search(r'<section class="book" id="rezervacia">.*?</section>', pen, re.S).group(0)
 WA_SVG = ''
 

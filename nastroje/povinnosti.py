@@ -7,6 +7,7 @@ A = open(os.path.join(WEB, 'altanok.html'), encoding='utf-8').read()
 HEAD = A[:A.index('<title>')]
 LINKY = A[A.index('</title>\n') + 9:A.index('<header')]
 SAUNA = re.search(r'<a class="nav-sauna".*?</a>', A, re.S).group(0)
+POV = re.search(r'<a class="nav-pov".*?</a>', A, re.S).group(0).replace('<a class="nav-pov"', '<a class="nav-pov" aria-current="page"')
 FOOT = A[A.index('<footer>'):A.index('</footer>') + 9]
 
 KAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg>'
@@ -71,6 +72,7 @@ STRANA = HEAD + '''<title>Povinnosti hostí a online registrácia — Jamy House
     <a class="brand" href="/"><img src="img/znacka-cierna.png" alt="" width="190" height="140"><span>JAMY HOUSE</span></a>
     <nav><a href="#povinnosti">Povinnosti</a><a href="#registracia">Registrácia</a><a href="#osobne-udaje">Osobné údaje</a></nav>
     ''' + SAUNA + '''
+    ''' + POV + '''
     <span class="call">+421 911 392 233</span>
   </div>
 </header>
