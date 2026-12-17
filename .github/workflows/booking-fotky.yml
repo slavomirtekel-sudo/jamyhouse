@@ -1,0 +1,21 @@
+name: Booking fotky (jednorazovo)
+on:
+  push:
+    branches: [booking-fotky]
+    paths: [booking-fotky.txt]
+permissions:
+  contents: write
+jobs:
+  stiahni:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p booking
+          while read -r meno url; do
+            [ -z "$meno" ] && continue
+            curl -fsSL --retry 3 -o "booking/$meno.jpg" "$url" && echo "OK $meno" || echo "CHYBA $meno"
+          done < booking-fotky.txt
+          ls -la booking
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add booking && git commit -m "Booking fotky stiahnuté" && git push

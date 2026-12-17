@@ -1,0 +1,15 @@
+penzion-b1 https://q-xx.bstatic.com/xdata/images/hotel/max500/512139400.jpg?k=3999d6bdd6a352460bb05f77cc49f9926ad14e6c83786594d2c65f8d3306637f&o=&a=8132308
+penzion-b2 https://q-xx.bstatic.com/xdata/images/hotel/max500/890839835.jpg?k=60cd6bd4531d150c9cbf10e58cd3d9c77cd6ac81df40419ce0369b24bb365a94&o=&a=8132308
+penzion-b3 https://q-xx.bstatic.com/xdata/images/hotel/max500/839055704.jpg?k=ab125a5f258bad7efece0689484f10d58235261f14b7dfe03d857d55819c1e4a&o=&a=8132308
+penzion-b4 https://q-xx.bstatic.com/xdata/images/hotel/max500/839054731.jpg?k=8218ece9d8adbe15d3f7f1361f4f9ae591284fbeccced7b43715f079ea823e2d&o=&a=8132308
+penzion-b5 https://q-xx.bstatic.com/xdata/images/hotel/max500/839035412.jpg?k=8a2c7e149da5dba771c38312528c8512834804008b8f064fa0658bb5e3e12bcb&o=&a=8132308
+domcek-b1 https://q-xx.bstatic.com/xdata/images/hotel/max500/629371136.jpg?k=0564e0c8226945872ca1637606f89e6021dc5e275f0340b04c50abc10f56d874&o=&a=8132308
+domcek-b2 https://q-xx.bstatic.com/xdata/images/hotel/max500/629371141.jpg?k=aaa49b507e152514d8f134cb64921468b3afd9700e51c169f65dcf39e1e3e18c&o=&a=8132308
+domcek-b3 https://q-xx.bstatic.com/xdata/images/hotel/max500/617679826.jpg?k=634334efa9045a0c6bb4b21abb6b82efd9868057a334fc8e67a6e8f7d041290e&o=&a=8132308
+domcek-b4 https://q-xx.bstatic.com/xdata/images/hotel/max500/617679840.jpg?k=954cc72508537c70bacfa4f19fdb5a820ab84da3fe3e4038d9824e99b899b699&o=&a=8132308
+domcek-b5 https://q-xx.bstatic.com/xdata/images/hotel/max500/617679843.jpg?k=329166bc5e546766ef61b45e4e8c1253d5035cb960e03890f956e29fbfb1cb8c&o=&a=8132308
+chalupa-b1 https://q-xx.bstatic.com/xdata/images/hotel/max500/892834499.jpg?k=c33bb96da119c35646cc447b12b2727cf35545f75934811c33ff6fedcdd83fe8&o=&a=8132308
+chalupa-b2 https://q-xx.bstatic.com/xdata/images/hotel/max500/771405447.jpg?k=d92b3e635229e8cec6bb400566615d96499eb5b29dadd52caabd11d1a3e1a5ea&o=&a=8132308
+chalupa-b3 https://q-xx.bstatic.com/xdata/images/hotel/max500/856906731.jpg?k=89a2628ce90a00ffd9b8848aaf7c8173d648dca1189c864ed4bfb21aaf79904c&o=&a=8132308
+chalupa-b4 https://q-xx.bstatic.com/xdata/images/hotel/max500/801998305.jpg?k=b640a6db016696090e1b41a2818076567666fed6217528b1b3895f52d91d2f74&o=&a=8132308
+chalupa-b5 https://q-xx.bstatic.com/xdata/images/hotel/max500/856906319.jpg?k=6a78b7d38a62635ae210c367a55d672328bfac156a768cb8ea3ed05a1693e6db&o=&a=8132308
