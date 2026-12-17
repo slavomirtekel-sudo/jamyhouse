@@ -263,7 +263,8 @@
   function show(i) {
     var zoznam = rezim === 'plan' ? PODORYSY : FOTKY;
     cur = (i + zoznam.length) % zoznam.length;
-    lbi.src = rezim === 'plan' ? zoznam[cur][0] : 'img/p/' + zoznam[cur][0] + '.jpg';
+    var lbs = rezim === 'plan' ? zoznam[cur][0] : 'img/p/' + zoznam[cur][0] + '.jpg';
+    lbi.src = window.JamySk ? JamySk.obr(lbs) : lbs;
     lbi.alt = window.JamySk ? JamySk.tr(zoznam[cur][1]) : zoznam[cur][1];
     lbi.className = rezim === 'plan' ? 'plan-img' : '';
     lbc.textContent = (cur + 1) + ' / ' + zoznam.length;

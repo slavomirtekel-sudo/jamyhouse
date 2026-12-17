@@ -110,7 +110,78 @@
     if (m && PREKLADY[m[1]]) return PREKLADY[m[1]][IDX[jazyk]] + ' ' + tr(m[2]);
     return s;
   }
-  var POVODNY_TEXT = new WeakMap(), POVODNE_ATR = new WeakMap();
+  var POVODNY_TEXT = new WeakMap(), POVODNE_ATR = new WeakMap(), POVODNY_SRC = new WeakMap();
+
+  /* Úpravy priamo na stránke (režim úprav pre správcov) - uložené v tabuľke site_edits. */
+  var STRANKA = (location.pathname.split('/').pop() || 'index.html').replace(/^uvod\.html$/, 'index.html');
+  var EDITY = { text: {}, img: {} };
+  function kluc(s) { return String(s).replace(/\s+/g, ' ').trim(); }
+  function editText(o) {
+    var m = EDITY.text[jazyk];
+    var e = m && m[kluc(o)];
+    return e ? e.value : null;
+  }
+  function obr(src) {
+    var e = EDITY.img[src];
+    return e ? e.value : src;
+  }
+  var SVG_KLUC = new WeakMap(), SVG_IMG = new WeakMap();
+  function svgKluc(svg) {
+    if (!SVG_KLUC.has(svg)) {
+      var x = svg.outerHTML.replace(/\s+/g, ' '), h = 5381;
+      for (var i = 0; i < x.length; i++) h = ((h * 33) ^ x.charCodeAt(i)) >>> 0;
+      SVG_KLUC.set(svg, 'svg:' + h.toString(36) + ':' + x.length);
+    }
+    return SVG_KLUC.get(svg);
+  }
+  function aplikujIkony() {
+    document.querySelectorAll('svg').forEach(function (svg) {
+      if (svg.closest('.ju-lista')) return;
+      var k = svgKluc(svg), e = EDITY.img[k], im = SVG_IMG.get(svg);
+      if (e) {
+        if (!im) {
+          var r = svg.getBoundingClientRect();
+          im = document.createElement('img');
+          im.className = 'ikona-nahrada';
+          im.alt = '';
+          im.setAttribute('data-svg-kluc', k);
+          im.style.cssText = 'width:' + (r.width || 24) + 'px;height:' + (r.height || 24) + 'px;object-fit:contain;display:inline-block;vertical-align:middle';
+          svg.parentNode.insertBefore(im, svg.nextSibling);
+          SVG_IMG.set(svg, im);
+        }
+        svg.style.display = 'none';
+        if (im.getAttribute('src') !== e.value) im.setAttribute('src', e.value);
+      } else if (im) {
+        im.remove(); SVG_IMG.delete(svg); svg.style.display = '';
+      }
+    });
+  }
+  function aplikujObrazky() {
+    aplikujIkony();
+    document.querySelectorAll('img:not(#lbi):not(.ikona-nahrada)').forEach(function (im) {
+      if (!POVODNY_SRC.has(im)) POVODNY_SRC.set(im, im.getAttribute('src') || '');
+      var o = POVODNY_SRC.get(im), n = obr(o);
+      if (n === o && !im.hasAttribute('data-upravene')) return;   // nikdy neupravovaná fotka
+      if (n !== o) im.setAttribute('data-upravene', ''); else im.removeAttribute('data-upravene');
+      if (im.getAttribute('src') !== n) { im.removeAttribute('srcset'); im.setAttribute('src', n); }
+    });
+  }
+  function nastavEdit(riadok, zmazat) {
+    var k = riadok.kind, l = riadok.lang;
+    if (k === 'text') {
+      EDITY.text[l] = EDITY.text[l] || {};
+      if (zmazat) delete EDITY.text[l][riadok.key]; else EDITY.text[l][riadok.key] = riadok;
+    } else {
+      if (zmazat) delete EDITY.img[riadok.key]; else EDITY.img[riadok.key] = riadok;
+    }
+  }
+  function nacitajEdity() {
+    return nacitaj('/site_edits?select=id,page,lang,kind,key,value&page=in.(' + encodeURIComponent('"' + STRANKA + '","*"') + ')')
+      .then(function (rows) {
+        rows.forEach(function (r) { nastavEdit(r); });
+        if (rows.length) { prelozStranku(); }
+      }).catch(function () {});
+  }
   var ATRIBUTY = ['alt', 'aria-label', 'title', 'placeholder'];
   var NEPREKLADAT = 'script,style,svg,[data-t],[data-db],[data-cena],.lang,#obsadenost,#prehliadky';
   var povodnyTitul = null, povodnyPopis = null;
@@ -124,7 +195,7 @@
     });
     for (var n = w.nextNode(); n; n = w.nextNode()) {
       if (!POVODNY_TEXT.has(n)) POVODNY_TEXT.set(n, n.nodeValue);
-      var o = POVODNY_TEXT.get(n), r = tr(o);
+      var o = POVODNY_TEXT.get(n), e = editText(o), r = e !== null ? e : tr(o);
       if (r !== o) r = o.match(/^\s*/)[0] + r + o.match(/\s*$/)[0];
       if (n.nodeValue !== r) n.nodeValue = r;
     }
@@ -142,6 +213,7 @@
 
   function prelozStranku() {
     prelozTexty();
+    aplikujObrazky();
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.dataset.t); });
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.dataset.lang === jazyk ? 'true' : 'false');
@@ -322,6 +394,7 @@
   document.documentElement.lang = jazyk;
   vlozPrepinac();
   prelozStranku();
+  nacitajEdity();
   vyplnWhatsApp(document.title.split('—')[0].trim(), '+421911392233');
 
   if (OBJEKT) {
@@ -339,5 +412,25 @@
       .catch(function () { REZERVACIE = false; kresliKalendar(); });
   }
 
-  window.JamySk = { jazyk: function () { return jazyk; }, nastavJazyk: nastavJazyk, wa: wa, tr: tr };
+  window.JamySk = {
+    jazyk: function () { return jazyk; }, nastavJazyk: nastavJazyk, wa: wa, tr: tr, obr: obr,
+    uprava: {
+      DB: DB, KLUC: KLUC, stranka: STRANKA, objekt: OBJEKT, kluc: kluc, svgKluc: svgKluc,
+      neupravovat: NEPREKLADAT,
+      povodnyText: function (n) { return POVODNY_TEXT.get(n); },
+      povodnySrc: function (im) { return POVODNY_SRC.get(im); },
+      nastavEdit: function (r, zmazat) { nastavEdit(r, zmazat); prelozStranku(); },
+      udaje: function () { return UDAJE; },
+      nastavUdaje: function (pole, hodnota) { if (UDAJE) { UDAJE[pole] = hodnota; vyplnObjekt(); } }
+    }
+  };
+
+  /* Režim úprav: len pre prihlásených správcov (prihlásenie na /sprava/). */
+  var maSedenie = false;
+  try { maSedenie = !!localStorage.getItem('jamy-sedenie'); } catch (e) {}
+  if (maSedenie || /[?&]uprava\b/.test(location.search)) {
+    var sc = document.createElement('script');
+    sc.src = '/uprava.js?v=1';
+    document.body.appendChild(sc);
+  }
 })();

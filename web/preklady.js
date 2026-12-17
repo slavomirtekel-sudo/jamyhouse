@@ -102,6 +102,7 @@ window.JAMY_PREKLADY = {
   "Štyri objekty, od dvojice po partiu pätnástich": ["Cztery obiekty — od pary po grupę piętnastu osób", "Four properties, from couples to groups of fifteen"],
   "Každý objekt sa dá prenajať aj celý. Ceny sú orientačné, platia od uvedenej sumy a líšia sa podľa sezóny a dĺžky pobytu.": ["Każdy obiekt można wynająć również w całości. Ceny są orientacyjne, obowiązują od podanej kwoty i zależą od sezonu oraz długości pobytu.", "Every property can also be rented as a whole. Prices are indicative, start from the amount shown and vary with the season and length of stay."],
   "Exteriér novostavby Penziónu Jamy House s tmavou sedlovou strechou": ["Nowy budynek Pensjonatu Jamy House z ciemnym dwuspadowym dachem", "The new-build Jamy House Guesthouse with its dark gabled roof"],
+  "Penzión Jamy House v zime z výšky, v pozadí zasnežené Roháče": ["Pensjonat Jamy House zimą z lotu ptaka, w tle zaśnieżone Rohacze", "Jamy House Guesthouse in winter from above, with the snowy Roháče behind"],
   "Novostavba pri potoku a relaxačnej zóne, kúsok od lyžiarskych svahov. Izby Deluxe aj celý dom pre jednu skupinu.": ["Nowy budynek przy potoku i strefie relaksu, niedaleko stoków narciarskich. Pokoje Deluxe lub cały dom dla jednej grupy.", "A new build by a stream and a relaxation area, close to the ski slopes. Deluxe rooms, or the whole house for one group."],
   "od": ["od", "from"],
   "/ noc": ["/ noc", "/ night"],

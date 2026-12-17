@@ -115,7 +115,7 @@
       lbc = document.getElementById('lbc'), cur = 0, last = null;
   function show(i) {
     cur = (i + FOTKY.length) % FOTKY.length;
-    lbi.src = 'img/o/' + FOTKY[cur][0] + '.jpg';
+    lbi.src = window.JamySk ? JamySk.obr('img/o/' + FOTKY[cur][0] + '.jpg') : 'img/o/' + FOTKY[cur][0] + '.jpg';
     lbi.alt = window.JamySk ? JamySk.tr(FOTKY[cur][1]) : FOTKY[cur][1];
     lbc.textContent = (cur + 1) + ' / ' + FOTKY.length;
   }
