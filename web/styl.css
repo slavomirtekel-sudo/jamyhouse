@@ -451,3 +451,19 @@ dialog.dopyt h3{font-size:1.25rem;padding-right:2rem}
 @media (max-width:760px){.sauna{grid-template-columns:1fr;padding:1.1rem}}
 .sa-mriezka button{aspect-ratio:auto;height:42px}
 .sa-hotovo .dopyt-poslat{background:#25D366;border-color:#25D366;color:#fff}
+.sa-hero-btn{margin-top:1.3rem;display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.sa-hero-btn:hover{background:#755a31;border-color:#755a31;color:#fff}
+.sa-hero-btn svg,.acts .btn svg{width:18px;height:18px;flex:none}
+.acts a.btn[href*="sauna-rezervacia"]{display:inline-flex;align-items:center;gap:.5rem}
+#sauna-rezervacia{scroll-margin-top:80px}
+/* tlačidlo Sauna v hornej lište */
+.nav-sauna{display:inline-flex;align-items:center;gap:.4rem;flex:none;padding:.42rem .9rem .42rem .75rem;border-radius:999px;
+  background:var(--accent);color:#fff;text-decoration:none;font-size:.85rem;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.nav-sauna:hover{background:#755a31;color:#fff}
+.nav-sauna svg,.ik-sauna{width:19px;height:19px;flex:none}
+.nav .call{margin-left:0}
+.card-cta a.tel-link{white-space:nowrap}
+.card-cta{flex-wrap:wrap;row-gap:.6rem}
+@media (max-width:420px){.nav-sauna{padding:.38rem .7rem .38rem .6rem;font-size:.8rem}.nav .wrap{gap:.5rem}.nav .brand span{font-size:.8rem}}
+@media (max-width:360px){.nav-sauna span{display:none}.nav-sauna{padding:.42rem}}
+@media (max-width:860px){.nav-sauna{margin-left:auto}}

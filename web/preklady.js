@@ -500,4 +500,9 @@ window.JAMY_PREKLADY = {
   "fínska sauna v zrube": ["fińska sauna w domu z bali", "Finnish sauna in a log cabin"],
   "Fínska sauna v tradičnom drevenom zrube s oddychovou miestnosťou a sprchami.": ["Fińska sauna w tradycyjnym drewnianym domu z bali z pokojem wypoczynkowym i prysznicami.", "A Finnish sauna in a traditional log cabin with a relaxation room and showers."],
   "Celý apartmán pre jednu skupinu — tri spálne, dve kúpeľne, záhrada, sauna v areáli. Hodnotenie hostí 9,9 z 10.": ["Cały apartament dla jednej grupy — trzy sypialnie, dwie łazienki, ogród, sauna na terenie. Ocena gości 9,9 na 10.", "The whole apartment for one group — three bedrooms, two bathrooms, a garden and the sauna on site. Guest rating 9.9 out of 10."],
+  "Každý večer 17:00 – 22:00 · max. 6 osôb": ["Każdego wieczoru 17:00 – 22:00 · maks. 6 osób", "Every evening 5 pm – 10 pm · max. 6 people"],
+  "Rezervovať saunu": ["Zarezerwuj saunę", "Book the sauna"],
+  "Sauna": ["Sauna", "Sauna"],
+  "každý večer": ["każdego wieczoru", "every evening"],
+  "17 – 22 h": ["17 – 22", "5 – 10 pm"],
 };
