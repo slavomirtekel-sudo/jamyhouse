@@ -530,7 +530,7 @@
       });
     });
     tlacOkno('Kniha ubytovaných ' + MES_SK[m[1]] + ' ' + m[0],
-      '<h1>Kniha ubytovaných — ' + MES_SK[m[1]] + ' ' + m[0] + '</h1><p>Jamy House, IČO 52130851, Andreja Pavču 476, 027 32 Habovka' +
+      '<h1>Kniha ubytovaných — ' + MES_SK[m[1]] + ' ' + m[0] + '</h1><p>TS reality s. r. o., IČO 52130851, Andreja Pavču 333/6, 027 32 Habovka · ubytovanie Jamy House' +
       (stav.knihaObj ? ' · ' + esc(KNIHA_OBJ[stav.knihaObj]) : '') + ' · zákon č. 253/1998 Z. z., § 24</p>' +
       '<table><thead><tr><th>#</th><th>Priezvisko a meno</th><th>Narodenie</th><th>Št. prísl.</th><th>Číslo dokladu</th><th>Trvalý pobyt</th><th>Príchod</th><th>Odchod</th><th>Nocí</th><th>Objekt</th><th>Oslobodenie od dane</th></tr></thead><tbody>' +
       riadky.join('') + '</tbody></table>');
@@ -541,7 +541,7 @@
         ['Štátna príslušnosť', KRAJ[h.statna_prislusnost] || h.statna_prislusnost], ['Druh a číslo cestovného dokladu', (DOKLAD[h.doklad_druh] || '') + ' ' + (h.doklad_cislo || '')],
         ['Číslo víza', h.vizum || '—'], ['Adresa trvalého pobytu v cudzine', adresa(h)], ['Účel pobytu', h.ucel],
         ['Adresa ubytovania', (KNIHA_OBJ[r.objekt] || '') + ', ' + (KNIHA_ADR[r.objekt] || '027 32 Habovka')], ['Dátum príchodu', datum(r.prichod)], ['Predpokladaný dátum odchodu', datum(r.odchod)],
-        ['Ubytovateľ', 'Jamy House, IČO 52130851, Andreja Pavču 476, 027 32 Habovka']];
+        ['Ubytovateľ', 'TS reality s. r. o., IČO 52130851, Andreja Pavču 333/6, 027 32 Habovka']];
       return '<div class="str"><h1>Hlásenie pobytu cudzinca — podklad</h1><p>Údaje na vyplnenie úradného tlačiva Hlásenie pobytu (zákon č. 404/2011 Z. z., § 113). ' +
         'Tlačivo podpíše cudzinec a ubytovateľ ho doručí útvaru cudzineckej polície do 5 dní od ubytovania.</p><dl>' +
         p.map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1] || '') + '</dd>'; }).join('') +
