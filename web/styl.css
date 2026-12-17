@@ -546,3 +546,6 @@ a.plan{text-decoration:none}
 .soc a[href*="facebook"] svg{color:#1877F2}
 footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .soc a[href*="instagram"] svg{color:#E1306C}
+
+/* iPhone/iPad: čísla a adresy nesmú byť modré podčiarknuté odkazy */
+a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;font:inherit!important}
