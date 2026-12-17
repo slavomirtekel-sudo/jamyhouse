@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'web/**'
+      - 'nastroje/**'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
@@ -38,6 +39,9 @@ jobs:
           done
           [ "$chyby" -eq 0 ] || { echo "Nájdených chýb: $chyby"; exit 1; }
           echo "Všetky odkazy sú v poriadku."
+
+      - name: Skontrolovať preklady (PL/EN)
+        run: python3 nastroje/kontrola-prekladov.py
 
       # Nahrávanie cez curl (FTPS s overeným certifikátom). Websupport zhadzoval
       # spojenie pri FTP-Deploy-Action, curl funguje spoľahlivo.

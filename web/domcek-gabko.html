@@ -133,7 +133,7 @@
   function show(i) {
     cur = (i + FOTKY.length) % FOTKY.length;
     lbi.src = 'img/o/' + FOTKY[cur][0] + '.jpg';
-    lbi.alt = FOTKY[cur][1];
+    lbi.alt = window.JamySk ? JamySk.tr(FOTKY[cur][1]) : FOTKY[cur][1];
     lbc.textContent = (cur + 1) + ' / ' + FOTKY.length;
   }
   function open(i) {
@@ -168,5 +168,6 @@
   }, { passive: true });
 })();
 </script>
+<script src="preklady.js"></script>
 <script src="jamy.js"></script>
 </html>

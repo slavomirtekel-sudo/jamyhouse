@@ -46,7 +46,7 @@
     'podorysy':       { sk: 'Pôdorysy',       pl: 'Rzuty',         en: 'Floor plans' },
     'izby':           { sk: 'Izby',           pl: 'Pokoje',        en: 'Rooms' },
     'rezervacia':     { sk: 'Rezervácia',     pl: 'Rezerwacja',    en: 'Booking' },
-    'izieb':          { sk: 'izieb',          pl: 'pokoi',         en: 'bedrooms' },
+    'izieb':          { sk: 'izieb',          pl: 'pokoi',         en: 'rooms' },
     'plochy':         { sk: 'm² plochy',      pl: 'm² powierzchni', en: 'm² of space' },
     'book.nadpis':    { sk: 'Voľný termín si overte telefonicky',
                         pl: 'Wolny termin potwierdzimy telefonicznie',
@@ -81,7 +81,7 @@
     if (JAZYKY.indexOf(z) < 0) { try { z = localStorage.getItem('jamy-jazyk'); } catch (e) { z = null; } }
     if (JAZYKY.indexOf(z) < 0) {
       var n = (navigator.language || 'sk').slice(0, 2).toLowerCase();
-      z = n === 'pl' ? 'pl' : 'sk';   // predvolene slovencina, EN si navstevnik prepne
+      z = n === 'pl' ? 'pl' : (n === 'sk' || n === 'cs') ? 'sk' : 'en';
     }
     return z;
   }
@@ -96,9 +96,52 @@
     document.documentElement.lang = z;
     prelozStranku();
     if (OBJEKT) { vyplnObjekt(); kresliKalendar(); kresliPrehliadky(); }
+    if (!OBJEKT || !UDAJE) vyplnWhatsApp(document.title.split('—')[0].trim(), '+421911392233');
+  }
+
+  /* Texty priamo v HTML: slovenčina ostáva v stránke, PL/EN sú v preklady.js. */
+  var PREKLADY = window.JAMY_PREKLADY || {};
+  var IDX = { pl: 0, en: 1 };
+  function tr(s) {
+    if (jazyk === 'sk' || !s) return s;
+    var k = String(s).replace(/\s+/g, ' ').trim(), p = PREKLADY[k];
+    if (p) return p[IDX[jazyk]];
+    var m = k.match(/^([^:]+:)\s*(.+)$/);          // napr. „Zväčšiť: popis fotky“
+    if (m && PREKLADY[m[1]]) return PREKLADY[m[1]][IDX[jazyk]] + ' ' + tr(m[2]);
+    return s;
+  }
+  var POVODNY_TEXT = new WeakMap(), POVODNE_ATR = new WeakMap();
+  var ATRIBUTY = ['alt', 'aria-label', 'title', 'placeholder'];
+  var NEPREKLADAT = 'script,style,svg,[data-t],[data-db],[data-cena],.lang,#obsadenost,#prehliadky';
+  var povodnyTitul = null, povodnyPopis = null;
+
+  function prelozTexty() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        return n.parentElement && n.parentElement.closest(NEPREKLADAT) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    for (var n = w.nextNode(); n; n = w.nextNode()) {
+      if (!POVODNY_TEXT.has(n)) POVODNY_TEXT.set(n, n.nodeValue);
+      var o = POVODNY_TEXT.get(n), r = tr(o);
+      if (r !== o) r = o.match(/^\s*/)[0] + r + o.match(/\s*$/)[0];
+      if (n.nodeValue !== r) n.nodeValue = r;
+    }
+    document.body.querySelectorAll('[' + ATRIBUTY.join('],[') + ']').forEach(function (el) {
+      if (el.closest(NEPREKLADAT)) return;
+      var orig = POVODNE_ATR.get(el);
+      if (!orig) { orig = {}; ATRIBUTY.forEach(function (a) { if (el.hasAttribute(a)) orig[a] = el.getAttribute(a); }); POVODNE_ATR.set(el, orig); }
+      Object.keys(orig).forEach(function (a) { el.setAttribute(a, tr(orig[a])); });
+    });
+    if (povodnyTitul === null) povodnyTitul = document.title;
+    document.title = tr(povodnyTitul);
+    var md = document.querySelector('meta[name="description"]');
+    if (md) { if (povodnyPopis === null) povodnyPopis = md.content; md.content = tr(povodnyPopis); }
   }
 
   function prelozStranku() {
+    prelozTexty();
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.dataset.t); });
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.dataset.lang === jazyk ? 'true' : 'false');
@@ -129,7 +172,7 @@
   function vyplnWhatsApp(nazov, tel) {
     document.querySelectorAll('a[data-wa]').forEach(function (a) {
       var ct = a.dataset.wa || tel;
-      a.href = wa(ct, a.dataset.waNazov || nazov || 'Jamy House');
+      a.href = wa(ct, a.dataset.waNazov ? tr(a.dataset.waNazov) : (nazov || 'Jamy House'));
       a.rel = 'noopener';
       a.target = '_blank';
     });
@@ -296,5 +339,5 @@
       .catch(function () { REZERVACIE = false; kresliKalendar(); });
   }
 
-  window.JamySk = { jazyk: function () { return jazyk; }, nastavJazyk: nastavJazyk, wa: wa };
+  window.JamySk = { jazyk: function () { return jazyk; }, nastavJazyk: nastavJazyk, wa: wa, tr: tr };
 })();

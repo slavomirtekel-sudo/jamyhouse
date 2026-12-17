@@ -274,7 +274,7 @@ img{max-width:100%}[hidden]{display:none!important}</style>
       var num = btn.getAttribute('data-tel');
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(num).then(
-          function () { flash('Skopírované: ' + num); },
+          function () { flash((window.JamySk ? JamySk.tr('Skopírované:') : 'Skopírované:') + ' ' + num); },
           function () { flash(num); }
         );
       } else {
@@ -284,4 +284,5 @@ img{max-width:100%}[hidden]{display:none!important}</style>
   });
 })();
 </script>
+<script src="preklady.js"></script>
 <script src="jamy.js"></script>

@@ -25,7 +25,8 @@ web/
   wellness.html
   altanok.html
   styl.css              vzhľad celého webu
-  jamy.js               preklady SK/PL/EN, kalendár obsadenosti (Supabase), WhatsApp
+  preklady.js           preklady textov stránok do PL a EN (kľúč = slovenský text)
+  jamy.js               prepínač jazyka SK/PL/EN, kalendár obsadenosti (Supabase), WhatsApp
   img/                  titulné fotky objektov, logo
   img/o/                fotogalérie (meno-01.jpg …) a titulky podstránok
   img/p/                fotogaléria penziónu
@@ -36,7 +37,17 @@ web/
 Fotogaléria podstránky je zoznam `FOTKY` v jej HTML; fotka `["chalupa-05", …]`
 sa načíta z `img/o/chalupa-05.jpg`.
 
-Ceny, čísla objektov a obsadenosť sa načítavajú naživo zo Supabase (`jamy.js`) a menia sa\ncez administráciu na **jamy.sk/sprava/**, nie v HTML.
+Ceny, čísla objektov a obsadenosť sa načítavajú naživo zo Supabase (`jamy.js`) a menia sa
+cez administráciu na **jamy.sk/sprava/**, nie v HTML.
+
+## Preklady (SK / PL / EN)
+
+Slovenský text je priamo v HTML. Poľský a anglický preklad každej vety je
+v `web/preklady.js` — kľúčom je slovenský text presne tak, ako je na stránke.
+Keď zmeníte alebo pridáte slovenský text, doplňte/zmeňte ho aj v `preklady.js`.
+Kontrola `nastroje/kontrola-prekladov.py` beží pri každom nasadení a chýbajúce
+preklady vypíše ako upozornenie. Návštevník z Poľska dostane web po poľsky,
+zo Slovenska/Česka po slovensky, ostatní po anglicky; prepnúť sa dá vpravo hore.
 
 ## Nasadenie
 

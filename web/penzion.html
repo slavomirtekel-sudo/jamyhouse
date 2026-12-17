@@ -264,7 +264,7 @@
     var zoznam = rezim === 'plan' ? PODORYSY : FOTKY;
     cur = (i + zoznam.length) % zoznam.length;
     lbi.src = rezim === 'plan' ? zoznam[cur][0] : 'img/p/' + zoznam[cur][0] + '.jpg';
-    lbi.alt = zoznam[cur][1];
+    lbi.alt = window.JamySk ? JamySk.tr(zoznam[cur][1]) : zoznam[cur][1];
     lbi.className = rezim === 'plan' ? 'plan-img' : '';
     lbc.textContent = (cur + 1) + ' / ' + zoznam.length;
   }
@@ -317,5 +317,6 @@
   }, { passive: true });
 })();
 </script>
+<script src="preklady.js"></script>
 <script src="jamy.js"></script>
 </html>
