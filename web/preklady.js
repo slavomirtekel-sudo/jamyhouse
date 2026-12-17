@@ -707,4 +707,5 @@ window.JAMY_PREKLADY = {
   "Doplňte číslo dokladu všetkým hosťom od 15 rokov.": ["Prosimy podać numer dokumentu dla wszystkich gości od 15 lat.", "Please add a document number for every guest aged 15 or over."],
   "Práve prichádza veľa registrácií. Skúste to prosím o pár minút.": ["Właśnie przychodzi dużo rejestracji. Prosimy spróbować za kilka minut.", "We're receiving a lot of check-ins right now. Please try again in a few minutes."],
   "Pre hostí": ["Dla gości", "For guests"],
+  "Jamy House, IČO 52130851, Andreja Pavču 476, 027 32 Habovka, penzionjamy@gmail.com": ["Jamy House, IČO 52130851, Andreja Pavču 476, 027 32 Habovka, penzionjamy@gmail.com", "Jamy House, IČO 52130851, Andreja Pavču 476, 027 32 Habovka, penzionjamy@gmail.com"],
 };
