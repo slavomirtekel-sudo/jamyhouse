@@ -383,7 +383,7 @@ button.p360-k{padding:0;font:inherit;cursor:pointer;text-align:left}
 .dopyt-mini:hover{background:var(--accent);color:#fff}
 .dopyt-mini svg,.dopyt-btn svg{width:17px;height:17px;flex:none}
 .dopyt-btn{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;font:inherit}
-@media (max-width:420px){.dopyt-mini span{display:none}.dopyt-mini{width:34px;padding:0;justify-content:center}}
+@media (max-width:420px){.card-cta{flex-wrap:wrap;row-gap:.6rem}.card-cta a.tel-link{flex-basis:100%}.card-cta .wa-mini{margin-left:0}}
 dialog.dopyt{border:0;border-radius:14px;padding:0;width:min(400px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--surface,#fff);color:var(--ink,#141416);
   box-shadow:0 24px 60px rgba(0,0,0,.25)}
 dialog.dopyt::backdrop{background:rgba(20,20,22,.45)}
