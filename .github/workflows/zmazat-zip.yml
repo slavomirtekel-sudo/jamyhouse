@@ -1,0 +1,21 @@
+name: Jednorazovo zmazať jamy-novy-web.zip z FTP
+on:
+  workflow_dispatch:
+jobs:
+  zmazat:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Zmazať /jamy.sk/web/jamy-novy-web.zip
+        env:
+          S: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.FTP_USERNAME }}
+          P: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          umask 077
+          printf 'user = "%s:%s"\n' "$U" "$P" > "$RUNNER_TEMP/ftp.cfg"
+          IP=$(getent ahostsv4 "$S" | awk '{print $1; exit}')
+          H=ftp.r2.websupport.sk
+          curl -sS --ssl-reqd --max-time 60 -K "$RUNNER_TEMP/ftp.cfg" --resolve "$H:21:$IP" \
+            "ftp://$H/jamy.sk/web/" -Q "DELE /jamy.sk/web/jamy-novy-web.zip" -l | grep -c . 
+          rm -f "$RUNNER_TEMP/ftp.cfg"
+          echo "Zmazané."
