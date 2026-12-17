@@ -275,6 +275,7 @@ window.JAMY_PREKLADY = {
   "/ noc za objekt": ["/ noc za obiekt", "/ night, whole property"],
   "zdarma v areáli": ["bezpłatny na terenie obiektu", "free, on site"],
   "Päť izieb, spolu 19 lôžok": ["Pięć pokoi, łącznie 19 łóżek", "Five rooms, 19 beds in total"],
+  "Päť izieb, spolu 17 lôžok": ["Pięć pokoi, łącznie 17 łóżek", "Five rooms, 17 beds in total"],
   "Každá izba má vlastné sociálne zariadenie so sprchovým kútom. Prestieradlá, uteráky aj WiFi sú v cene.": ["Każdy pokój ma własną łazienkę z kabiną prysznicową. Pościel, ręczniki i WiFi są w cenie.", "Every room has its own bathroom with a shower. Bed linen, towels and WiFi are included."],
   "Deluxe": ["Deluxe", "Deluxe"],
   "Dvojlôžková s balkónom": ["Dwuosobowy z balkonem", "Double with balcony"],
