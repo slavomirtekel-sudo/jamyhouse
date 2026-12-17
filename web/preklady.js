@@ -708,4 +708,5 @@ window.JAMY_PREKLADY = {
   "Práve prichádza veľa registrácií. Skúste to prosím o pár minút.": ["Właśnie przychodzi dużo rejestracji. Prosimy spróbować za kilka minut.", "We're receiving a lot of check-ins right now. Please try again in a few minutes."],
   "Pre hostí": ["Dla gości", "For guests"],
   "TS reality s. r. o., Andreja Pavču 333/6, 027 32 Habovka, IČO 52130851, DIČ 2120908746, IČ DPH SK2120908746 — prevádzkovateľ ubytovania Jamy House, penzionjamy@gmail.com": ["TS reality s. r. o., Andreja Pavču 333/6, 027 32 Habovka, REGON (IČO) 52130851, NIP (DIČ) 2120908746, VAT SK2120908746 — operator obiektu Jamy House, penzionjamy@gmail.com", "TS reality s. r. o., Andreja Pavču 333/6, 027 32 Habovka, Company ID 52130851, Tax ID 2120908746, VAT SK2120908746 — operator of Jamy House accommodation, penzionjamy@gmail.com"],
+  "Povinnosti hostí": ["Obowiązki gości", "Guest info"],
 };
