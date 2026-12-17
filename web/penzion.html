@@ -127,21 +127,21 @@
     <div class="band-head">
       <p class="eyebrow">Pôdorysy</p>
       <h2>Ako je penzión rozvrhnutý</h2>
-      <p>Tri podlažia — prízemie s kuchyňou, jedálňou a obývačkou, prvé poschodie s izbami a podkrovie. Ťuknutím sa pôdorys zväčší.</p>
+      <p>Tri podlažia — prízemie s kuchyňou, jedálňou a obývačkou, prvé poschodie s izbami a podkrovie.</p><p>Kliknite na poschodie — ukážeme 3D prehliadku, pôdorys aj fotky.</p>
     </div>
     <div class="plans">
-      <button class="plan" type="button" data-plan="0">
+      <a class="plan" href="penzion-prizemie.html">
         <span class="sheet"><img src="img/pod/pod-0-prizemie.jpg" alt="Pôdorys prízemia penziónu — kuchyňa, jedáleň, obývacia časť a schodisko" width="547" height="475" loading="eager" decoding="async"></span>
         <span class="cap"><b>Prízemie</b><span>Kuchyňa a obývačka</span></span>
-      </button>
-      <button class="plan" type="button" data-plan="1">
+      </a>
+      <a class="plan" href="penzion-poschodie.html">
         <span class="sheet"><img src="img/pod/pod-1-poschodie.jpg" alt="Pôdorys prvého poschodia penziónu — izby s vlastnými kúpeľňami a balkón" width="331" height="423" loading="lazy" decoding="async"></span>
         <span class="cap"><b>1. poschodie</b><span>Izby</span></span>
-      </button>
-      <button class="plan" type="button" data-plan="2">
+      </a>
+      <a class="plan" href="penzion-podkrovie.html">
         <span class="sheet"><img src="img/pod/pod-2-podkrovie.jpg" alt="Pôdorys podkrovia penziónu — lôžka pod šikminou" width="625" height="151" loading="lazy" decoding="async"></span>
         <span class="cap"><b>2. poschodie</b><span>Podkrovie</span></span>
-      </button>
+      </a>
     </div>
     <p class="plans-note">Pôdorysy sú orientačné — rozmiestnenie nábytku sa môže mierne líšiť.</p>
   </div>
@@ -309,12 +309,6 @@
     ['img/pod/pod-1-poschodie-full.jpg', 'Pôdorys prvého poschodia penziónu'],
     ['img/pod/pod-2-podkrovie-full.jpg', 'Pôdorys podkrovia penziónu']
   ];
-  document.querySelectorAll('.plan').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      rezim = 'plan';
-      open(+btn.dataset.plan);
-    });
-  });
   document.getElementById('lbx').addEventListener('click', close);
   document.getElementById('lbp').addEventListener('click', function () { show(cur - 1); });
   document.getElementById('lbn').addEventListener('click', function () { show(cur + 1); });

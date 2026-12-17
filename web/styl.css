@@ -477,3 +477,28 @@ dialog.dopyt h3{font-size:1.25rem;padding-right:2rem}
 .sa-qr-text{font-size:.88rem;color:var(--muted);margin-top:.6rem}
 .sa-platba dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .9rem;font-size:.92rem}
 .sa-platba dt{color:var(--muted)}.sa-platba dd{font-variant-numeric:tabular-nums;word-break:break-word}
+
+/* ---------- podstránky poschodí penziónu ---------- */
+a.plan{text-decoration:none}
+.plan .cap::after{content:"→";color:var(--accent);margin-left:.4rem}
+.pos-hlava{padding-bottom:clamp(1.4rem,3vw,2rem)}
+.pos-hlava .eyebrow{color:var(--accent)}
+.pos-hlava .eyebrow a{color:inherit}
+.pos-hlava h1{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,6.5vw,3.6rem);line-height:1.05;margin:.5rem 0 .8rem;letter-spacing:-.015em}
+.pos-lede{color:var(--muted);max-width:60ch;font-size:clamp(1rem,2.3vw,1.12rem)}
+.poschodia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin-top:1.6rem}
+.poschodia a{display:flex;align-items:center;gap:.7rem;padding:.55rem .8rem .55rem .55rem;background:var(--surface);border:1px solid var(--line);border-radius:2px;color:inherit;text-decoration:none;font-family:var(--display);font-weight:500;min-height:56px;transition:border-color .2s}
+.poschodia a:hover{border-color:var(--accent)}
+.poschodia a.je{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#fff}
+.poschodia img{width:64px;height:44px;object-fit:contain;background:#fff;flex:none}
+@media (max-width:560px){.poschodia{grid-template-columns:1fr}}
+.pos-video video{display:block;width:100%;margin-inline:auto;height:auto;aspect-ratio:3/2;background:#fff;border:1px solid var(--line);border-radius:2px}
+.pos-plan{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:2px;background:#fff;cursor:zoom-in;position:relative;font:inherit;color:inherit}
+.pos-plan img{display:block;width:100%;height:auto}
+.pos-plan span{position:absolute;right:.6rem;bottom:.6rem;background:rgba(255,255,255,.92);padding:.35rem .7rem;font-size:.8rem;border:1px solid var(--line)}
+.pohlady{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.pohlady button{padding:0;border:1px solid var(--line);background:#fff;cursor:zoom-in;border-radius:2px;overflow:hidden}
+.pohlady img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;transition:transform .5s}
+.pohlady button:hover img{transform:scale(1.04)}
+@media (max-width:820px){.pohlady{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pos-video{max-width:980px}
