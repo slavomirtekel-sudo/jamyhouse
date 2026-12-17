@@ -49,8 +49,8 @@ Potrebuje v *Settings → Secrets and variables → Actions*:
 | `FTP_USERNAME` | FTP meno |
 | `FTP_PASSWORD` | FTP heslo |
 
-Cieľový priečinok je `/web/`; ak je na FTP iný (napr. `/jamy.sk/web/`), nastav **variable**
-`FTP_SERVER_DIR`.
+Cieľový priečinok na FTP je `/jamy.sk/web/` (overené – odtiaľ Websupport zobrazuje jamy.sk).
+Ak by sa zmenil, nastav **variable** `FTP_SERVER_DIR`.
 
 Na Websupporte musí byť pre FTP vypnutá **GEO ochrana** (alebo povolené USA) —
 GitHub nahráva zo serverov v zahraničí.
