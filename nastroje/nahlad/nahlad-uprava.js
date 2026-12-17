@@ -287,7 +287,7 @@
       var u = new URL(href, location.href);
       if (u.origin !== location.origin) return null;
       var meno = u.pathname.split('/').pop() || 'index.html';
-      return STRANKY.indexOf(meno) >= 0 ? { meno: meno, hash: u.hash } : null;
+      return (STRANKY.indexOf(meno) >= 0 || (/^[a-z0-9-]+\.html$/.test(meno) && meno !== 'domov.html')) ? { meno: meno, hash: u.hash } : null;
     } catch (e) { return null; }
   }
   function nacitajSkript(stary) {
@@ -396,7 +396,7 @@
     ukaz('Pravé tlačidlo myši na čomkoľvek = upraviť (text, fotku, odkaz).', 7000);
     var ulozena = null;
     try { ulozena = sessionStorage.getItem('pk-stranka'); } catch (e) {}
-    if (ulozena && ulozena !== 'index.html' && STRANKY.indexOf(ulozena) >= 0) prejdi(ulozena, '');
+    if (ulozena && ulozena !== 'index.html' && /^[a-z0-9-]+\.html$/.test(ulozena)) prejdi(ulozena, '');
   }
   if (document.readyState === 'loading') nase(function () { document.addEventListener('DOMContentLoaded', start); }); else start();
 })();
