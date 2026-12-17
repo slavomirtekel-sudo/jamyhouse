@@ -69,6 +69,7 @@
       if (s === 1) { tx = 0; ty = 0; }
       scena.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
       okno.classList.toggle('zoom', s > 1.001);
+      box.classList.toggle('zoom', s > 1.001);
       if (zoomTxt) zoomTxt.textContent = Math.round(s * 100) + ' %';
     }
     function zoomni(n, px, py) {
@@ -84,7 +85,7 @@
     function bod(e) { var b = okno.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
 
     /* ťahanie, štipnutie, ťuknutie */
-    var prsty = {}, zac = null, stipka = null, tuk = null, tukCas = 0, tukMiesto = null;
+    var prsty = {}, zac = null, stipka = null;
     okno.addEventListener('pointerdown', function (e) {
       if (e.button && e.button !== 0) return;
       prsty[e.pointerId] = bod(e);
@@ -112,34 +113,25 @@
       zac.pohyb = Math.max(zac.pohyb, Math.abs(dx) + Math.abs(dy));
       if (zac.pohyb < 6) return;
       okno.classList.add('taha', 'pouzite');
-      if (s > 1) { tx = zac.tx + dx; ty = zac.ty + dy; uloz(); }
-      else { zastav(); ukaz(zac.i - dx / (rozmer().w / 30)); }
+      zastav(); ukaz(zac.i - dx / (rozmer().w / 30));
     });
     function pusti(e) {
       if (!prsty[e.pointerId]) return;
       delete prsty[e.pointerId];
       okno.classList.remove('taha');
       if (stipka) { if (Object.keys(prsty).length < 2) stipka = null; zac = null; return; }
-      if (zac && zac.pohyb < 6 && e.type === 'pointerup') {
-        var p = bod(e), teraz = Date.now();
-        if (teraz - tukCas < 320 && tukMiesto && Math.hypot(p[0] - tukMiesto[0], p[1] - tukMiesto[1]) < 30) {
-          clearTimeout(tuk); tukCas = 0;
-          okno.classList.add('pouzite');
-          zoomni(s > 1 ? 1 : 2.5, p[0], p[1]);
-        } else {
-          tukCas = teraz; tukMiesto = p;
-          tuk = setTimeout(function () { okno.classList.add('pouzite'); prepni(); }, 320);
-        }
-      }
+      if (zac && zac.pohyb < 6 && e.type === 'pointerup') { okno.classList.add('pouzite'); prepni(); }
       zac = null;
     }
     okno.addEventListener('pointerup', pusti);
     okno.addEventListener('pointercancel', pusti);
     okno.addEventListener('wheel', function (e) {
-      if (!(e.ctrlKey || e.metaKey || s > 1)) return;
+      // kým sa točí, koliesko normálne posúva stránku; po zastavení približuje
+      if (hra && !e.ctrlKey) return;
+      if (s <= 1.001 && e.deltaY > 0 && !e.ctrlKey) return;
       e.preventDefault();
       var p = bod(e);
-      zoomni(s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.002)), p[0], p[1]);
+      zoomni(s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)), p[0], p[1]);
     }, { passive: false });
     okno.addEventListener('dragstart', function (e) { e.preventDefault(); });
     okno.addEventListener('keydown', function (e) {

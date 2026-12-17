@@ -47,25 +47,18 @@
 </section>
 <section class="band" id="prehliadka" style="padding-top:0">
   <div class="wrap"><div class="otoc" data-snimky="img/pod/3d-podkrovie/" data-pocet="48">
-    <div class="otoc-okno" tabindex="0" role="application" aria-label="3D model — potiahnite pre otočenie, dvojklik priblíži">
+    <div class="otoc-okno" tabindex="0" role="application" aria-label="3D model — kliknutím zastavíte, potiahnutím otočíte, kolieskom priblížite">
       <div class="otoc-scena">
         <video src="img/pod/podkrovie-otacanie.mp4" poster="img/pod/podkrovie-otacanie-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1200" height="800" aria-label="Podkrovie v 3D — otáča sa dookola, aby ste videli celé rozloženie."></video>
         <img class="otoc-snimka" src="img/pod/podkrovie-otacanie-poster.jpg" alt="Podkrovie v 3D — otáča sa dookola, aby ste videli celé rozloženie." width="1200" height="800" draggable="false" hidden>
       </div>
-      <p class="otoc-tip">Potiahnite pre otočenie · dvojklik priblíži</p>
+      <p class="otoc-tip"><span class="t-hra">Kliknutím otáčanie zastavíte</span><span class="t-stoj">Potiahnutím otočíte · kolieskom myši priblížite</span></p>
     </div>
     <div class="otoc-ovl">
       <button type="button" data-a="hraj" title="Zastaviť / spustiť otáčanie" aria-label="Zastaviť / spustiť otáčanie"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pauza" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><path class="i-hraj" d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></button>
-      <button type="button" data-a="vlavo" class="otoc-krok" title="Otočiť doľava" aria-label="Otočiť doľava"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <input class="otoc-uhol" type="range" min="0" max="47" step="1" value="0" aria-label="Uhol pohľadu">
-      <button type="button" data-a="vpravo" class="otoc-krok" title="Otočiť doprava" aria-label="Otočiť doprava"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" data-a="minus" title="Oddialiť" aria-label="Oddialiť"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-      <span class="otoc-zoom" aria-hidden="true">100 %</span>
-      <button type="button" data-a="plus" title="Priblížiť" aria-label="Priblížiť"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-      <button type="button" data-a="znova" title="Pôvodná veľkosť" aria-label="Pôvodná veľkosť"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" data-a="cela" title="Na celú obrazovku" aria-label="Na celú obrazovku"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" data-a="znova" class="otoc-znova" title="Pôvodná veľkosť" aria-label="Pôvodná veľkosť"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-    <p class="plans-note">Potiahnutím otočíte model z ktorejkoľvek strany. Priblížite tlačidlom +, dvojklikom, dvoma prstami alebo kolieskom so stlačeným Ctrl.</p>
+    <p class="plans-note">Kliknutím na obrázok otáčanie zastavíte alebo znova spustíte. Keď je zastavený, potiahnutím myši ho otočíte z ktorejkoľvek strany a kolieskom myši priblížite alebo oddialite. Na mobile prstom otočíte a dvoma prstami priblížite.</p>
   </div></div>
 </section>
 
