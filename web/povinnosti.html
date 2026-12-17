@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="sk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
+<title>Povinnosti hostí a online registrácia — Jamy House</title>
+<meta name="description" content="Online registrácia hostí Jamy House v Habovke — zápis do knihy ubytovaných, hlásenie pobytu cudzincov a daň za ubytovanie.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Inter+Tight:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styl.css">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="img/znacka-cierna.png" alt="" width="190" height="140"><span>JAMY HOUSE</span></a>
+    <nav><a href="#povinnosti">Povinnosti</a><a href="#registracia">Registrácia</a><a href="#osobne-udaje">Osobné údaje</a></nav>
+    <a class="nav-sauna" href="wellness.html#sauna-rezervacia" title="Rezervovať saunu" aria-label="Rezervovať saunu"><svg class="ik-sauna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 2.8c-1.1 1.2 1.1 2.3 0 3.6s1.1 2.4 0 3.6M10 2.8c-1.1 1.2 1.1 2.3 0 3.6s1.1 2.4 0 3.6M13.5 2.8c-1.1 1.2 1.1 2.3 0 3.6s1.1 2.4 0 3.6"/><path d="M3.5 13h14l-1.5 8.2H5z"/><path d="M4.2 16.6h12.6"/><path d="M14.5 13 20.5 6.5"/><path d="M19.3 5.3a1.7 1.7 0 1 1 2.4 2.4"/></svg><span>Sauna</span></a>
+    <span class="call">+421 911 392 233</span>
+  </div>
+</header>
+
+<section class="band pov-hlava">
+  <div class="wrap">
+    <p class="eyebrow">Pre hostí · pred príchodom</p>
+    <h1>Povinnosti hostí a online registrácia</h1>
+    <p class="pos-lede">Slovenské zákony vyžadujú od každého ubytovaného niekoľko údajov. Vyplňte ich pred príchodom tu na stránke — zaberie to pár minút a pri príchode už len ukážete doklad.</p>
+    <a class="btn fill pov-cta" href="#registracia">Vyplniť registráciu</a>
+  </div>
+</section>
+
+<section class="band" id="povinnosti" style="padding-top:0">
+  <div class="wrap">
+    <div class="band-head"><p class="eyebrow">Čo treba splniť</p><h2>Povinnosti pri ubytovaní</h2></div>
+    <div class="pov-karty"><article class="pov-karta"><h3>Zápis do knihy ubytovaných</h3><p>Každý ubytovaný musí byť zapísaný v knihe ubytovaných: meno a priezvisko, číslo občianskeho preukazu alebo pasu, adresa trvalého pobytu a doba ubytovania (zákon č. 253/1998 Z. z., § 24). Vyplníte to nižšie online.</p></article><article class="pov-karta"><h3>Preukázanie totožnosti</h3><p>Pri príchode ukážte platný občiansky preukaz alebo cestovný pas. Deti do 15 rokov doklad mať nemusia.</p></article><article class="pov-karta"><h3>Hlásenie pobytu cudzincov</h3><p>Hostia bez slovenského občianstva musia byť nahlásení cudzineckej polícii (zákon č. 404/2011 Z. z., § 113). Tlačivo Hlásenie pobytu pripravíme z vašich údajov a pri príchode ho len podpíšete.</p></article><article class="pov-karta"><h3>Daň za ubytovanie</h3><p>Obec Habovka vyberá miestnu daň za ubytovanie 1 € za osobu a noc. Oslobodené sú deti do 15 rokov, seniori nad 70 rokov a držitelia preukazu ZŤP alebo ZŤP/S.</p></article></div>
+  </div>
+</section>
+
+<section class="band band-light" id="registracia">
+  <div class="wrap">
+    <div class="band-head"><p class="eyebrow">Online registrácia</p><h2>Kniha ubytovaných</h2>
+      <p>Údaje zadajte za každého hosťa vrátane detí. Tlačidlom Načítať z dokladu sa meno, dátum narodenia a číslo dokladu vyplnia samé z fotky — adresu doplňte ručne.</p></div>
+    <form class="reg" id="registracia-form" novalidate>
+      <fieldset class="reg-pobyt">
+        <legend>Pobyt</legend>
+        <div class="reg-mriezka">
+          <label class="sa-pole reg-siroke">Ubytovanie<select name="objekt" required><option value="horska-chata">Jamy House Penzión</option><option value="apartman-centrum">Jamy House Apartmán</option><option value="penzion-jazero">Chalupa GABO</option><option value="chalupa-vinohrady">Domček Gabko</option></select></label>
+          <label class="sa-pole">Príchod<input name="prichod" type="date" required></label>
+          <label class="sa-pole">Odchod<input name="odchod" type="date" required></label>
+          <label class="sa-pole">E-mail<input name="email" type="email" required autocomplete="email"></label>
+          <label class="sa-pole">Telefón<input name="telefon" type="tel" autocomplete="tel"></label>
+        </div>
+      </fieldset>
+      <div class="reg-hostia"></div>
+      <button type="button" class="btn reg-pridaj">+ Pridať ďalšieho hosťa</button>
+      <p class="reg-suhrn" aria-live="polite"></p>
+      <label class="reg-check reg-suhlas"><input type="checkbox" name="pravdive" required> <span>Potvrdzujem, že údaje sú pravdivé a úplné. Beriem na vedomie <a href="#osobne-udaje">informácie o spracúvaní osobných údajov</a>.</span></label>
+      <p class="reg-chyba" role="alert" hidden></p>
+      <button type="submit" class="btn fill reg-odoslat">Odoslať registráciu</button>
+    </form>
+    <div class="reg-hotovo" hidden>
+      <div class="sa-ok" aria-hidden="true">✓</div>
+      <h3>Registrácia je odoslaná</h3>
+      <p>Číslo registrácie: <b class="reg-kod"></b></p>
+      <p>Ďakujeme. Pri príchode ukážte doklady totožnosti. Hostia bez slovenského občianstva podpíšu pripravené tlačivo Hlásenie pobytu.</p>
+      <button type="button" class="btn reg-znova">Registrovať ďalší pobyt</button>
+    </div>
+<template id="reg-host">
+  <fieldset class="reg-host">
+    <legend><span>Hosť</span> <b class="reg-n">1</b></legend>
+    <div class="reg-sken">
+      <label class="btn reg-foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><span>Načítať z dokladu</span><input type="file" accept="image/*" capture="environment"></label>
+      <span class="reg-stav" aria-live="polite"></span>
+    </div>
+    <p class="reg-tip">Odfoťte stranu dokladu s riadkami &lt;&lt;&lt; — pri občianskom preukaze je to zadná strana, pri pase strana s fotkou. Fotka zostane iba vo vašom telefóne, nikam sa neposiela.</p>
+    <div class="reg-mriezka">
+      <label class="sa-pole">Meno<input name="meno" required autocomplete="off"></label>
+      <label class="sa-pole">Priezvisko<input name="priezvisko" required autocomplete="off"></label>
+      <label class="sa-pole">Dátum narodenia<input name="narodenie" type="date" required></label>
+      <label class="sa-pole">Štátna príslušnosť<select name="statna_prislusnost"><option value="SVK">Slovensko</option><option value="CZE">Česko</option><option value="POL">Poľsko</option><option value="HUN">Maďarsko</option><option value="UKR">Ukrajina</option><option value="DEU">Nemecko</option><option value="AUT">Rakúsko</option><option value="GBR">Spojené kráľovstvo</option><option value="INE">Iná krajina</option></select></label>
+      <label class="sa-pole reg-ina" hidden>Krajina<input name="krajina_ina"></label>
+      <label class="sa-pole">Druh dokladu<select name="doklad_druh"><option value="OP">Občiansky preukaz</option><option value="PAS">Cestovný pas</option><option value="INY">Iný doklad</option></select></label>
+      <label class="sa-pole">Číslo dokladu<input name="doklad_cislo" autocapitalize="characters" autocomplete="off"></label>
+    </div>
+    <label class="reg-check reg-rovnaka" hidden><input type="checkbox" name="rovnaka" checked> <span>Rovnaká adresa ako prvý hosť</span></label>
+    <div class="reg-mriezka reg-adresa">
+      <label class="sa-pole reg-siroke">Trvalý pobyt — ulica a číslo domu<input name="ulica" required autocomplete="off"></label>
+      <label class="sa-pole">Obec<input name="obec" required autocomplete="off"></label>
+      <label class="sa-pole">PSČ<input name="psc" autocomplete="off"></label>
+      <label class="sa-pole">Štát<input name="stat" value="Slovensko" required autocomplete="off"></label>
+    </div>
+    <div class="reg-mriezka reg-cudzinec" hidden>
+      <p class="reg-pozn reg-siroke">Hostia bez slovenského občianstva — údaje na hlásenie pobytu pre cudzineckú políciu:</p>
+      <label class="sa-pole">Miesto narodenia<input name="miesto_narodenia" autocomplete="off"></label>
+      <label class="sa-pole">Účel pobytu<select name="ucel"><option value="turistika">turistika</option><option value="návšteva">návšteva</option><option value="služobná cesta">služobná cesta</option><option value="iný">iný</option></select></label>
+      <label class="sa-pole">Číslo víza (ak ho máte)<input name="vizum" autocomplete="off"></label>
+    </div>
+    <div class="reg-spodok">
+      <label class="reg-check"><input type="checkbox" name="ztp"> <span>Držiteľ preukazu ZŤP alebo ZŤP/S</span></label>
+      <button type="button" class="reg-odober">Odstrániť hosťa</button>
+    </div>
+  </fieldset>
+</template>
+  </div>
+</section>
+
+<section class="band" id="osobne-udaje">
+  <div class="wrap pov-gdpr">
+    <div class="band-head"><p class="eyebrow">GDPR</p><h2>Ochrana osobných údajov</h2></div>
+    <dl>
+      <dt>Prevádzkovateľ</dt><dd>Jamy House, Andreja Pavču 476, 027 32 Habovka, penzionjamy@gmail.com</dd>
+      <dt>Účel</dt><dd>vedenie knihy ubytovaných, hlásenie pobytu cudzincov a správa miestnej dane za ubytovanie</dd>
+      <dt>Právny základ</dt><dd>splnenie zákonnej povinnosti — čl. 6 ods. 1 písm. c) nariadenia GDPR, zákon č. 253/1998 Z. z., zákon č. 404/2011 Z. z. a zákon č. 582/2004 Z. z.</dd>
+      <dt>Príjemcovia</dt><dd>cudzinecká polícia (len pri cudzincoch), obec Habovka ako správca dane a štátne orgány, ak o údaje požiadajú podľa zákona</dd>
+      <dt>Fotka dokladu</dt><dd>spracuje sa iba vo vašom zariadení na prečítanie údajov — neodosiela sa, neukladá sa a kópiu dokladu si nerobíme</dd>
+      <dt>Uloženie</dt><dd>zabezpečená databáza v Európskej únii, prístup majú len správcovia ubytovania</dd>
+      <dt>Doba uchovávania</dt><dd>po dobu potrebnú na splnenie zákonných povinností, najviac 5 rokov od konca roka, v ktorom sa pobyt skončil</dd>
+      <dt>Vaše práva</dt><dd>prístup k údajom, oprava, obmedzenie spracúvania a podanie sťažnosti na Úrad na ochranu osobných údajov SR. Bez týchto údajov vás podľa zákona nemôžeme ubytovať.</dd>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img class="foot-logo" src="img/logo-cierne.png" alt="" width="760" height="541">
+    <span><a href="/" style="color:inherit">← Späť na všetky objekty</a> · Andreja Pavču 476, 027 32 Habovka</span>
+    <a class="foot-pov" href="povinnosti.html">Povinnosti hostí a online registrácia</a>
+    <nav class="soc" aria-label="Sociálne siete"><a href="https://www.facebook.com/profile.php?id=61553026911026" target="_blank" rel="noopener" aria-label="Jamy House na Facebooku" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg><span>Facebook</span></a><a href="https://www.instagram.com/jamyresort/" target="_blank" rel="noopener" aria-label="Jamy Resort na Instagrame" title="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38A5.86 5.86 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12a5.86 5.86 0 0 0 2.13 1.39c.76.29 1.64.5 2.91.55C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.55a5.86 5.86 0 0 0 2.12-1.39 5.86 5.86 0 0 0 1.39-2.12c.29-.76.5-1.64.55-2.91.06-1.28.08-1.69.08-4.95s-.01-3.67-.08-4.95c-.06-1.27-.26-2.15-.55-2.91a5.86 5.86 0 0 0-1.39-2.13A5.86 5.86 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg><span>Instagram</span></a></nav>
+  </div>
+</footer>
+
+<script src="preklady.js"></script>
+<script src="jamy.js"></script>
+<script src="mrz.js"></script>
+<script src="registracia.js"></script>
+</html>

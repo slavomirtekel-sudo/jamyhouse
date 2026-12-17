@@ -126,6 +126,7 @@
   function datum(d) { return d ? d.split('T')[0].split('-').reverse().join('. ') + '.' : ''; }
 
   var IK = {
+    kniha: '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM4 21.5A2.5 2.5 0 0 0 6.5 22H20M8 7h8M8 11h6"/>',
     domy: '<path d="M3 21h18M5 21V8l7-5 7 5v13M10 21v-5h4v5"/>',
     ludia: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
     kal: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
@@ -150,7 +151,7 @@
 
   /* ---------- menu ---------- */
   function kresliMenu() {
-    var p = [['objekty', 'Objekty', 'domy'], ['kalendar', 'Obsadenosť', 'kal'], ['sauna', 'Sauna', 'ohen'], ['uzivatelia', 'Používatelia', 'ludia']];
+    var p = [['objekty', 'Objekty', 'domy'], ['kalendar', 'Obsadenosť', 'kal'], ['sauna', 'Sauna', 'ohen'], ['kniha', 'Kniha ubytovaných', 'kniha'], ['uzivatelia', 'Používatelia', 'ludia']];
     document.getElementById('menu').innerHTML = p.map(function (x) {
       return '<button type="button" data-sekcia="' + x[0] + '"' +
         (stav.sekcia === x[0] ? ' aria-current="true"' : '') + '>' + svg(x[2]) + x[1] + '</button>';
@@ -430,9 +431,148 @@
   }
   window.addEventListener('hashchange', function () { if (saunaZHashu()) nacitajSaunu().then(kresli); });
 
+
+  /* ---------- kniha ubytovaných (registrácie z jamy.sk/povinnosti.html) ---------- */
+  var KNIHA = null;
+  var KNIHA_OBJ = { 'horska-chata': 'Jamy House Penzión', 'apartman-centrum': 'Jamy House Apartmán',
+    'penzion-jazero': 'Chalupa GABO', 'chalupa-vinohrady': 'Domček Gabko' };
+  var KRAJ = { SVK: 'Slovensko', CZE: 'Česko', POL: 'Poľsko', HUN: 'Maďarsko', UKR: 'Ukrajina', DEU: 'Nemecko',
+    AUT: 'Rakúsko', GBR: 'Spojené kráľovstvo' };
+  var DOKLAD = { OP: 'OP', PAS: 'pas', INY: 'iný doklad' };
+  function knihaMes() {
+    if (!stav.knihaMes) { var d = new Date(); stav.knihaMes = [d.getFullYear(), d.getMonth()]; }
+    return stav.knihaMes;
+  }
+  function nacitajKnihu() {
+    var m = knihaMes(), od = new Date(m[0], m[1], 1), po = new Date(m[0], m[1] + 1, 1);
+    return api('/kniha_ubytovanych?select=*&prichod=gte.' + klucDna(od) + '&prichod=lt.' + klucDna(po) + '&order=prichod.asc,created_at.asc')
+      .then(function (d) { KNIHA = d || []; }).catch(function (e) { KNIHA = []; hlas('Knihu sa nepodarilo načítať: ' + e.message, 6000); });
+  }
+  function noci(r) { return Math.round((new Date(r.odchod + 'T12:00') - new Date(r.prichod + 'T12:00')) / 864e5); }
+  function vekPri(h, k) {
+    if (!h.narodenie) return null;
+    var a = h.narodenie.split('-'), b = k.split('-'), v = b[0] - a[0];
+    if (+b[1] < +a[1] || (+b[1] === +a[1] && +b[2] < +a[2])) v--;
+    return v;
+  }
+  function oslobodeny(h, r) {
+    var v = vekPri(h, r.prichod);
+    return h.ztp ? 'ZŤP' : v !== null && v < 15 ? 'dieťa do 15 r.' : v !== null && v >= 70 ? 'senior nad 70 r.' : '';
+  }
+  function cudzinec(h) { return (h.statna_prislusnost || 'SVK') !== 'SVK'; }
+  function adresa(h) { return [h.ulica, [h.psc, h.obec].filter(Boolean).join(' '), h.stat].filter(Boolean).join(', '); }
+  function knihaFilter() {
+    return (KNIHA || []).filter(function (r) { return !stav.knihaObj || r.objekt === stav.knihaObj; });
+  }
+  function sekciaKniha() {
+    var m = knihaMes();
+    var hl = '<div class="head"><div><h1>Kniha ubytovaných</h1><p>Registrácie hostí z webu (jamy.sk/povinnosti.html). ' +
+      'Pri príchode skontrolujte doklady a pobyt označte ako overený. Cudzincom vytlačte podklad na hlásenie pobytu — cudzineckej polícii ho treba doručiť do 5 dní.</p></div></div>';
+    var ovl = '<div class="kn-ovl"><div class="sk-hl"><button type="button" class="btn" data-kniha-mes="-1" aria-label="Predchádzajúci mesiac">‹</button>' +
+      '<b>' + MES_SK[m[1]] + ' ' + m[0] + '</b><button type="button" class="btn" data-kniha-mes="1" aria-label="Ďalší mesiac">›</button></div>' +
+      '<select id="kniha-obj" aria-label="Objekt"><option value="">Všetky objekty</option>' + Object.keys(KNIHA_OBJ).map(function (k) {
+        return '<option value="' + k + '"' + (stav.knihaObj === k ? ' selected' : '') + '>' + esc(KNIHA_OBJ[k]) + '</option>';
+      }).join('') + '</select>' +
+      '<button type="button" class="btn" data-kniha-tlac="1">Vytlačiť knihu</button>' +
+      '<button type="button" class="btn" data-kniha-csv="1">Stiahnuť do Excelu (CSV)</button></div>';
+    if (KNIHA === null) return hl + ovl + '<div class="bez">Načítavam…</div>';
+    var rs = knihaFilter(), hostiSpolu = 0, nociSpolu = 0, platene = 0;
+    rs.forEach(function (r) {
+      var n = noci(r);
+      r.hostia.forEach(function (h) { hostiSpolu++; nociSpolu += n; if (!oslobodeny(h, r)) platene += n; });
+    });
+    var sum = '<div class="kn-sum"><div><b>' + rs.length + '</b><span>pobytov</span></div><div><b>' + hostiSpolu + '</b><span>hostí</span></div>' +
+      '<div><b>' + nociSpolu + '</b><span>prenocovaní</span></div><div><b>' + platene + ' €</b><span>daň za ubytovanie (1 € / os. / noc)</span></div></div>';
+    if (!rs.length) return hl + ovl + sum + '<p class="sk-prazdne">V tomto mesiaci zatiaľ nikto nie je zaregistrovaný.</p>';
+    var zoz = rs.map(function (r) {
+      var cudzi = r.hostia.some(cudzinec);
+      return '<article class="kn-pobyt' + (r.stav === 'overena' ? ' kn-ok' : '') + '">' +
+        '<div class="kn-hl"><div><b>' + esc(KNIHA_OBJ[r.objekt] || r.objekt) + '</b> · ' + esc(datum(r.prichod)) + ' – ' + esc(datum(r.odchod)) +
+        ' (' + noci(r) + ' n.) · č. ' + esc(r.kod) + '<br><small>' + esc([r.email, r.telefon].filter(Boolean).join(' · ')) + '</small></div>' +
+        '<span class="kn-stav">' + (r.stav === 'overena' ? 'Doklady overené' : 'Čaká na príchod') + '</span></div>' +
+        '<div class="tab"><table class="tab-t"><thead><tr><th>Meno a priezvisko</th><th>Narodenie</th><th>Št. príslušnosť</th><th>Doklad</th><th>Trvalý pobyt</th><th>Daň</th></tr></thead><tbody>' +
+        r.hostia.map(function (h) {
+          var osl = oslobodeny(h, r);
+          return '<tr><td>' + esc(h.meno + ' ' + h.priezvisko) + '</td><td>' + esc(datum(h.narodenie)) + '</td><td>' +
+            esc(KRAJ[h.statna_prislusnost] || h.statna_prislusnost || '') + '</td><td>' +
+            esc(h.doklad_cislo ? (DOKLAD[h.doklad_druh] || '') + ' ' + h.doklad_cislo : '—') + '</td><td>' + esc(adresa(h)) + '</td><td>' +
+            esc(osl ? 'oslobodený (' + osl + ')' : noci(r) + ' €') + '</td></tr>';
+        }).join('') + '</tbody></table></div>' +
+        '<div class="sk-akcie">' +
+        (r.stav !== 'overena' ? '<button type="button" class="btn prim" data-kniha-over="' + esc(r.id) + '">Doklady overené</button>' : '') +
+        (cudzi ? '<button type="button" class="btn" data-kniha-hlasenie="' + esc(r.id) + '">Podklad na hlásenie pobytu cudzinca</button>' : '') +
+        '<button type="button" class="btn nebezp" data-kniha-zmaz="' + esc(r.id) + '">Vymazať</button></div></article>';
+    }).join('');
+    return hl + ovl + sum + '<div class="kn-zoz">' + zoz + '</div>';
+  }
+  function tlacOkno(titul, telo) {
+    var w = window.open('', '_blank');
+    if (!w) { hlas('Prehliadač zablokoval nové okno — povoľte vyskakovacie okná pre túto stránku.', 6000); return; }
+    w.document.write('<!doctype html><html lang="sk"><meta charset="utf-8"><title>' + esc(titul) + '</title><style>' +
+      'body{font:12px/1.4 system-ui,sans-serif;margin:18mm;color:#000}h1{font-size:18px;margin:0 0 4px}p{margin:0 0 10px}' +
+      'table{width:100%;border-collapse:collapse}th,td{border:1px solid #999;padding:4px 5px;text-align:left;vertical-align:top}' +
+      'th{background:#eee;font-size:11px}.pod{margin-top:40px;display:flex;justify-content:space-between}.pod div{border-top:1px solid #000;width:40%;padding-top:4px}' +
+      '.str{page-break-after:always}.str:last-child{page-break-after:auto}dl{display:grid;grid-template-columns:42% 58%;gap:0;border:1px solid #999}' +
+      'dt,dd{margin:0;padding:6px;border-bottom:1px solid #ccc}dt{background:#f2f2f2;font-weight:600}@page{size:A4;margin:0}</style>' +
+      telo + '<script>window.onload=function(){window.print()}<\/script></html>');
+    w.document.close();
+  }
+  function tlacKnihu() {
+    var rs = knihaFilter(), m = knihaMes(), i = 0;
+    var riadky = [];
+    rs.forEach(function (r) {
+      r.hostia.forEach(function (h) {
+        riadky.push('<tr><td>' + (++i) + '</td><td>' + esc(h.priezvisko + ' ' + h.meno) + '</td><td>' + esc(datum(h.narodenie)) + '</td><td>' +
+          esc(h.statna_prislusnost || '') + '</td><td>' + esc(h.doklad_cislo || '—') + '</td><td>' + esc(adresa(h)) + '</td><td>' +
+          esc(datum(r.prichod)) + '</td><td>' + esc(datum(r.odchod)) + '</td><td>' + noci(r) + '</td><td>' + esc(KNIHA_OBJ[r.objekt] || '') + '</td><td>' +
+          esc(oslobodeny(h, r) || '') + '</td></tr>');
+      });
+    });
+    tlacOkno('Kniha ubytovaných ' + MES_SK[m[1]] + ' ' + m[0],
+      '<h1>Kniha ubytovaných — ' + MES_SK[m[1]] + ' ' + m[0] + '</h1><p>Jamy House, Andreja Pavču 476, 027 32 Habovka' +
+      (stav.knihaObj ? ' · ' + esc(KNIHA_OBJ[stav.knihaObj]) : '') + ' · zákon č. 253/1998 Z. z., § 24</p>' +
+      '<table><thead><tr><th>#</th><th>Priezvisko a meno</th><th>Narodenie</th><th>Št. prísl.</th><th>Číslo dokladu</th><th>Trvalý pobyt</th><th>Príchod</th><th>Odchod</th><th>Nocí</th><th>Objekt</th><th>Oslobodenie od dane</th></tr></thead><tbody>' +
+      riadky.join('') + '</tbody></table>');
+  }
+  function tlacHlasenie(r) {
+    var strany = r.hostia.filter(cudzinec).map(function (h) {
+      var p = [['Priezvisko', h.priezvisko], ['Meno', h.meno], ['Dátum narodenia', datum(h.narodenie)], ['Miesto a štát narodenia', h.miesto_narodenia],
+        ['Štátna príslušnosť', KRAJ[h.statna_prislusnost] || h.statna_prislusnost], ['Druh a číslo cestovného dokladu', (DOKLAD[h.doklad_druh] || '') + ' ' + (h.doklad_cislo || '')],
+        ['Číslo víza', h.vizum || '—'], ['Adresa trvalého pobytu v cudzine', adresa(h)], ['Účel pobytu', h.ucel],
+        ['Adresa ubytovania', (KNIHA_OBJ[r.objekt] || '') + ', 027 32 Habovka'], ['Dátum príchodu', datum(r.prichod)], ['Predpokladaný dátum odchodu', datum(r.odchod)],
+        ['Ubytovateľ', 'Jamy House, Andreja Pavču 476, 027 32 Habovka']];
+      return '<div class="str"><h1>Hlásenie pobytu cudzinca — podklad</h1><p>Údaje na vyplnenie úradného tlačiva Hlásenie pobytu (zákon č. 404/2011 Z. z., § 113). ' +
+        'Tlačivo podpíše cudzinec a ubytovateľ ho doručí útvaru cudzineckej polície do 5 dní od ubytovania.</p><dl>' +
+        p.map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1] || '') + '</dd>'; }).join('') +
+        '</dl><div class="pod"><div>Podpis cudzinca</div><div>Podpis ubytovateľa</div></div></div>';
+    });
+    tlacOkno('Hlásenie pobytu ' + r.kod, strany.join(''));
+  }
+  function csvKnihy() {
+    var q = function (v) { v = String(v === null || v === undefined ? '' : v); return '"' + v.replace(/"/g, '""') + '"'; };
+    var r0 = ['Priezvisko', 'Meno', 'Narodenie', 'Statna prislusnost', 'Doklad', 'Cislo dokladu', 'Ulica', 'Obec', 'PSC', 'Stat',
+      'Miesto narodenia', 'Ucel', 'Vizum', 'Objekt', 'Prichod', 'Odchod', 'Noci', 'Oslobodenie', 'Registracia', 'E-mail', 'Telefon'];
+    var riadky = [r0.map(q).join(';')];
+    knihaFilter().forEach(function (r) {
+      r.hostia.forEach(function (h) {
+        riadky.push([h.priezvisko, h.meno, h.narodenie, h.statna_prislusnost, h.doklad_druh, h.doklad_cislo, h.ulica, h.obec, h.psc, h.stat,
+          h.miesto_narodenia, h.ucel, h.vizum, KNIHA_OBJ[r.objekt], r.prichod, r.odchod, noci(r), oslobodeny(h, r), r.kod, r.email, r.telefon].map(q).join(';'));
+      });
+    });
+    var m = knihaMes();
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + riadky.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'kniha-ubytovanych-' + m[0] + '-' + p2(m[1] + 1) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'kniha-obj') { stav.knihaObj = e.target.value; kresli(); }
+  });
+
   function kresli() {
     kresliMenu();
     var h = stav.sekcia === 'sauna' ? sekciaSauna()
+      : stav.sekcia === 'kniha' ? sekciaKniha()
       : stav.sekcia === 'uzivatelia' ? sekciaUzivatelia()
       : stav.sekcia === 'kalendar' ? sekciaKalendar()
       : stav.objekt ? detail() : zoznamObjektov();
@@ -533,6 +673,27 @@
     if (b.dataset.sekcia) {
       stav.sekcia = b.dataset.sekcia; stav.objekt = null; kresli();
       if (stav.sekcia === 'sauna') nacitajSaunu().then(kresli);
+      if (stav.sekcia === 'kniha') nacitajKnihu().then(kresli);
+      return;
+    }
+    if (b.dataset.knihaMes) {
+      var km = knihaMes(), nm2 = km[1] + +b.dataset.knihaMes, nr2 = km[0];
+      if (nm2 < 0) { nm2 = 11; nr2--; } if (nm2 > 11) { nm2 = 0; nr2++; }
+      stav.knihaMes = [nr2, nm2]; KNIHA = null; kresli(); nacitajKnihu().then(kresli); return;
+    }
+    if (b.dataset.knihaTlac) { tlacKnihu(); return; }
+    if (b.dataset.knihaCsv) { csvKnihy(); return; }
+    if (b.dataset.knihaHlasenie) {
+      var rh = (KNIHA || []).filter(function (x) { return x.id === b.dataset.knihaHlasenie; })[0];
+      if (rh) tlacHlasenie(rh); return;
+    }
+    if (b.dataset.knihaOver || b.dataset.knihaZmaz) {
+      var zm = !!b.dataset.knihaZmaz, id = b.dataset.knihaOver || b.dataset.knihaZmaz;
+      if (zm && !confirm('Naozaj vymazať túto registráciu? Údaje sa nedajú obnoviť.')) return;
+      b.disabled = true;
+      api('/kniha_ubytovanych?id=eq.' + encodeURIComponent(id), zm ? { method: 'DELETE' } : { method: 'PATCH', telo: { stav: 'overena' } })
+        .then(function () { return nacitajKnihu(); }).then(function () { kresli(); hlas(zm ? 'Vymazané.' : 'Uložené.'); })
+        .catch(function (err) { b.disabled = false; hlas('Nepodarilo sa: ' + err.message, 6000); });
       return;
     }
     if (b.dataset.saunaDen) {

@@ -580,7 +580,7 @@
   }
 
   window.JamySk = {
-    jazyk: function () { return jazyk; }, nastavJazyk: nastavJazyk, wa: wa, tr: tr, obr: obr,
+    jazyk: function () { return jazyk; }, nastavJazyk: nastavJazyk, wa: wa, tr: tr, obr: obr, preloz: function () { prelozStranku(); },
     uprava: {
       DB: DB, KLUC: KLUC, stranka: STRANKA, objekt: OBJEKT, kluc: kluc, svgKluc: svgKluc,
       neupravovat: NEPREKLADAT,
