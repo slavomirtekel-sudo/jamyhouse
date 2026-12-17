@@ -68,7 +68,7 @@ jobs:
           echo "Pripojené cez $HOST, cieľ: $CIEL"
           cd web
           # Všetky súbory v jednom spojení; index.html až na koniec.
-          { find . -type f ! -name index.html ! -name '.DS_Store' | sed 's#^\./##' | sort; echo index.html; } > "$RUNNER_TEMP/zoznam.txt"
+          { find . -type f ! -path ./index.html ! -name '.DS_Store' | sed 's#^\./##' | sort; echo index.html; } > "$RUNNER_TEMP/zoznam.txt"
           cp "$RUNNER_TEMP/ftp.cfg" "$RUNNER_TEMP/upload.cfg"
           while read -r f; do
             printf 'upload-file = "%s"\nurl = "ftp://%s%s%s"\n' "$f" "$HOST" "$CIEL" "$f" >> "$RUNNER_TEMP/upload.cfg"
