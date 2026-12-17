@@ -598,4 +598,10 @@ window.JAMY_PREKLADY = {
   "Kliknutím na obrázok otáčanie zastavíte alebo znova spustíte. Keď je zastavený, potiahnutím myši ho otočíte z ktorejkoľvek strany a kolieskom myši priblížite alebo oddialite. Na mobile prstom otočíte a dvoma prstami priblížite.": ["Kliknięciem w obraz zatrzymasz lub ponownie uruchomisz obracanie. Gdy jest zatrzymany, przeciągając myszą obrócisz go z każdej strony, a kółkiem myszy przybliżysz lub oddalisz. Na telefonie obracasz palcem, a przybliżasz dwoma palcami.", "Click the image to stop or restart the rotation. Once stopped, drag with the mouse to turn it to any side and use the mouse wheel to zoom in or out. On a phone, turn it with one finger and zoom with two."],
   "Kliknutím otáčanie zastavíte": ["Kliknij, aby zatrzymać obracanie", "Click to stop the rotation"],
   "Potiahnutím otočíte · kolieskom myši priblížite": ["Przeciągnij, aby obrócić · kółkiem myszy przybliżysz", "Drag to rotate · scroll to zoom"],
+  "5 izieb a otvorená spálňa": ["5 pokoi i otwarta sypialnia", "5 rooms and an open sleeping area"],
+  "Drevené podkrovie so strešnými oknami — päťlôžková izba a otvorená spálňa s dvoma lôžkami, pre partiu alebo väčšiu rodinu.": ["Drewniane poddasze z oknami dachowymi — pokój pięcioosobowy i otwarta sypialnia z dwoma łóżkami, dla grupy przyjaciół lub większej rodziny.", "Wooden attic with roof windows — a five-bed room and an open sleeping area with two beds, for a group of friends or a larger family."],
+  "Otvorená spálňa": ["Otwarta sypialnia", "Open sleeping area"],
+  "Otvorená spálňa s 2 lôžkami (bez dverí)": ["Otwarta sypialnia z 2 łóżkami (bez drzwi)", "Open sleeping area with 2 beds (no door)"],
+  "Otvorený spací priestor v podkroví bez dverí, pri schodisku — dve samostatné lôžka a strešné okná.": ["Otwarta przestrzeń do spania na poddaszu, bez drzwi, przy schodach — dwa pojedyncze łóżka i okna dachowe.", "An open sleeping area in the attic with no door, next to the stairs — two single beds and roof windows."],
+  "Päť izieb a otvorená spálňa, spolu 17 lôžok": ["Pięć pokoi i otwarta sypialnia, łącznie 17 łóżek", "Five rooms and an open sleeping area, 17 beds in total"],
 };
