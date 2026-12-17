@@ -293,6 +293,7 @@
   function nacitajSkript(stary) {
     return new Promise(function (ok) {
       var s = document.createElement('script');
+      s.setAttribute('data-pk-skript', '');
       if (stary.src) { s.src = stary.getAttribute('src'); s.onload = s.onerror = function () { ok(); }; document.body.appendChild(s); }
       else { s.textContent = stary.textContent; document.body.appendChild(s); ok(); }
     });
@@ -310,13 +311,35 @@
       zaznam.forEach(function (z) { z[0].removeEventListener(z[1], z[2], z[3]); });
       zaznam = [];
       document.title = d.title;
-      document.head.querySelectorAll('style:not([data-pk])').forEach(function (s) { s.remove(); });
-      d.head.querySelectorAll('style').forEach(function (s) { document.head.appendChild(s); });
+      /* štýly stránky (link aj style) idú do <head>, predchádzajúce stránkové sa odstránia */
+      var noveStyly = Array.prototype.slice.call(d.querySelectorAll('link[rel="stylesheet"],style'));
+      noveStyly.forEach(function (s) { s.remove(); });
+      var stare = Array.prototype.slice.call(document.head.querySelectorAll('[data-pk-styl]'));
+      noveStyly.forEach(function (s) {
+        var n = document.createElement(s.tagName.toLowerCase());
+        Array.prototype.forEach.call(s.attributes, function (at) { n.setAttribute(at.name, at.value); });
+        n.textContent = s.textContent; n.setAttribute('data-pk-styl', '');
+        document.head.appendChild(n);
+      });
       var skripty = Array.prototype.slice.call(d.body.querySelectorAll('script'));
       skripty.forEach(function (s) { s.remove(); });
-      document.body.className = d.body.className;
+      /* z body odstráň len obsah stránky — prvky Claude aplikácie a spustené skripty nechaj */
+      Array.prototype.slice.call(document.body.childNodes).forEach(function (n) {
+        if (n.nodeType === 1) {
+          var t = n.tagName;
+          if (t === 'SCRIPT' && !n.hasAttribute('data-pk-skript')) return;
+          if (t.indexOf('-') >= 0 || n.matches('.pk-menu,.pk-bar,.pk-tip,.pk-dlg') || n === vyber) return;
+          if (Array.prototype.some.call(n.attributes, function (at) { return /claude/i.test(at.name + ' ' + (at.name === 'class' || at.name === 'id' ? at.value : '')); })) return;
+        }
+        n.remove();
+      });
       document.body.removeAttribute('style');
-      document.body.innerHTML = d.body.innerHTML;
+      if (d.body.className) document.body.className = d.body.className;
+      var frag = document.createRange().createContextualFragment(d.body.innerHTML);
+      document.body.insertBefore(frag, document.body.firstChild);
+      /* staré stránkové štýly odstráň až po vložení nových (bez bliknutia) */
+      setTimeout(function () { stare.forEach(function (s) { s.remove(); }); }, 400);
+      var tt = document.querySelector('title'); if (tt) tt.textContent = d.title; else document.title = d.title;
       aktualna = meno;
       try { sessionStorage.setItem('pk-stranka', meno); } catch (e) {}
       scrollTo(0, 0);
