@@ -537,3 +537,11 @@ a.plan{text-decoration:none}
 @media (max-width:600px){.wa-plava{width:56px;height:56px;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px))}.wa-plava svg{width:30px;height:30px}}
 @media (prefers-reduced-motion:reduce){.wa-plava{transition:none}}
 @media print{.wa-plava{display:none}}
+
+/* sociálne siete v pätičke */
+.soc{display:flex;gap:.6rem;flex-wrap:wrap}
+.soc a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1rem;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);text-decoration:none;font-size:.85rem}
+.soc a:hover{border-color:var(--ink)}
+.soc svg{width:20px;height:20px;flex:none}
+.soc a[href*="facebook"] svg{color:#1877F2}
+footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}

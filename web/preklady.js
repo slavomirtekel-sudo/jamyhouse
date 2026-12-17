@@ -604,4 +604,7 @@ window.JAMY_PREKLADY = {
   "Otvorená spálňa s 2 lôžkami (bez dverí)": ["Otwarta sypialnia z 2 łóżkami (bez drzwi)", "Open sleeping area with 2 beds (no door)"],
   "Otvorený spací priestor v podkroví bez dverí, pri schodisku, s dvoma samostatnými lôžkami.": ["Otwarta przestrzeń do spania na poddaszu, bez drzwi, przy schodach, z dwoma pojedynczymi łóżkami.", "An open sleeping area in the attic with no door, next to the stairs, with two single beds."],
   "Päť izieb a otvorená spálňa, spolu 17 lôžok": ["Pięć pokoi i otwarta sypialnia, łącznie 17 łóżek", "Five rooms and an open sleeping area, 17 beds in total"],
+  "Facebook": ["Facebook", "Facebook"],
+  "Jamy House na Facebooku": ["Jamy House na Facebooku", "Jamy House on Facebook"],
+  "Sociálne siete": ["Media społecznościowe", "Social media"],
 };
