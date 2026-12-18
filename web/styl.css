@@ -32,7 +32,8 @@ p{margin:0}
 .nav nav{display:flex;gap:1.5rem;font-size:.82rem;letter-spacing:.02em}
 .nav nav a{text-decoration:none;color:var(--on-deep-dim)}
 .nav nav a:hover{color:var(--on-deep)}
-.nav .call{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--on-deep)}
+.nav .call{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--on-deep);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.nav a.call:hover{color:var(--accent)}
 @media (max-width:860px){.nav nav{display:none}}
 @media (max-width:420px){.nav .call{display:none}}
 

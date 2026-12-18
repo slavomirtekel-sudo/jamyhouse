@@ -92,7 +92,7 @@ def strana(p):
       <a href="#rezervacia"><span data-t="rezervacia">Rezervácia</span></a>
     </nav>
     %(sauna)s
-    <span class="call">+421 911 392 233</span>
+    <a class="call" href="tel:+421911392233">+421 911 392 233</a>
     %(pov)s
   </div>
 </header>
