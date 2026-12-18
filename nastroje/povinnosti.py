@@ -75,8 +75,8 @@ POVINNOSTI = [
 karty = ''.join('<article class="pov-karta"><h3>%s</h3><p>%s</p></article>' % p for p in POVINNOSTI)
 
 # Účet na úhradu miestnej dane (iný ako pri saune). Kým je prázdny, sekcia sa na stránke nezobrazí.
-DAN_IBAN = ''
-DAN_PRIJEMCA = ''
+DAN_IBAN = 'LT193250033372103991'
+DAN_PRIJEMCA = 'TS reality s. r. o.'
 
 DAN = '' if not DAN_IBAN else '''
 <section class="band" id="dan">
