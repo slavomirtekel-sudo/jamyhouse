@@ -601,3 +601,19 @@
     document.body.appendChild(sc);
   }
 })();
+
+/* navigácia v hornej lište: ponuka Google Maps / Waze / Apple Mapy */
+(function () {
+  document.querySelectorAll('.nav-nav').forEach(function (b) {
+    var m = b.nextElementSibling;
+    function zavri() { m.hidden = true; b.setAttribute('aria-expanded', 'false'); }
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var otvor = m.hidden; m.hidden = !otvor;
+      b.setAttribute('aria-expanded', otvor ? 'true' : 'false');
+    });
+    m.addEventListener('click', function (e) { if (e.target.closest('a')) zavri(); });
+    document.addEventListener('click', function (e) { if (!m.hidden && !m.contains(e.target)) zavri(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) { zavri(); b.focus(); } });
+  });
+})();

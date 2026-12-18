@@ -666,3 +666,18 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 @media (max-width:440px){.nav .brand span{display:none}}
 .nav .brand{flex:none}
 @media (max-width:480px){.nav .call{display:none}}
+
+/* navigácia v hornej lište */
+.nav-navig{position:relative;display:inline-flex;flex:none}
+.nav-nav{display:inline-grid;place-items:center;width:35px;height:35px;padding:0;border:0;border-radius:50%;background:var(--accent);color:#fff;cursor:pointer}
+.nav-nav svg{width:17px;height:17px}
+.nav-nav:hover,.nav-nav[aria-expanded=true]{background:#755a31}
+.nav-nav:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.nav-navmenu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;min-width:190px;padding:.4rem;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.16)}
+.nav-navmenu[hidden]{display:none}
+.nav-navmenu a{display:flex;align-items:center;min-height:44px;padding:0 .9rem;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:500;white-space:nowrap}
+.nav-navmenu a:hover,.nav-navmenu a:focus-visible{background:var(--surface-2)}
+@media (max-width:420px){.nav-nav{width:32px;height:32px}.lang{margin-left:.35rem}.lang button{padding:.25rem .45rem}}
+@media (max-width:380px){.nav-ik{gap:.3rem}}
+@media (max-width:420px){.nav-park{padding:0 .5rem;font-size:.74rem;letter-spacing:0}.nav .wrap{gap:.35rem}.nav-ik{gap:.3rem}}
+@media (max-width:380px){.nav-nav,.nav-pov,.nav-sauna{width:30px;height:30px}.nav-sauna{padding:0;justify-content:center}.nav-park{height:30px;padding:0 .4rem;font-size:.7rem}.lang button{padding:.22rem .38rem}}

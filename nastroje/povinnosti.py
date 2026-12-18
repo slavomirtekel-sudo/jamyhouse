@@ -8,6 +8,7 @@ HEAD = A[:A.index('<title>')]
 LINKY = A[A.index('</title>\n') + 9:A.index('<header')]
 SAUNA = re.search(r'<a class="nav-sauna".*?</a>', A, re.S).group(0)
 POV = re.search(r'<a class="nav-pov".*?</a>', A, re.S).group(0).replace('<a class="nav-pov"', '<a class="nav-pov" aria-current="page"')
+NAV = re.search(r'<span class="nav-navig">.*?</span></span>', A, re.S).group(0)
 PARK = re.search(r'<a class="nav-park".*?</a>', A, re.S).group(0)
 FOOT = A[A.index('<footer>'):A.index('</footer>') + 9]
 
@@ -74,7 +75,7 @@ STRANA = HEAD + '''<title>Povinnosti hostí a online registrácia — Jamy House
     <nav><a href="#povinnosti">Povinnosti</a><a href="#registracia">Registrácia</a><a href="#osobne-udaje">Osobné údaje</a></nav>
     ''' + SAUNA + '''
     <a class="call" href="tel:+421911392233">+421 911 392 233</a>
-    <span class="nav-ik">''' + POV + PARK + '''</span>
+    <span class="nav-ik">''' + NAV + POV + PARK + '''</span>
   </div>
 </header>
 
