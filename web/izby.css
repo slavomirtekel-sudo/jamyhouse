@@ -1,0 +1,34 @@
+/* Klikací pôdorys: miestnosť v pôdoryse → jej fotka vpravo */
+.izby-tip{margin:0 0 1rem;color:var(--muted,#6b6258)}
+.izby{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+.izby-box{position:relative;margin:0;aspect-ratio:4/3;background:#fff;border:1px solid var(--line,#e5ded3);border-radius:2px;overflow:hidden}
+.izby-planbox{display:grid;place-items:center}
+.izby-mapa{position:relative;width:94%}
+.izby-mapa img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.izby-mapa svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.izby-mapa polygon{fill:rgba(162,123,72,0);stroke:rgba(162,123,72,0);stroke-width:2.5;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .2s,stroke .2s;outline:none}
+.izby-mapa polygon:hover{fill:rgba(162,123,72,.16);stroke:var(--accent,#a27b48)}
+.izby-mapa polygon:focus-visible{stroke:#1d1712;fill:rgba(162,123,72,.2)}
+.izby-mapa polygon.je{fill:rgba(162,123,72,.3);stroke:var(--accent,#a27b48)}
+.izby-fotobox{background:#efe9e0}
+.izby-fotobox .izby-img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.izby-fotobox .izby-img.nacitava{opacity:.35}
+.izby-prazdne{position:absolute;inset:0;display:grid;place-items:center;padding:2rem;text-align:center;color:var(--muted,#6b6258);font-size:1rem}
+.izby-prazdne[hidden]{display:none}
+.izby-fotobox figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:.8rem;padding:2.2rem 1rem .85rem;background:linear-gradient(rgba(20,16,12,0),rgba(20,16,12,.72));color:#fff;pointer-events:none}
+.izby-fotobox figcaption b{font-family:var(--display,inherit);font-weight:500;font-size:1.15rem;line-height:1.2}
+.izby-fotobox figcaption span{font-size:.85rem;opacity:.85;white-space:nowrap}
+.izby-sip{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#1d1712;font-size:1.4rem;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.izby-sip:hover{background:#fff}
+.izby-sip[hidden]{display:none}
+.izby-sip.pv{left:.7rem}.izby-sip.nx{right:.7rem}
+.izby-360{position:absolute;top:.8rem;right:.8rem;display:inline-flex;align-items:center;min-height:36px;padding:0 .85rem;border-radius:999px;background:rgba(29,23,18,.78);color:#fff;font-size:.85rem;text-decoration:none}
+.izby-360:hover{background:#1d1712}
+.izby-360[hidden]{display:none}
+.izby-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+.izby-chips button{min-height:40px;padding:0 .95rem;border:1px solid var(--line,#e5ded3);border-radius:999px;background:var(--surface,#fff);color:inherit;font:inherit;font-size:.92rem;cursor:pointer;transition:border-color .2s,background .2s}
+.izby-chips button:hover{border-color:var(--accent,#a27b48)}
+.izby-chips button[aria-pressed=true]{background:var(--accent,#a27b48);border-color:var(--accent,#a27b48);color:#fff}
+.izby-chips button.bez{opacity:.6}
+@media (max-width:760px){.izby{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.izby-mapa polygon,.izby-fotobox .izby-img{transition:none}}

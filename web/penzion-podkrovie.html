@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Inter+Tight:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styl.css">
+<link rel="stylesheet" href="izby.css">
 
 <header class="nav" data-objekt="horska-chata">
   <div class="wrap">
@@ -67,7 +68,8 @@
 <section class="band" id="galeria" style="padding-top:0">
   <div class="wrap">
     <div class="band-head"><p class="eyebrow">Fotogaléria</p><h2>Fotky z tohto poschodia</h2></div>
-    <div class="gal" id="gal"><button type="button" class="wide pos-plan-tile" data-i="0"><img src="img/pod/podkrovie-11.jpg" alt="Pôdorys — 2. poschodie — podkrovie" loading="lazy" decoding="async"></button><button type="button" data-i="1"><img src="img/p/g-podkrovie.jpg" alt="Podkrovná izba s dreveným obkladom a strešnými oknami" loading="lazy" decoding="async"></button><button type="button" data-i="2"><img src="img/p/g-viac.jpg" alt="Viaclôžková podkrovná izba pre partiu" loading="lazy" decoding="async"></button></div>
+    <p class="izby-tip">Kliknite na miestnosť v pôdoryse a zobrazí sa jej fotka.</p>
+    <div class="izby-obal"><script type="application/json" class="izby-data">{"plan": "img/pod/pod-2-podkrovie-zhora.jpg", "w": 1479, "h": 402, "alt": "Pôdorys podkrovia zhora", "prva": "spalna", "izby": [{"id": "spalna", "nazov": "Podkrovná izba (5 lôžok)", "body": "45,55 735,55 735,352 45,352", "fotky": ["img/izby/pk-spalna-1.jpg", "img/izby/pk-spalna-2.jpg", "img/izby/pk-spalna-3.jpg", "img/izby/pk-spalna-4.jpg"]}, {"id": "druha", "nazov": "Druhá časť podkrovia (2 lôžka)", "body": "740,55 1432,55 1432,352 1110,352 1110,160 950,160 950,352 740,352", "fotky": []}, {"id": "wc", "nazov": "Toaleta", "body": "950,160 1110,160 1110,290 950,290", "fotky": ["img/izby/pk-wc-1.jpg"]}]}</script></div>
   </div>
 </section>
 
@@ -154,6 +156,7 @@
   }, { passive: true });
 })();
 </script>
+<script src="izby.js"></script>
 <script src="otacanie.js"></script>
 <script src="preklady.js"></script>
 <script src="jamy.js"></script>

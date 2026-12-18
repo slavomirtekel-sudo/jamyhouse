@@ -19,6 +19,7 @@ POSCHODIA = [
     popis_videa='Prízemie penziónu v 3D — otáča sa dookola, aby ste videli celé rozloženie.',
     obsah=['Plne vybavená kuchyňa', 'Jedáleň s dlhým stolom', 'Obývačka so sedačkou', 'Toaleta s umývadlom', 'Úložné skrine pri vstupe', 'Schodisko na poschodie'],
     pohlady=[],
+    izby={"plan": "img/pod/pod-0-prizemie-zhora.jpg", "w": 1600, "h": 1215, "alt": "Pôdorys prízemia zhora", "prva": "obyvacka", "izby": [{"id": "obyvacka", "nazov": "Obývačka", "body": "40,35 393,35 393,351 40,351", "fotky": ["img/izby/pr-obyvacka-1.jpg", "img/izby/pr-obyvacka-2.jpg"]}, {"id": "jedalen", "nazov": "Jedáleň", "body": "40,351 393,351 393,742 40,742", "fotky": ["img/izby/pr-jedalen-1.jpg", "img/izby/pr-jedalen-2.jpg"]}, {"id": "kuchyna", "nazov": "Kuchyňa", "body": "393,35 472,35 472,630 393,630", "fotky": ["img/izby/pr-kuchyna-1.jpg", "img/izby/pr-kuchyna-2.jpg"]}, {"id": "wc", "nazov": "Toaleta", "body": "476,393 684,393 684,625 476,625", "fotky": ["img/izby/pr-wc-1.jpg"]}, {"id": "chodba", "nazov": "Chodba so šatníkom", "body": "393,630 888,630 888,517 1100,517 1100,746 813,746 393,746", "fotky": ["img/izby/pr-chodba-1.jpg"]}, {"id": "hala", "nazov": "Vstupná hala", "body": "813,746 1461,746 1461,1000 1262,1000 1262,1166 559,1166 559,941 813,941", "fotky": ["img/izby/pr-hala-1.jpg", "img/izby/pr-hala-2.jpg"]}]},
     fotky=[('img/p/g-kuchyna.jpg', 'Priestranná kuchyňa s jedálenským stolom'),
            ('img/p/g-jedalen.jpg', 'Jedáleň s dlhým stolom pre celú skupinu'),
            ('img/p/g-obyvacka.jpg', 'Kuchyňa a obývacia časť so sedačkou')]),
@@ -43,6 +44,7 @@ POSCHODIA = [
     popis_videa='Podkrovie v 3D — otáča sa dookola, aby ste videli celé rozloženie.',
     obsah=['Päťlôžková podkrovná izba', 'Otvorená spálňa s 2 lôžkami (bez dverí)', 'Strešné okná', 'Vlastné sociálne zariadenie'],
     pohlady=[],
+    izby={"plan": "img/pod/pod-2-podkrovie-zhora.jpg", "w": 1479, "h": 402, "alt": "Pôdorys podkrovia zhora", "prva": "spalna", "izby": [{"id": "spalna", "nazov": "Podkrovná izba (5 lôžok)", "body": "45,55 735,55 735,352 45,352", "fotky": ["img/izby/pk-spalna-1.jpg", "img/izby/pk-spalna-2.jpg", "img/izby/pk-spalna-3.jpg", "img/izby/pk-spalna-4.jpg"]}, {"id": "druha", "nazov": "Druhá časť podkrovia (2 lôžka)", "body": "740,55 1432,55 1432,352 1110,352 1110,160 950,160 950,352 740,352", "fotky": []}, {"id": "wc", "nazov": "Toaleta", "body": "950,160 1110,160 1110,290 950,290", "fotky": ["img/izby/pk-wc-1.jpg"]}]},
     fotky=[('img/p/g-podkrovie.jpg', 'Podkrovná izba s dreveným obkladom a strešnými oknami'),
            ('img/p/g-viac.jpg', 'Viaclôžková podkrovná izba pre partiu')]),
 ]
@@ -82,7 +84,7 @@ def strana(p):
 <link rel="icon" type="image/png" href="/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Inter+Tight:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styl.css">
+<link rel="stylesheet" href="styl.css">%(izby_css)s
 
 <header class="nav" data-objekt="horska-chata">
   <div class="wrap">
@@ -141,7 +143,7 @@ def strana(p):
 <section class="band" id="galeria" style="padding-top:0">
   <div class="wrap">
     <div class="band-head"><p class="eyebrow">Fotogaléria</p><h2>Fotky z tohto poschodia</h2></div>
-    <div class="gal" id="gal">%(fotky)s</div>
+    %(galeria)s
   </div>
 </section>
 
@@ -214,12 +216,17 @@ def strana(p):
   }, { passive: true });
 })();
 </script>
-<script src="otacanie.js"></script>
+%(izby_js)s<script src="otacanie.js"></script>
 <script src="preklady.js"></script>
 <script src="jamy.js"></script>
 </html>
 ''' % dict(p, snimky=p['video'].split('-')[0], sauna=SAUNA_A, pov=POV_A, park=PARK_A, navig=NAV_A, tabs=tabs(p['subor']), obsah=obsah, sekcia_pohlady=sekcia_pohlady,
-           fotky=fotky, book=BOOK, js=js)
+           fotky=fotky, book=BOOK, js=js,
+           galeria=('<p class="izby-tip">Kliknite na miestnosť v pôdoryse a zobrazí sa jej fotka.</p>\n    <div class="izby-obal"><script type="application/json" class="izby-data">'
+                    + json.dumps(p['izby'], ensure_ascii=False).replace('<', '\\u003c') + '</script></div>') if p.get('izby')
+                   else '<div class="gal" id="gal">' + fotky + '</div>',
+           izby_js='<script src="izby.js"></script>\n' if p.get('izby') else '',
+           izby_css='\n<link rel="stylesheet" href="izby.css">' if p.get('izby') else '')
 
 for p in POSCHODIA:
     open(os.path.join(WEB, p['subor']), 'w', encoding='utf-8').write(strana(p))
