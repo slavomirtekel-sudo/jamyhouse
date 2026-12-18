@@ -650,6 +650,11 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 .pk-sipka{fill:none;stroke:#fff;stroke-width:6;stroke-dasharray:14 10;stroke-linecap:round}
 .pk-ciara{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round}
 .pk-plocha{fill:rgba(255,255,255,.16)}
+.pk-nap{font:700 12.5px/1 var(--body,sans-serif);fill:#fff;text-anchor:middle;letter-spacing:.02em;paint-order:stroke;stroke:rgba(20,16,12,.45);stroke-width:3px}
+.pk-dom-foto{max-width:860px;margin-bottom:.6rem}
+.pk-zona{stroke-width:5;stroke-linejoin:round}
+.pk-stitok rect{fill:#fff;stroke:currentColor;stroke-width:4}
+.pk-stitok text{font:700 30px/1 var(--body,sans-serif);fill:currentColor;text-anchor:middle;letter-spacing:.06em}
 .pk-c{fill:#fff;stroke-width:4}
 .pk-t{font:700 21px/1 var(--body,sans-serif);text-anchor:middle}
 .pk-miesto{transition:opacity .25s}
