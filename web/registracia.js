@@ -61,7 +61,6 @@
     pole(h, 'narodenie').max = dnes();
     h.querySelector('.reg-odober').addEventListener('click', function () { h.remove(); precisluj(); pocitaj(); });
     h.querySelector('.reg-live').addEventListener('click', function () { zivo(h); });
-    h.querySelector('.reg-alt-tl').addEventListener('click', function () { h.querySelector('.reg-alt').hidden = false; this.parentNode.hidden = true; });
     Array.prototype.forEach.call(h.querySelectorAll('.reg-foto input[type=file]'), function (inp) {
       inp.addEventListener('change', function (e) {
         var f = e.target.files && e.target.files[0];
@@ -380,7 +379,7 @@
         if (!ulica) continue;
         var o = obec.join(', ');
         if (!o) o = ulica.replace(/\s*\d.*$/, '').trim();
-        if (!/[A-Za-zÀ-ž]{2}/.test(o) || ulica.length > 60 || o.length > 50) continue;
+        if (!/^[A-ZÀ-Ž][A-Za-zÀ-ž.\- ]{2,}$/.test(o.split(',')[0]) || ulica.length > 60 || o.length > 50) continue;
         return { ulica: ulica, obec: o, psc: psc };
       }
     }
@@ -480,7 +479,6 @@
     function nejde() {
       stav.className = 'reg-stav zle';
       stav.textContent = T('Kameru sa nepodarilo spustiť. Povoľte prístup ku kamere alebo nahrajte fotky dokladu.');
-      var a = h.querySelector('.reg-alt'); if (a) a.hidden = false;
     }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return nejde();
     var o = document.createElement('div');
@@ -489,12 +487,24 @@
     o.innerHTML = '<video playsinline muted autoplay></video><div class="sken-ram"><i></i></div>' +
       '<div class="sken-hore"><b class="sken-krok"></b><span class="sken-stav"></span></div>' +
       '<div class="sken-dole"><p class="sken-sukromie">' + ZAMOK + '<span></span></p>' +
-      '<div class="sken-tl"><button type="button" class="btn sken-preskoc" hidden></button><button type="button" class="btn sken-zrus"></button></div></div>';
+      '<div class="sken-tl"><label class="btn sken-foto"><span></span><input type="file" accept="image/*" capture="environment"></label><button type="button" class="btn sken-preskoc" hidden></button><button type="button" class="btn sken-zrus"></button></div>' +
+      '<small class="sken-diag" translate="no"></small></div>';
     var video = o.querySelector('video'), ram = o.querySelector('.sken-ram'), krokEl = o.querySelector('.sken-krok'), stavEl = o.querySelector('.sken-stav');
     var preskoc = o.querySelector('.sken-preskoc');
     o.querySelector('.sken-sukromie span').textContent = T('Nič sa nefotí, neukladá ani neodosiela — text sa číta len vo vašom telefóne.');
     o.querySelector('.sken-zrus').textContent = T('Zavrieť');
     preskoc.textContent = T('Preskočiť');
+    var fotoTl = o.querySelector('.sken-foto'), diagEl = o.querySelector('.sken-diag');
+    fotoTl.querySelector('span').textContent = T('Odfotiť');
+    fotoTl.querySelector('input').addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0];
+      var kt = faza === 'mrz' ? 'mrz' : 'druha';
+      e.target.value = '';
+      if (!f) return;
+      koniec('');
+      citajDoklad(h, f, kt);
+    });
+    function diagnoza(x) { diagEl.textContent = (video.videoWidth || 0) + '×' + (video.videoHeight || 0) + ' · ' + faza + ' ' + pokusy + (x ? ' · ' + x : ''); }
     document.body.appendChild(o);
     document.documentElement.classList.add('sken-otvorene');
     var bezi = true, stream = null, faza = 'mrz', pokusy = 0;
@@ -544,8 +554,9 @@
       var v = r.v && r.v.cisloOk && r.v.narodenieOk ? r.v : null;
       if (!v) {
         pokusy++;
+        if (pokusy >= 3) fotoTl.classList.add('vyrazne');
         stavEl.textContent = T(pokusy >= 3
-          ? 'Otočte preukaz na stranu s riadkami <<< a priblížte ho, aby boli ostré. Pozor na odlesky svetla.'
+          ? 'Otočte preukaz na stranu s riadkami <<< a priblížte ho, aby boli ostré. Ak to nejde, ťuknite na Odfotiť.'
           : 'Hľadám riadky <<<… držte doklad v rámčeku a nehýbte ním.');
         return;
       }
@@ -595,12 +606,13 @@
       if (!c) return setTimeout(krokuj, 300);
       var p = faza === 'mrz' ? citaj(c, function (k) { if (k === 'hladam' && !pokusy) stavEl.textContent = T('Hľadám riadky <<<… držte doklad v rámčeku a nehýbte ním.'); }, true).then(zadna)
         : obrazok(c).then(function (im) { return textDokladu(vyrovnaj(im, uholTextu(im), 1800)); }).then(function (d) { if (window.__ocrLog) window.__ocrLog.push(d.text); return d; }).then(faza === 'adresa' ? adr : predna);
-      p.catch(function () {}).then(function () { c.width = c.height = 0; if (bezi) setTimeout(krokuj, 120); });
+      p.then(function () { diagnoza((diag.kroky || []).join('-')); }, function (e) { diagnoza('! ' + String(e && (e.message || e)).slice(0, 60)); })
+        .then(function () { c.width = c.height = 0; if (bezi) setTimeout(krokuj, 120); });
     }
-    navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } })
+    navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 3840 }, height: { ideal: 2160 } } })
       .then(function (s) {
         if (!bezi) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
-        stream = s; video.srcObject = s;
+        stream = s; video.muted = true; video.setAttribute('playsinline', ''); video.srcObject = s;
         var p = video.play(); if (p && p.catch) p.catch(function () {});
         video.addEventListener('loadedmetadata', function () { setTimeout(krokuj, 400); }, { once: true });
         if (video.readyState >= 1) setTimeout(krokuj, 400);

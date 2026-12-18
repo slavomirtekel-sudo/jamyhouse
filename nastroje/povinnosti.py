@@ -28,10 +28,10 @@ HOST = '''<template id="reg-host">
       <span class="reg-stav" aria-live="polite"></span>
     </div>
     <p class="reg-tip">Podržte doklad pred kamerou — najprv zadnú stranu s riadkami &lt;&lt;&lt;, potom prednú. Nič sa nefotí, neukladá ani neodosiela: text sa číta priamo vo vašom telefóne. Údaje sa vyplnia samy, skontrolujte ich.</p>
-    <p class="reg-alt-odkaz"><button type="button" class="reg-alt-tl">Kamera nejde? Nahrajte fotky dokladu</button></p>
-    <div class="reg-sken reg-alt" hidden>
-      <label class="btn reg-foto" data-strana="druha">''' + KAMERA + '''<span>Predná strana</span><input type="file" accept="image/*" capture="environment"></label>
-      <label class="btn reg-foto" data-strana="mrz">''' + KAMERA + '''<span>Zadná strana</span><input type="file" accept="image/*" capture="environment"></label>
+    <p class="reg-alt-odkaz">Ak skenovanie nejde, doklad odfoťte — aj fotka sa spracuje iba vo vašom telefóne a nikam sa neposiela:</p>
+    <div class="reg-sken reg-alt">
+      <label class="btn reg-foto reg-foto2" data-strana="mrz">''' + KAMERA + '''<span>Odfotiť zadnú stranu</span><input type="file" accept="image/*" capture="environment"></label>
+      <label class="btn reg-foto reg-foto2" data-strana="druha">''' + KAMERA + '''<span>Odfotiť prednú stranu</span><input type="file" accept="image/*" capture="environment"></label>
     </div>
     <div class="reg-mriezka">
       <label class="sa-pole">Meno<input name="meno" required autocomplete="off"></label>
