@@ -766,3 +766,27 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 /* karty poschodí: celý pôdorys bez orezania */
 .plan .sheet{position:relative}
 .plan .sheet img{position:absolute;inset:6%;width:88%;height:88%;max-width:none;max-height:none;object-fit:contain}
+/* živé skenovanie dokladu kamerou */
+.reg-alt[hidden],.reg-alt-odkaz[hidden]{display:none}
+.reg-alt-odkaz{margin:-.4rem 0 .9rem}
+.reg-alt-tl{background:none;border:0;padding:.3rem 0;font:inherit;font-size:.85rem;color:var(--accent);text-decoration:underline;cursor:pointer;min-height:32px}
+.reg-live{font-size:1rem}
+html.sken-otvorene,html.sken-otvorene body{overflow:hidden}
+.sken-okno{position:fixed;inset:0;z-index:10000;background:#000;color:#fff;font-family:inherit}
+.sken-okno video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sken-ram{position:absolute;left:50%;top:47%;width:min(92vw,620px);aspect-ratio:1.586;transform:translate(-50%,-50%);border-radius:14px;box-shadow:0 0 0 200vmax rgba(0,0,0,.55);outline:3px solid #fff;overflow:hidden;transition:outline-color .2s}
+.sken-ram i{position:absolute;left:4%;right:4%;bottom:6%;height:24%;border:2px dashed rgba(255,255,255,.75);border-radius:6px}
+.sken-okno.predna .sken-ram i{display:none}
+.sken-ram::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:#7fe0a0;box-shadow:0 0 12px #7fe0a0;animation:sken-ciara 2.2s ease-in-out infinite alternate}
+@keyframes sken-ciara{to{top:calc(100% - 3px)}}
+.sken-ram.ok{outline-color:#3fd66f}
+.sken-hore{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 22px) max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px));text-align:center}
+.sken-krok{display:block;font-size:1.15rem;line-height:1.35;font-weight:600;max-width:30ch;margin:0 auto}
+.sken-stav{display:block;margin:.5rem auto 0;font-size:.92rem;line-height:1.4;opacity:.88;max-width:34ch;min-height:2.6em}
+.sken-dole{position:absolute;left:0;right:0;bottom:0;padding:12px 20px calc(env(safe-area-inset-bottom,0px) + 22px);text-align:center}
+.sken-sukromie{display:flex;gap:.5rem;align-items:center;justify-content:center;font-size:.85rem;line-height:1.35;margin:0 auto .9rem;max-width:34ch;opacity:.92}
+.sken-sukromie svg{width:18px;height:18px;flex:none}
+.sken-tl{display:flex;gap:.6rem;justify-content:center}
+.sken-tl .btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.45);color:#fff;min-height:46px;min-width:120px;font-size:1rem}
+.sken-tl .btn[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.sken-ram::after{animation:none;top:50%}}

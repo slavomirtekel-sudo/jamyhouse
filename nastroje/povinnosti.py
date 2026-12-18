@@ -14,6 +14,8 @@ FOOT = A[A.index('<footer>'):A.index('</footer>') + 9]
 
 KAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg>'
 
+SKEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="7" y="8" width="10" height="8" rx="1"/><path d="M9 13.5h6"/></svg>'
+
 KRAJINY = [('SVK', 'Slovensko'), ('CZE', 'Česko'), ('POL', 'Poľsko'), ('HUN', 'Maďarsko'), ('UKR', 'Ukrajina'),
            ('DEU', 'Nemecko'), ('AUT', 'Rakúsko'), ('GBR', 'Spojené kráľovstvo'), ('INE', 'Iná krajina')]
 moznosti = ''.join('<option value="%s">%s</option>' % k for k in KRAJINY)
@@ -22,11 +24,15 @@ HOST = '''<template id="reg-host">
   <fieldset class="reg-host">
     <legend><span>Hosť</span> <b class="reg-n">1</b></legend>
     <div class="reg-sken">
-      <label class="btn reg-foto" data-strana="druha">''' + KAMERA + '''<span>Predná strana</span><input type="file" accept="image/*" capture="environment"></label>
-      <label class="btn reg-foto" data-strana="mrz">''' + KAMERA + '''<span>Zadná strana</span><input type="file" accept="image/*" capture="environment"></label>
+      <button type="button" class="btn reg-foto reg-live">''' + SKEN + '''<span>Naskenovať doklad kamerou</span></button>
       <span class="reg-stav" aria-live="polite"></span>
     </div>
-    <p class="reg-tip">Odfoťte zblízka prednú aj zadnú stranu občianskeho preukazu, v ľubovoľnom poradí. Pri pase stačí strana s fotkou. Údaje sa vyplnia samy — skontrolujte ich. Fotky zostanú iba vo vašom telefóne, nikam sa neposielajú.</p>
+    <p class="reg-tip">Podržte doklad pred kamerou — najprv zadnú stranu s riadkami &lt;&lt;&lt;, potom prednú. Nič sa nefotí, neukladá ani neodosiela: text sa číta priamo vo vašom telefóne. Údaje sa vyplnia samy, skontrolujte ich.</p>
+    <p class="reg-alt-odkaz"><button type="button" class="reg-alt-tl">Kamera nejde? Nahrajte fotky dokladu</button></p>
+    <div class="reg-sken reg-alt" hidden>
+      <label class="btn reg-foto" data-strana="druha">''' + KAMERA + '''<span>Predná strana</span><input type="file" accept="image/*" capture="environment"></label>
+      <label class="btn reg-foto" data-strana="mrz">''' + KAMERA + '''<span>Zadná strana</span><input type="file" accept="image/*" capture="environment"></label>
+    </div>
     <div class="reg-mriezka">
       <label class="sa-pole">Meno<input name="meno" required autocomplete="off"></label>
       <label class="sa-pole">Priezvisko<input name="priezvisko" required autocomplete="off"></label>
@@ -99,7 +105,7 @@ STRANA = HEAD + '''<title>Povinnosti hostí a online registrácia — Jamy House
 <section class="band band-light" id="registracia">
   <div class="wrap">
     <div class="band-head"><p class="eyebrow">Online registrácia</p><h2>Kniha ubytovaných</h2>
-      <p>Údaje zadajte za každého hosťa vrátane detí. Tlačidlom Načítať z dokladu sa meno, dátum narodenia a číslo dokladu vyplnia samé z fotky — adresu doplňte ručne.</p></div>
+      <p>Údaje zadajte za každého hosťa vrátane detí. Tlačidlom Naskenovať doklad kamerou sa meno, dátum narodenia, číslo dokladu aj adresa vyplnia samy — stačí podržať doklad pred kamerou.</p></div>
     <form class="reg" id="registracia-form" novalidate>
       <fieldset class="reg-pobyt">
         <legend>Pobyt</legend>
@@ -137,7 +143,7 @@ STRANA = HEAD + '''<title>Povinnosti hostí a online registrácia — Jamy House
       <dt>Účel</dt><dd>vedenie knihy ubytovaných, hlásenie pobytu cudzincov a správa miestnej dane za ubytovanie</dd>
       <dt>Právny základ</dt><dd>splnenie zákonnej povinnosti — čl. 6 ods. 1 písm. c) nariadenia GDPR, zákon č. 253/1998 Z. z., zákon č. 404/2011 Z. z. a zákon č. 582/2004 Z. z.</dd>
       <dt>Príjemcovia</dt><dd>cudzinecká polícia (len pri cudzincoch), obec Habovka ako správca dane a štátne orgány, ak o údaje požiadajú podľa zákona</dd>
-      <dt>Fotka dokladu</dt><dd>spracuje sa iba vo vašom zariadení na prečítanie údajov — neodosiela sa, neukladá sa a kópiu dokladu si nerobíme</dd>
+      <dt>Doklad pri skenovaní</dt><dd>kamera iba číta text priamo vo vašom zariadení — nič sa nefotí, neukladá ani neodosiela a kópiu dokladu si nerobíme</dd>
       <dt>Uloženie</dt><dd>zabezpečená databáza v Európskej únii, prístup majú len správcovia ubytovania</dd>
       <dt>Doba uchovávania</dt><dd>po dobu potrebnú na splnenie zákonných povinností, najviac 5 rokov od konca roka, v ktorom sa pobyt skončil</dd>
       <dt>Vaše práva</dt><dd>prístup k údajom, oprava, obmedzenie spracúvania a podanie sťažnosti na Úrad na ochranu osobných údajov SR. Bez týchto údajov vás podľa zákona nemôžeme ubytovať.</dd>
