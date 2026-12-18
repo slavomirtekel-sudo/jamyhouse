@@ -728,13 +728,13 @@
     var sprava = ('Dan za ubytovanie ' + bez(f.meno.value)).trim().slice(0, 60);
     if (!suma) { out.innerHTML = '<p class="sa-qr-text">' + esc(tr('Zadajte sumu a QR kód sa vytvorí sám.')) + '</p>'; return; }
     var qr = '';
-    try { if (window.JamyPlatba) qr = JamyPlatba.qrSvg({ suma: suma, sprava: sprava, prijemca: PRIJEMCA, iban: IBAN }); } catch (e) { qr = ''; }
+    try { if (window.JamyPlatba) qr = JamyPlatba.qrSvg({ suma: suma, sprava: sprava, prijemca: PRIJEMCA || 'Jamy House', iban: IBAN }); } catch (e) { qr = ''; }
     out.innerHTML = '<h4>' + esc(tr('Zaplaťte cez QR kód')) + '</h4>' +
       (qr ? '<div class="sa-qr">' + qr + '<span class="sa-qr-suma">' + esc(eur(suma)) + '</span></div>' : '') +
       '<p class="sa-qr-text">' + esc(tr('Naskenujte ho v bankovej aplikácii — suma aj údaje sa vyplnia samé. Alebo zadajte platbu ručne:')) + '</p>' +
       '<dl><dt>' + esc(tr('Suma')) + '</dt><dd><b>' + esc(eur(suma)) + '</b></dd>' +
       '<dt>' + esc(tr('Účet (IBAN)')) + '</dt><dd>' + esc(iban4(IBAN)) + '</dd>' +
-      '<dt>' + esc(tr('Príjemca')) + '</dt><dd>' + esc(PRIJEMCA) + '</dd>' +
+      (PRIJEMCA ? '<dt>' + esc(tr('Príjemca')) + '</dt><dd>' + esc(PRIJEMCA) + '</dd>' : '') +
       '<dt>' + esc(tr('Správa pre prijímateľa')) + '</dt><dd>' + esc(sprava) + '</dd></dl>';
   }
   f.addEventListener('input', function (e) {
