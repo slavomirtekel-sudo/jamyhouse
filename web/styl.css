@@ -790,3 +790,13 @@ html.sken-otvorene,html.sken-otvorene body{overflow:hidden}
 .sken-tl .btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.45);color:#fff;min-height:46px;min-width:120px;font-size:1rem}
 .sken-tl .btn[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.sken-ram::after{animation:none;top:50%}}
+.reg-alt-odkaz{font-size:.82rem;color:var(--muted);margin:-.3rem 0 .5rem;max-width:62ch}
+.reg-alt{margin-bottom:1rem}
+.reg-foto.reg-foto2{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.reg-foto.reg-foto2:hover{background:rgba(133,107,62,.08);color:var(--accent)}
+.reg-foto.reg-foto2.hotovo{background:rgba(31,122,58,.08);border-color:#1f7a3a;color:#1f7a3a}
+.sken-foto{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center}
+.sken-foto input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.sken-tl .sken-foto.vyrazne{background:#fff;color:#111;border-color:#fff}
+.sken-tl{flex-wrap:wrap}
+.sken-diag{display:block;margin-top:.7rem;font-size:.7rem;opacity:.5}
