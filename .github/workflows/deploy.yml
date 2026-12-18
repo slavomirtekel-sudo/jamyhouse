@@ -43,6 +43,10 @@ jobs:
       - name: Skontrolovať preklady (PL/EN)
         run: python3 nastroje/kontrola-prekladov.py
 
+      # Náhľad odkazu pre Facebook/WhatsApp (og:title, og:image…) na každej stránke
+      - name: Doplniť náhľady odkazov (Open Graph)
+        run: python3 nastroje/og.py
+
       # Každé nasadenie dostane novú verziu skriptov a štýlov, aby prehliadače
       # návštevníkov nepoužívali staré súbory z pamäte (cache).
       - name: Označiť verziu súborov
