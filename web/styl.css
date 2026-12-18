@@ -763,3 +763,6 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
   .nav-navmenu{left:0;right:0;transform:none;min-width:0;top:calc(100% + 6px);margin-inline:max(16px,env(safe-area-inset-left,0px))}
   .nav-navmenu a{min-height:48px;font-size:1.05rem}
 }
+/* karty poschodí: celý pôdorys bez orezania */
+.plan .sheet{position:relative}
+.plan .sheet img{position:absolute;inset:6%;width:88%;height:88%;max-width:none;max-height:none;object-fit:contain}

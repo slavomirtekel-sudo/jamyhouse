@@ -15,7 +15,7 @@ POSCHODIA = [
   dict(subor='penzion-prizemie.html', kratko='Prízemie', h1='Prízemie',
     titul='Prízemie penziónu — Jamy House Habovka',
     lede='Kuchyňa, jedáleň s dlhým stolom a obývačka so sedačkou — miesto, kde sa stretne celá partia.',
-    video='prizemie-otacanie', plan='pod-0-prizemie-full',
+    video='prizemie-otacanie', plan='pod-0-prizemie-zhora',
     popis_videa='Prízemie penziónu v 3D — otáča sa dookola, aby ste videli celé rozloženie.',
     obsah=['Plne vybavená kuchyňa', 'Jedáleň s dlhým stolom', 'Obývačka so sedačkou', 'Toaleta s umývadlom', 'Úložné skrine pri vstupe', 'Schodisko na poschodie'],
     pohlady=[],
@@ -26,7 +26,7 @@ POSCHODIA = [
   dict(subor='penzion-poschodie.html', kratko='1. poschodie', h1='1. poschodie',
     titul='1. poschodie penziónu — Jamy House Habovka',
     lede='Štyri izby — dve Deluxe dvojlôžkové a dve rodinné trojlôžkové, každá s vlastnou kúpeľňou.',
-    video='poschodie-otacanie', plan='pod-1-poschodie-full',
+    video='poschodie-otacanie', plan='pod-1-poschodie-zhora',
     popis_videa='Prvé poschodie v 3D — otáča sa dookola, aby ste videli celé rozloženie.',
     obsah=['Deluxe dvojlôžková izba s balkónom', 'Deluxe dvojlôžková izba', 'Rodinná trojlôžková izba s výhľadom', 'Rodinná trojlôžková izba', 'Vlastná kúpeľňa pri každej izbe', 'Televízor v izbách'],
     pohlady=[],
@@ -55,7 +55,7 @@ def tabs(aktivny):
         cls = ' class="je"' if p['subor'] == aktivny else ''
         cur = ' aria-current="page"' if p['subor'] == aktivny else ''
         out.append('<a%s%s href="%s"><img src="img/pod/%s.jpg" alt="" width="1680" height="1120" loading="lazy"><span>%s</span></a>' % (
-            cls, cur, p['subor'], {'penzion-prizemie.html': 'pod-0-prizemie', 'penzion-poschodie.html': 'pod-1-poschodie', 'penzion-podkrovie.html': 'pod-2-podkrovie'}[p['subor']], p['kratko']))
+            cls, cur, p['subor'], {'penzion-prizemie.html': 'pod-0-prizemie-zhora', 'penzion-poschodie.html': 'pod-1-poschodie-zhora', 'penzion-podkrovie.html': 'pod-2-podkrovie-zhora'}[p['subor']], p['kratko']))
     return '<nav class="poschodia" aria-label="Poschodia penziónu">' + ''.join(out) + '</nav>'
 
 def strana(p):
