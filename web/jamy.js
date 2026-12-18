@@ -602,6 +602,50 @@
   }
 })();
 
+/* Návštevnosť (štatistika v správe): bez cookies, IP adresa sa neukladá. Počíta len skutočný web jamy.sk
+   a nepočíta prihlásených správcov. Zapisuje zobrazenie stránky a kliknutia na telefón, WhatsApp a navigáciu. */
+(function () {
+  if (!/(^|\.)jamy\.sk$/.test(location.hostname)) return;
+  try { if (localStorage.getItem('jamy-sedenie') || localStorage.getItem('jamy-nepocitat')) return; } catch (e) {}
+  if (navigator.webdriver) return;
+  var URL_DB = 'https://xmdpgvtzxitrgrgobrlk.supabase.co/rest/v1/rpc/navsteva_zapis';
+  var K = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhtZHBndnR6eGl0cmdyZ29icmxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4MjUxMjIsImV4cCI6MjEwMDQwMTEyMn0.hYarYerZVZEq0QxU4qLu_OIV-gWcmAJ3MCw-nD3yrzs';
+  var ua = navigator.userAgent;
+  var zar = /iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) || (/Android/.test(ua) && !/Mobile/.test(ua)) ? 'tablet'
+    : /Mobi|iPhone|iPod|Android/i.test(ua) ? 'mobil' : 'počítač';
+  var preh = /Edg\//.test(ua) ? 'Edge' : /OPR\/|Opera/.test(ua) ? 'Opera' : /SamsungBrowser/.test(ua) ? 'Samsung Internet'
+    : /FBAN|FBAV|FB_IAB/.test(ua) ? 'Facebook (v aplikácii)' : /Instagram/.test(ua) ? 'Instagram (v aplikácii)'
+    : /Firefox|FxiOS/.test(ua) ? 'Firefox' : /Chrome|CriOS/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : 'iný';
+  var sys = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iOS' : /Android/.test(ua) ? 'Android'
+    : /Windows/.test(ua) ? 'Windows' : /Mac OS X/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : 'iný';
+  var stranka = (location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '') || '/');
+  var zdroj = '';
+  try {
+    var r = document.referrer ? new URL(document.referrer).hostname.replace(/^(www|m|l|lm|mobile)\./, '') : '';
+    if (r && !/(^|\.)jamy\.sk$/.test(r)) zdroj = r;
+  } catch (e) {}
+  var q = new URLSearchParams(location.search);
+  var kampan = q.get('utm_source') || q.get('ref') || (q.get('fbclid') ? 'facebook' : q.get('gclid') ? 'google-reklama' : '');
+  function posli(udalost) {
+    var telo = JSON.stringify({ p_stranka: stranka, p_zdroj: zdroj || null, p_kampan: kampan || null, p_zariadenie: zar,
+      p_prehliadac: preh, p_system: sys, p_jazyk: (navigator.language || '').slice(0, 2), p_udalost: udalost || null });
+    try {
+      fetch(URL_DB, { method: 'POST', keepalive: true, headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json' }, body: telo })
+        .catch(function () {});
+    } catch (e) {}
+  }
+  posli();
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    var u = /^tel:/.test(h) ? 'telefón' : /wa\.me|whatsapp/.test(h) ? 'WhatsApp'
+      : /google\.com\/maps|waze\.com|maps\.apple/.test(h) ? 'navigácia'
+      : /facebook\.com/.test(h) ? 'Facebook' : /instagram\.com/.test(h) ? 'Instagram' : /booking\.com/.test(h) ? 'Booking' : '';
+    if (u) posli(u);
+  }, true);
+})();
+
 /* Vianočná výzdoba (vianoce.js): sama sa zapne od 1. 12. do 6. 1.
    Skúška mimo sezóny: ?vianoce=1 za adresou, vypnutie: ?vianoce=0. */
 (function () {

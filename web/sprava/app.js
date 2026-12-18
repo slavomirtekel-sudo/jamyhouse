@@ -133,6 +133,7 @@
     plus: '<path d="M12 5v14M5 12h14"/>',
     ulozit: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
     ohen: '<path d="M12 22c4 0 7-2.7 7-6.6 0-3.1-2-5.4-3.6-7.2-.4 1.6-1.4 2.8-2.6 3.3C13.3 8 12.1 4.6 9.5 2c.2 3.3-1.6 5.6-3 7.4C5.3 11 4.5 12.8 4.5 15.4 4.5 19.3 8 22 12 22z"/>',
+    graf: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/>',
     obr: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>'
   };
   function svg(k) {
@@ -151,7 +152,7 @@
 
   /* ---------- menu ---------- */
   function kresliMenu() {
-    var p = [['objekty', 'Objekty', 'domy'], ['kalendar', 'Obsadenosť', 'kal'], ['sauna', 'Sauna', 'ohen'], ['kniha', 'Kniha ubytovaných', 'kniha'], ['uzivatelia', 'Používatelia', 'ludia']];
+    var p = [['objekty', 'Objekty', 'domy'], ['kalendar', 'Obsadenosť', 'kal'], ['sauna', 'Sauna', 'ohen'], ['kniha', 'Kniha ubytovaných', 'kniha'], ['navstevnost', 'Návštevnosť', 'graf'], ['uzivatelia', 'Používatelia', 'ludia']];
     document.getElementById('menu').innerHTML = p.map(function (x) {
       return '<button type="button" data-sekcia="' + x[0] + '"' +
         (stav.sekcia === x[0] ? ' aria-current="true"' : '') + '>' + svg(x[2]) + x[1] + '</button>';
@@ -572,12 +573,182 @@
 
   function kresli() {
     kresliMenu();
-    var h = stav.sekcia === 'sauna' ? sekciaSauna()
+    var h = stav.sekcia === 'navstevnost' ? sekciaNavstevnost()
+      : stav.sekcia === 'sauna' ? sekciaSauna()
       : stav.sekcia === 'kniha' ? sekciaKniha()
       : stav.sekcia === 'uzivatelia' ? sekciaUzivatelia()
       : stav.sekcia === 'kalendar' ? sekciaKalendar()
       : stav.objekt ? detail() : zoznamObjektov();
     document.getElementById('plocha').innerHTML = h;
+  }
+
+  /* ---------- návštevnosť webu ---------- */
+  var NAV = null;
+  var OBDOBIA = [['dnes', 'Dnes'], ['vcera', 'Včera'], ['7', '7 dní'], ['30', '30 dní'], ['mesiac', 'Tento mesiac'],
+    ['minuly', 'Minulý mesiac'], ['90', '3 mesiace'], ['365', '12 mesiacov']];
+  var STRANKY_NAZVY = { '/': 'Úvod', '/penzion': 'Penzión', '/penzion-prizemie': 'Penzión – prízemie',
+    '/penzion-poschodie': 'Penzión – 1. poschodie', '/penzion-podkrovie': 'Penzión – podkrovie', '/apartman': 'Apartmán',
+    '/chalupa-gabo': 'Chalupa GABO', '/domcek-gabko': 'Domček Gabko', '/restauracia': 'Reštaurácia', '/wellness': 'Wellness a sauna',
+    '/altanok': 'Záhradný altánok', '/parkovanie': 'Mapa a parkovanie', '/povinnosti': 'Povinnosti a registrácia' };
+  var ZDROJE_NAZVY = [[/^$/, 'Priamo (zadaná adresa, záložka, aplikácia)'], [/(^|\.)google\./, 'Google'], [/facebook\.com$|^fb\.|fb\.me$/, 'Facebook'],
+    [/instagram\.com$/, 'Instagram'], [/booking\.com$/, 'Booking.com'], [/bing\.com$/, 'Bing'], [/seznam\.cz$/, 'Seznam'],
+    [/chatgpt\.com$|openai\.com$/, 'ChatGPT'], [/whatsapp/, 'WhatsApp'], [/airbnb\./, 'Airbnb'], [/youtube\.com$/, 'YouTube'],
+    [/duckduckgo/, 'DuckDuckGo'], [/yahoo\./, 'Yahoo'], [/claude\.ai$/, 'Claude']];
+  var JAZYKY_NAZVY = { sk: 'slovenčina', cs: 'čeština', pl: 'poľština', en: 'angličtina', de: 'nemčina', hu: 'maďarčina', uk: 'ukrajinčina', ru: 'ruština' };
+  function obdobie() {
+    var k = stav.navObd || '30', d = new Date(), od, po = new Date(d);
+    if (k === 'dnes') od = new Date(d);
+    else if (k === 'vcera') { od = new Date(d); od.setDate(od.getDate() - 1); po = new Date(od); }
+    else if (k === 'mesiac') od = new Date(d.getFullYear(), d.getMonth(), 1);
+    else if (k === 'minuly') { od = new Date(d.getFullYear(), d.getMonth() - 1, 1); po = new Date(d.getFullYear(), d.getMonth(), 0); }
+    else { od = new Date(d); od.setDate(od.getDate() - (+k - 1)); }
+    return [klucDna(od), klucDna(po)];
+  }
+  function nacitajNavstevnost() {
+    var o = obdobie();
+    return api('/rpc/navstevy_prehlad', { method: 'POST', telo: { p_od: o[0], p_do: o[1] } })
+      .then(function (d) { NAV = d || {}; })
+      .catch(function (e) { NAV = { chyba: e.message }; });
+  }
+  function nazovKrajiny(k) {
+    if (k === '?') return 'neznáma';
+    try { return new Intl.DisplayNames(['sk'], { type: 'region' }).of(k) || k; } catch (e) { return k; }
+  }
+  function vlajka(k) {
+    return /^[A-Z]{2}$/.test(k) ? String.fromCodePoint.apply(null, k.split('').map(function (c) { return 127397 + c.charCodeAt(0); })) : '🌐';
+  }
+  function nazovZdroja(k) {
+    for (var i = 0; i < ZDROJE_NAZVY.length; i++) if (ZDROJE_NAZVY[i][0].test(k)) return ZDROJE_NAZVY[i][1];
+    return k;
+  }
+  function cislo(n) { return Math.round(n || 0).toLocaleString('sk-SK'); }
+  function trvanie(s) {
+    s = Math.round(s || 0);
+    return s < 60 ? s + ' s' : Math.floor(s / 60) + ' min ' + (s % 60 ? (s % 60) + ' s' : '');
+  }
+  function zmena(a, b, obratene) {
+    if (b === null || b === undefined || !+b) return '';
+    var p = Math.round((a - b) / b * 100);
+    if (!p) return '<span class="nv-zm">±0 %</span>';
+    var dobre = obratene ? p < 0 : p > 0;
+    return '<span class="nv-zm ' + (dobre ? 'nv-hore' : 'nv-dole') + '">' + (p > 0 ? '▲ +' : '▼ ') + p + ' %</span>';
+  }
+  /* zlúči riadky s rovnakým zobrazovaným názvom (napr. google.sk + google.com = Google) */
+  function zluc(zoznam, nazov) {
+    var m = {}, poradie = [];
+    (zoznam || []).forEach(function (x) {
+      var n = nazov(x.k);
+      if (!m[n]) { m[n] = { k: n, n: 0, v: 0, p: x.k }; poradie.push(m[n]); }
+      m[n].n += x.n; m[n].v += x.v || 0;
+    });
+    return poradie.sort(function (a, b) { return b.n - a.n; });
+  }
+  function rebricek(nadpis, zoznam, popisStlpca, pomoc) {
+    if (!zoznam || !zoznam.length) return '<div class="panel nv-reb"><h3>' + esc(nadpis) + '</h3><p class="nv-nic">Zatiaľ žiadne údaje.</p></div>';
+    var max = zoznam[0].n, spolu = zoznam.reduce(function (a, x) { return a + x.n; }, 0);
+    return '<div class="panel nv-reb"><h3>' + esc(nadpis) + '<span>' + esc(popisStlpca) + '</span></h3>' +
+      (pomoc ? '<p class="nv-pomoc">' + esc(pomoc) + '</p>' : '') + '<ol>' +
+      zoznam.slice(0, 12).map(function (x) {
+        return '<li><span class="nv-pruh" style="width:' + Math.max(2, x.n / max * 100).toFixed(1) + '%"></span>' +
+          '<span class="nv-k">' + (x.html || esc(x.k)) + '</span><b>' + cislo(x.n) + '</b><i>' + Math.round(x.n / spolu * 100) + ' %</i></li>';
+      }).join('') + '</ol></div>';
+  }
+  /* graf po dňoch (alebo po týždňoch / mesiacoch pri dlhom období) */
+  function grafDni(dni) {
+    var body = dni || [], skup = body.length > 120 ? 'mes' : body.length > 45 ? 'tyz' : 'den', g = [], mapa = {};
+    body.forEach(function (d) {
+      var dt = new Date(d.den + 'T12:00'), k = d.den;
+      if (skup === 'mes') k = d.den.slice(0, 7);
+      if (skup === 'tyz') { var p = new Date(dt); p.setDate(p.getDate() - ((p.getDay() + 6) % 7)); k = klucDna(p); }
+      if (!mapa[k]) { mapa[k] = { k: k, v: 0, n: 0, z: 0 }; g.push(mapa[k]); }
+      mapa[k].v += d.navstevnici; mapa[k].n += d.navstevy; mapa[k].z += d.zobrazenia;
+    });
+    var max = Math.max.apply(null, g.map(function (x) { return x.z; }).concat([4]));
+    var krok = Math.pow(10, Math.floor(Math.log10(max))), mx = Math.ceil(max / krok) * krok;
+    if (mx / krok > 5) krok *= 2; else if (mx / krok <= 2) krok /= 2;
+    var mriezka = '';
+    for (var y = 0; y <= mx; y += krok) mriezka += '<span style="bottom:' + (y / mx * 100) + '%"><i>' + cislo(y) + '</i></span>';
+    function popis(x) {
+      if (skup === 'mes') { var p = x.k.split('-'); return MES_SK[+p[1] - 1].slice(0, 3) + ' ' + p[0].slice(2); }
+      var q = x.k.split('-'); return (+q[2]) + '. ' + (+q[1]) + '.';
+    }
+    var kazdy = Math.ceil(g.length / 12);
+    return '<div class="panel nv-graf"><div class="nv-graf-hl"><h3>Návštevnosť ' + (skup === 'mes' ? 'po mesiacoch' : skup === 'tyz' ? 'po týždňoch' : 'po dňoch') + '</h3>' +
+      '<p class="nv-leg"><span class="nv-l1"></span>Návštevníci <span class="nv-l2"></span>Zobrazenia stránok</p></div>' +
+      '<div class="nv-plocha"><div class="nv-mriezka">' + mriezka + '</div><div class="nv-stlpce">' +
+      g.map(function (x, i) {
+        var t = (skup === 'den' ? denText(x.k) : skup === 'tyz' ? 'Týždeň od ' + denText(x.k) : popis(x)) +
+          ' — návštevníci: ' + x.v + ', návštevy: ' + x.n + ', zobrazenia: ' + x.z;
+        return '<div class="nv-st" title="' + esc(t) + '" tabindex="0" aria-label="' + esc(t) + '">' +
+          '<span class="nv-z" style="height:' + (x.z / mx * 100) + '%"></span><span class="nv-v" style="height:' + (x.v / mx * 100) + '%"></span>' +
+          (x.v ? '<em>' + x.v + '</em>' : '') +
+          '<small' + (i % kazdy ? ' class="nv-skry"' : '') + '>' + popis(x) + '</small></div>';
+      }).join('') + '</div></div></div>';
+  }
+  function sekciaNavstevnost() {
+    var hl = '<div class="head"><div><h1>Návštevnosť webu</h1><p>Koľko ľudí bolo na jamy.sk, odkiaľ prišli a čo si pozerali. ' +
+      'Bez cookies a bez ukladania IP adries — návštevníkov sa nepýtame na súhlas. Vaše návštevy po prihlásení do správy sa nepočítajú.</p></div>' +
+      '<button type="button" class="btn" data-nav-csv="1">Stiahnuť do Excelu (CSV)</button></div>';
+    var ak = stav.navObd || '30';
+    var ovl = '<div class="nv-obd" role="group" aria-label="Obdobie">' + OBDOBIA.map(function (o) {
+      return '<button type="button" class="btn' + (o[0] === ak ? ' nv-akt' : '') + '" data-nav-obd="' + o[0] + '"' + (o[0] === ak ? ' aria-pressed="true"' : '') + '>' + o[1] + '</button>';
+    }).join('') + '</div>';
+    if (NAV === null) return hl + ovl + '<div class="bez">Načítavam…</div>';
+    if (NAV.chyba) return hl + ovl + '<div class="bez">Štatistiku sa nepodarilo načítať: ' + esc(NAV.chyba) + '</div>';
+    var t = NAV.teraz || { navstevnici: 0, navstevy: 0, zobrazenia: 0, odchody: 0, trvanie: 0, na_navstevu: 0 }, p = NAV.predtym || {};
+    var obd = obdobie();
+    var karty = [
+      ['Návštevníci', cislo(t.navstevnici), zmena(t.navstevnici, p.navstevnici), 'Rôzni ľudia (každý deň sa počíta raz).'],
+      ['Návštevy', cislo(t.navstevy), zmena(t.navstevy, p.navstevy), 'Jeden človek môže prísť viackrát.'],
+      ['Zobrazenia stránok', cislo(t.zobrazenia), zmena(t.zobrazenia, p.zobrazenia), 'Koľko stránok si spolu otvorili.'],
+      ['Stránok na návštevu', String(t.na_navstevu || 0).replace('.', ','), zmena(t.na_navstevu, p.na_navstevu), ''],
+      ['Priemerná dĺžka návštevy', trvanie(t.trvanie), zmena(t.trvanie, p.trvanie), ''],
+      ['Miera okamžitých odchodov', (t.odchody || 0) + ' %', zmena(t.odchody, p.odchody, true), 'Odišli po prvej stránke. Menej je lepšie.']
+    ];
+    var hlavicka = '<p class="nv-info"><span class="nv-live"></span>Práve na webe: <b>' + cislo(NAV.teraz_online) + '</b> · obdobie ' +
+      datum(obd[0]) + (obd[0] !== obd[1] ? ' – ' + datum(obd[1]) : '') + ' · percentá porovnávajú s rovnako dlhým obdobím predtým</p>';
+    var sumar = '<div class="nv-karty">' + karty.map(function (k) {
+      return '<div class="panel nv-karta"><span>' + k[0] + '</span><b>' + k[1] + '</b>' + k[2] + (k[3] ? '<small>' + k[3] + '</small>' : '') + '</div>';
+    }).join('') + '</div>';
+    var krajiny = (NAV.krajiny || []).map(function (x) {
+      return { k: nazovKrajiny(x.k), n: x.n, html: '<span class="nv-vl">' + vlajka(x.k) + '</span>' + esc(nazovKrajiny(x.k)) };
+    });
+    var zdroje = zluc(NAV.zdroje, nazovZdroja);
+    var stranky = (NAV.stranky || []).map(function (x) { return { k: STRANKY_NAZVY[x.k] || x.k, n: x.n }; });
+    var vstupne = (NAV.vstupne || []).map(function (x) { return { k: STRANKY_NAZVY[x.k] || x.k, n: x.n }; });
+    var jazyky = (NAV.jazyky || []).map(function (x) { return { k: JAZYKY_NAZVY[x.k] || x.k, n: x.n }; });
+    var kampane = NAV.kampane || [];
+    var hod = [], hmax = 1;
+    (NAV.hodiny || []).forEach(function (x) { hod[x.k] = x.n; if (x.n > hmax) hmax = x.n; });
+    var hodiny = '<div class="panel nv-reb nv-hod"><h3>Kedy chodia<span>podľa hodiny dňa</span></h3><div class="nv-hod-g">' +
+      Array.apply(null, Array(24)).map(function (_, h) {
+        var n = hod[h] || 0;
+        return '<div title="' + h + ':00 – ' + h + ':59 · ' + n + ' zobrazení"><span style="height:' + (n / hmax * 100) + '%"></span><small>' + (h % 3 ? '' : h) + '</small></div>';
+      }).join('') + '</div></div>';
+    return hl + ovl + hlavicka + sumar + grafDni(NAV.dni) +
+      '<div class="nv-mriezka2">' +
+      rebricek('Krajiny', krajiny, 'návštevníci') +
+      rebricek('Odkiaľ prišli', zdroje, 'návštevy', 'Z ktorej stránky alebo aplikácie na web prišli.') +
+      rebricek('Najčítanejšie stránky', stranky, 'zobrazenia') +
+      rebricek('Kliknutia', NAV.udalosti || [], 'počet', 'Telefón, WhatsApp, navigácia a sociálne siete.') +
+      rebricek('Zariadenia', NAV.zariadenia, 'návštevníci') +
+      rebricek('Vstupné stránky', vstupne, 'návštevy', 'Na ktorej stránke návšteva začala.') +
+      rebricek('Jazyk prehliadača', jazyky, 'návštevníci') +
+      rebricek('Prehliadače', NAV.prehliadace, 'návštevníci') +
+      rebricek('Operačné systémy', NAV.systemy, 'návštevníci') +
+      (kampane.length ? rebricek('Kampane a odkazy', kampane, 'návštevy', 'Odkazy s označením utm_source alebo reklamy.') : '') +
+      hodiny + '</div>';
+  }
+  function navCsv() {
+    if (!NAV || !NAV.dni) return;
+    var r = [['Dátum', 'Návštevníci', 'Návštevy', 'Zobrazenia stránok']].concat(NAV.dni.map(function (d) {
+      return [datum(d.den), d.navstevnici, d.navstevy, d.zobrazenia];
+    }));
+    var o = obdobie(), csv = '\ufeff' + r.map(function (x) { return x.join(';'); }).join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'navstevnost-' + o[0] + '-' + o[1] + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
   }
 
   /* ---------- načítanie dát ---------- */
@@ -675,8 +846,11 @@
       stav.sekcia = b.dataset.sekcia; stav.objekt = null; kresli();
       if (stav.sekcia === 'sauna') nacitajSaunu().then(kresli);
       if (stav.sekcia === 'kniha') nacitajKnihu().then(kresli);
+      if (stav.sekcia === 'navstevnost') { NAV = null; kresli(); nacitajNavstevnost().then(kresli); }
       return;
     }
+    if (b.dataset.navObd) { stav.navObd = b.dataset.navObd; NAV = null; kresli(); nacitajNavstevnost().then(kresli); return; }
+    if (b.dataset.navCsv) { navCsv(); return; }
     if (b.dataset.knihaMes) {
       var km = knihaMes(), nm2 = km[1] + +b.dataset.knihaMes, nr2 = km[0];
       if (nm2 < 0) { nm2 = 11; nr2--; } if (nm2 > 11) { nm2 = 0; nr2++; }
