@@ -606,6 +606,11 @@
    a nepočíta prihlásených správcov. Zapisuje zobrazenie stránky a kliknutia na telefón, WhatsApp a navigáciu. */
 (function () {
   if (!/(^|\.)jamy\.sk$/.test(location.hostname)) return;
+  /* jamy.sk/?nepocitat = toto zariadenie sa prestane počítať (napr. mobil majiteľa), ?pocitat = znova počítať */
+  try {
+    if (/[?&]nepocitat\b/.test(location.search)) localStorage.setItem('jamy-nepocitat', '1');
+    if (/[?&]pocitat\b/.test(location.search)) localStorage.removeItem('jamy-nepocitat');
+  } catch (e) {}
   try { if (localStorage.getItem('jamy-sedenie') || localStorage.getItem('jamy-nepocitat')) return; } catch (e) {}
   if (navigator.webdriver) return;
   var URL_DB = 'https://xmdpgvtzxitrgrgobrlk.supabase.co/rest/v1/rpc/navsteva_zapis';

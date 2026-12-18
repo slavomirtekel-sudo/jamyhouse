@@ -687,7 +687,7 @@
   }
   function sekciaNavstevnost() {
     var hl = '<div class="head"><div><h1>Návštevnosť webu</h1><p>Koľko ľudí bolo na jamy.sk, odkiaľ prišli a čo si pozerali. ' +
-      'Bez cookies a bez ukladania IP adries — návštevníkov sa nepýtame na súhlas. Vaše návštevy po prihlásení do správy sa nepočítajú.</p></div>' +
+      'Bez cookies a bez ukladania IP adries — návštevníkov sa nepýtame na súhlas. Vaše návštevy po prihlásení do správy sa nepočítajú. Aby sa nepočítal ani mobil, na ktorom do správy nechodíte, otvorte na ňom raz jamy.sk/?nepocitat</p></div>' +
       '<button type="button" class="btn" data-nav-csv="1">Stiahnuť do Excelu (CSV)</button></div>';
     var ak = stav.navObd || '30';
     var ovl = '<div class="nv-obd" role="group" aria-label="Obdobie">' + OBDOBIA.map(function (o) {
