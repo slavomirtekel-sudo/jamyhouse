@@ -60,10 +60,12 @@
     pole(h, 'rovnaka').addEventListener('change', function () { zobrazAdresu(h); });
     pole(h, 'narodenie').max = dnes();
     h.querySelector('.reg-odober').addEventListener('click', function () { h.remove(); precisluj(); pocitaj(); });
-    h.querySelector('input[type=file]').addEventListener('change', function (e) {
-      var f = e.target.files && e.target.files[0];
-      e.target.value = '';
-      if (f) citajDoklad(h, f);
+    Array.prototype.forEach.call(h.querySelectorAll('.reg-foto input[type=file]'), function (inp) {
+      inp.addEventListener('change', function (e) {
+        var f = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (f) citajDoklad(h, f, inp.closest('.reg-foto').dataset.strana);
+      });
     });
     h.addEventListener('input', pocitaj);
     zobrazCudzinca(h);
@@ -109,9 +111,10 @@
     if (workery[jazyk]) return workery[jazyk];
     var b = base();
     var p = nacitajSkript(b + 'tesseract.min.js').then(function () {
-      return Tesseract.createWorker(jazyk, 1, { workerPath: b + 'worker.min.js', corePath: b, langPath: b.replace(/\/$/, '') });
+      // cacheMethod none: v anonymnom okne Safari nemusí ísť IndexedDB; model aj tak drží HTTP cache
+      return Tesseract.createWorker(jazyk, 1, { workerPath: b + 'worker.min.js', corePath: b, langPath: b.replace(/\/$/, ''), cacheMethod: 'none' });
     }).then(function (w) {
-      return w.setParameters({ tessedit_char_whitelist: ZNAKY }).then(function () { return w; });
+      return w.setParameters({ tessedit_char_whitelist: jazyk === 'slk' ? '' : ZNAKY }).then(function () { return w; });
     });
     p.catch(function () { delete workery[jazyk]; });
     return (workery[jazyk] = p);
@@ -233,14 +236,17 @@
   }
 
   /* Hlavná funkcia: vráti údaje z MRZ alebo null. */
+  var diag = {};
   function citaj(subor, stav) {
     stav = stav || function () {};
-    var im, najlepsie = null;
+    var im, najlepsie = null, vysledok = {};
+    diag = { t0: Date.now(), kroky: [] };
     function precitaj(text) {
       var v = window.JamyMRZ && JamyMRZ.precitaj(text);
       if (v && (!najlepsie || v.skore > najlepsie.skore)) najlepsie = v;
       return v && v.cisloOk && v.narodenieOk ? v : null;
     }
+    var naslo = false;
     function kolo(w, c) {
       // 1) celé vyrovnané foto — nájdi riadky <<<
       var platne = [];
@@ -248,7 +254,18 @@
         var v = precitaj(r.data.text);
         if (v) platne.push(v);
         var m = riadkyMRZ(r.data);
+        if (m) return m;
+        // riadky sa nenašli — skús riedke hľadanie textu (pomáha pri vzorovanom pozadí dokladu)
+        return nastav(w, 11).then(function () { return w.recognize(c); }).then(function (r3) {
+          var v3 = precitaj(r3.data.text);
+          if (v3) platne.push(v3);
+          return riadkyMRZ(r3.data);
+        });
+      }).then(function (m) {
+        diag.kroky.push((m ? 'R' + m.n : 'R0'));
         if (!m) return;
+        naslo = true;
+        stav('citam');
         // 2) priblížený výrez riadkov MRZ v troch veľkostiach písma
         var bx = ramik(c, m), ciele = [30, 40, 52], k = 0;
         function dalsi() {
@@ -269,39 +286,156 @@
     }
     return obrazok(subor).then(function (i) {
       im = i;
-      stav('hladam');
+      diag.foto = im.naturalWidth + 'x' + im.naturalHeight;
+      stav('model');
       return worker('mrz');
     }).then(function (w) {
+      diag.kroky.push('M');
+      stav('hladam');
       var uhol = uholTextu(im);
-      var c = vyrovnaj(im, uhol, 2400);
+      diag.uhol = Math.round(uhol);
+      var c = vyrovnaj(im, uhol, 2400), c2 = null;
+      vysledok.c = c;
       return kolo(w, c).then(function (v) {
-        return v || kolo(w, otoc180(c));
-      }).then(function (v) {
         if (v) return v;
-        // záloha: všeobecný anglický model na tom istom vyrovnanom fote
+        c2 = otoc180(c);
+        return kolo(w, c2).then(function (v2) { if (v2) vysledok.c = c2; return v2; });
+      }).then(function (v) {
+        if (v || !naslo) return v;
+        // záloha: všeobecný anglický model, len ak sa riadky <<< našli, ale neprečítali
         stav('zaloha');
-        return worker('eng').then(function (w2) { return kolo(w2, c); });
+        diag.kroky.push('E');
+        return worker('eng').then(function (w2) {
+          return kolo(w2, c).then(function (v3) { return v3 || kolo(w2, c2); });
+        });
       });
-    }).then(function (v) { return v || najlepsie; });
+    }).then(function (v) { vysledok.v = v || najlepsie; vysledok.naslo = naslo; return vysledok; });
   }
 
-  function citajDoklad(h, subor) {
-    var stav = h.querySelector('.reg-stav'), tl = h.querySelector('.reg-foto');
-    stav.className = 'reg-stav'; stav.textContent = T('Čítam doklad… (prvýkrát to môže trvať aj pol minúty)');
-    tl.classList.add('caka');
-    function zle() {
-      tl.classList.remove('caka');
-      stav.className = 'reg-stav zle';
-      stav.textContent = T('Doklad sa nepodarilo prečítať. Odfoťte zblízka iba spodnú časť s riadkami <<<, bez odleskov, alebo údaje vyplňte ručne.');
+  function kodDiag(chyba) {
+    var t = 'kód: ' + (diag.kroky || []).join('-') + ' ' + (diag.foto || '') + ' u' + (diag.uhol == null ? '?' : diag.uhol) +
+      ' ' + Math.round((Date.now() - (diag.t0 || Date.now())) / 1000) + 's';
+    if (chyba) t += ' ! ' + String(chyba && (chyba.message || chyba)).slice(0, 80);
+    return t;
+  }
+  /* ---------- text dokladu (meno s diakritikou, adresa) — slovenský model ---------- */
+  function textDokladu(c) {
+    var k = Math.min(1, 2000 / Math.max(c.width, c.height)), m = c;
+    if (k < 1) { m = platno(Math.round(c.width * k), Math.round(c.height * k)); m.getContext('2d').drawImage(c, 0, 0, m.width, m.height); }
+    return worker('slk').then(function (w) {
+      return nastav(w, 3).then(function () { return w.recognize(m); }).then(function (r) {
+        if (r.data.confidence >= 60) return r.data;
+        return w.recognize(otoc180(m)).then(function (r2) { return r2.data.confidence > r.data.confidence ? r2.data : r.data; });
+      });
+    });
+  }
+  function bez(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function velke1(w) { w = w.toLowerCase(); return w.charAt(0).toUpperCase() + w.slice(1); }
+  /* Meno z MRZ (bez mäkčeňov) → rovnaké slovo s diakritikou z textu dokladu. */
+  function diakritika(meno, texty) {
+    if (!meno) return meno;
+    var slova = [];
+    texty.forEach(function (t) { (t.match(/[A-Za-zÀ-ž]+/g) || []).forEach(function (w) { if (/[^A-Za-z]/.test(w)) slova.push(w); }); });
+    return meno.split(/(\s+|-)/).map(function (cast) {
+      if (!/[A-Za-z]/.test(cast)) return cast;
+      var U = cast.toUpperCase();
+      for (var i = 0; i < slova.length; i++) if (bez(slova[i]).toUpperCase() === U) return velke1(slova[i]);
+      return cast;
+    }).join('');
+  }
+  var STITKY = /rodn|miesto|place|vydal|authority|datum|date|osobitn|remark|podpis|signature|pohlavi|\bsex\b|narod|birth|platn|expir|statne|nationality|priezvisk|surname|given|meno\b|name\b|cislo|number/;
+  /* Adresa trvalého pobytu z textu dokladu (občiansky preukaz SK/CZ). */
+  function adresa(texty) {
+    for (var t = 0; t < texty.length; t++) {
+      var L = texty[t].split(/\n/).map(function (x) { return x.trim(); });
+      for (var i = 0; i < L.length; i++) {
+        var b = bez(L[i]).toLowerCase();
+        if (!/pobyt|bydlis|residence|adresa|address/.test(b)) continue;
+        var prvy = L[i].indexOf(':') >= 0 ? L[i].slice(L[i].lastIndexOf(':') + 1)
+          : L[i].replace(/(trval\S*|pobyt\S*|adresa|permanent|residence|address|bydlisk\S*|bydlišt\S*|\/)/gi, ' ');
+        var casti = [prvy];
+        for (var j = i + 1; j < L.length && j <= i + 2; j++) {
+          if (!L[j] || /<</.test(L[j]) || STITKY.test(bez(L[j]).toLowerCase())) break;
+          casti.push(L[j]);
+        }
+        var s = casti.join(', ').replace(/[^0-9A-Za-zÀ-ž ,.\/-]/g, ' ').replace(/\s+/g, ' ').replace(/^[\s,.\-\/]+|[\s,.\-\/]+$/g, '');
+        if (s.length < 4) continue;
+        var psc = '', mp = s.match(/\b(\d{3}) ?(\d{2})\b/);
+        if (mp) { psc = mp[1] + ' ' + mp[2]; s = s.replace(mp[0], ' '); }
+        var diely = s.split(',').map(function (x) { return x.replace(/\s+/g, ' ').trim().replace(/^[.\-\/]+|[.\-\/]+$/g, ''); }).filter(function (x) { return x.length > 1; });
+        var ulica = '', obec = [];
+        diely.forEach(function (d) { if (!ulica && /\d/.test(d)) ulica = d; else if (!/\d/.test(d)) obec.push(d); });
+        if (!ulica) continue;
+        var o = obec.join(', ');
+        if (!o) o = ulica.replace(/\s*\d.*$/, '').trim();
+        if (!/[A-Za-zÀ-ž]{2}/.test(o) || ulica.length > 60 || o.length > 50) continue;
+        return { ulica: ulica, obec: o, psc: psc };
+      }
     }
-    citaj(subor).then(function (v) {
-      if (!v || !(v.cisloOk || v.narodenieOk)) return zle();
-      tl.classList.remove('caka');
+    return null;
+  }
+
+  function citajDoklad(h, subor, strana) {
+    var stav = h.querySelector('.reg-stav'), tl = h.querySelectorAll('.reg-foto');
+    var st = h._doklad || (h._doklad = { v: null, texty: [] });
+    var TEXTY = {
+      model: 'Pripravujem čítačku dokladov… (prvýkrát to môže trvať aj pol minúty)',
+      hladam: 'Hľadám na fotke riadky <<<…',
+      citam: 'Čítam riadky <<<…',
+      zaloha: 'Skúšam ešte iný spôsob čítania…',
+      text: 'Čítam text dokladu…'
+    };
+    function priebeh(k) { if (TEXTY[k]) stav.textContent = T(TEXTY[k]); }
+    function caka(a) { Array.prototype.forEach.call(tl, function (b) { b.classList.toggle('caka', a); }); }
+    function hotovo(kt) { var b = h.querySelector('.reg-foto[data-strana="' + kt + '"]'); if (b) b.classList.add('hotovo'); }
+    stav.className = 'reg-stav'; priebeh('model');
+    caka(true);
+    function zle(chyba, text) {
+      caka(false);
+      stav.className = 'reg-stav zle';
+      stav.textContent = T(text || 'Doklad sa nepodarilo prečítať. Odfoťte zblízka iba spodnú časť s riadkami <<<, bez odleskov, alebo údaje vyplňte ručne.');
+      var k = document.createElement('small');
+      k.className = 'reg-kod'; k.setAttribute('translate', 'no');
+      k.textContent = kodDiag(chyba);
+      stav.appendChild(k);
+    }
+    var mrz = null;
+    citaj(subor, priebeh).then(function (r) {
+      mrz = r.v && (r.v.cisloOk || r.v.narodenieOk) ? r.v : null;
+      if (!r.c) return null;
+      priebeh('text');
+      // text dokladu je doplnok — keď zlyhá, MRZ stačí
+      return textDokladu(r.c).then(function (d) { diag.kroky.push('T' + Math.round(d.confidence)); return d.text; }, function (e) { diag.kroky.push('T!'); return null; });
+    }).then(function (text) {
+      if (text) st.texty.push(text);
+      if (mrz) { st.v = mrz; hotovo('mrz'); }
+      else if (text && text.replace(/[^A-Za-zÀ-ž]/g, '').length > 40) hotovo('druha');
+      else return zle(st.v ? 'nic' : null);
+      if (!st.v) {
+        if (strana === 'mrz') return zle('bez MRZ', 'Na tejto fotke nie sú riadky <<<. Odfoťte ešte stranu s riadkami <<<.');
+        caka(false);
+        stav.className = 'reg-stav ok';
+        stav.textContent = T('Druhá strana načítaná. Odfoťte ešte stranu s riadkami <<<.');
+        return;
+      }
+      caka(false);
+      var v = {}, k;
+      for (k in st.v) v[k] = st.v[k];
+      v.meno = diakritika(v.meno, st.texty);
+      v.priezvisko = diakritika(v.priezvisko, st.texty);
       vypln(h, v);
+      var adr = adresa(st.texty), sekcia = h.querySelector('.reg-adresa');
+      if (adr && sekcia && !sekcia.hidden) {
+        if (!pole(h, 'ulica').value) pole(h, 'ulica').value = adr.ulica;
+        if (!pole(h, 'obec').value) pole(h, 'obec').value = adr.obec;
+        if (adr.psc && !pole(h, 'psc').value) pole(h, 'psc').value = adr.psc;
+      }
       stav.className = 'reg-stav ok';
-      stav.textContent = v.cisloOk && v.narodenieOk
-        ? T('Načítané — skontrolujte údaje, najmä mäkčene a dĺžne v mene.')
-        : T('Načítané len čiastočne — skontrolujte a opravte údaje, najmä číslo dokladu a dátum narodenia.');
+      var obeStrany = h.querySelector('.reg-foto[data-strana="druha"].hotovo') || v.druh === 'PAS';
+      stav.textContent = !(v.cisloOk && v.narodenieOk)
+        ? T('Načítané len čiastočne — skontrolujte a opravte údaje, najmä číslo dokladu a dátum narodenia.')
+        : obeStrany ? T('Načítané — skontrolujte údaje, najmä mäkčene a dĺžne v mene.')
+        : T('Načítané. Odfoťte ešte druhú stranu — doplní sa meno s diakritikou a adresa.');
     }).catch(zle);
   }
   function vypln(h, v) {

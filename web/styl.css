@@ -751,3 +751,8 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 /* poradie tlačidiel v lište: navigácia, parkovanie, sauna, povinnosti */
 .nav .call{order:1}.nav-navig{order:2}.nav-park{order:3}.nav-sauna{order:4}.nav-pov{order:5}
 @media (min-width:861px){.nav-ik{display:contents}.nav .lang{order:6}}
+.reg-kod{display:block;margin-top:.35rem;font-size:.75rem;color:#8a8178;word-break:break-word}
+.reg-sken .reg-stav{flex:1 0 100%}
+.reg-foto.hotovo{background:#1f7a3a;border-color:#1f7a3a}
+.reg-foto.hotovo::after{content:"✓";margin-left:.1rem;font-weight:800}
+@media (max-width:520px){.reg-sken .reg-foto{flex:1 1 0;justify-content:center;padding-inline:.6rem;font-size:.9rem;text-align:center}}
