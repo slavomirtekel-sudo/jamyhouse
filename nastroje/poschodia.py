@@ -16,7 +16,7 @@ POSCHODIA = [
     video='prizemie-otacanie', plan='pod-0-prizemie-full',
     popis_videa='Prízemie penziónu v 3D — otáča sa dookola, aby ste videli celé rozloženie.',
     obsah=['Plne vybavená kuchyňa', 'Jedáleň s dlhým stolom', 'Obývačka so sedačkou', 'Toaleta s umývadlom', 'Úložné skrine pri vstupe', 'Schodisko na poschodie'],
-    pohlady=[('prizemie-%02d' % i, 'Prízemie penziónu v 3D — pohľad %d' % i) for i in range(1, 7)],
+    pohlady=[],
     fotky=[('img/p/g-kuchyna.jpg', 'Priestranná kuchyňa s jedálenským stolom'),
            ('img/p/g-jedalen.jpg', 'Jedáleň s dlhým stolom pre celú skupinu'),
            ('img/p/g-obyvacka.jpg', 'Kuchyňa a obývacia časť so sedačkou')]),
@@ -40,7 +40,7 @@ POSCHODIA = [
     video='podkrovie-otacanie', plan='podkrovie-11',
     popis_videa='Podkrovie v 3D — otáča sa dookola, aby ste videli celé rozloženie.',
     obsah=['Päťlôžková podkrovná izba', 'Otvorená spálňa s 2 lôžkami (bez dverí)', 'Strešné okná', 'Vlastné sociálne zariadenie'],
-    pohlady=[('podkrovie-%02d' % i, 'Podkrovie penziónu v 3D — pohľad %d' % i) for i in range(1, 11)] + [('pod-2-podkrovie-full', 'Pôdorys podkrovia penziónu')],
+    pohlady=[],
     fotky=[('img/p/g-podkrovie.jpg', 'Podkrovná izba s dreveným obkladom a strešnými oknami'),
            ('img/p/g-viac.jpg', 'Viaclôžková podkrovná izba pre partiu')]),
 ]
