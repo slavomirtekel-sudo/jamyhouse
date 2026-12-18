@@ -811,4 +811,5 @@ window.JAMY_PREKLADY = {
   "Izba Deluxe (2 lôžka) · hore": ["Pokój Deluxe (2 łóżka) · górny", "Deluxe room (2 beds) · top"],
   "Izba Deluxe (2 lôžka) · dole": ["Pokój Deluxe (2 łóżka) · dolny", "Deluxe room (2 beds) · bottom"],
   "Izba č. 6 · Deluxe (2 lôžka)": ["Pokój nr 6 · Deluxe (2 łóżka)", "Room no. 6 · Deluxe (2 beds)"],
+  "Izba č. 4 · Deluxe (2 lôžka)": ["Pokój nr 4 · Deluxe (2 łóżka)", "Room no. 4 · Deluxe (2 beds)"],
 };
