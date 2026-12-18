@@ -50,7 +50,7 @@ PLAN = """<svg class="pk-plan" viewBox="230 250 1220 1090" role="img" aria-label
   <image href="img/parkovanie-dron.jpg" x="230" y="250" width="1220" height="1090"/>
   <text class="pk-cesta-t" x="330" y="840" transform="rotate(-90 330 840)">ulica Andreja Pavču</text>
   <text class="pk-cesta-t" x="1040" y="1290">miestna komunikácia</text>
-  <g class="pk-dom"><text x="890" y="790">JAMY HOUSE</text></g>
+  <g class="pk-dom"><text x="890" y="790">JAMY HOUSE</text><text x="1075" y="1132">JAMY HOUSE APARTMÁN</text></g>
   <!-- príjazdy -->
   <path class="pk-sipka" d="M300 605H425" marker-end="url(#pk-sip)"/>
   <path class="pk-sipka" d="M585 1315V1215" marker-end="url(#pk-sip)"/>
