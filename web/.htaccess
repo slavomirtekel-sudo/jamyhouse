@@ -1,0 +1,7 @@
+# Stránky (HTML) sa majú vždy overiť na serveri, aby prehliadač neukazoval starú verziu.
+# Skripty a štýly majú v odkaze ?v=verzia, takže sa po každej zmene stiahnu nanovo.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html?$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
