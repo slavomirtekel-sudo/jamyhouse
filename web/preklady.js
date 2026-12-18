@@ -637,7 +637,7 @@ window.JAMY_PREKLADY = {
   "Obec Habovka vyberá miestnu daň za ubytovanie 1 € za osobu a noc. Oslobodené sú deti do 15 rokov, seniori nad 70 rokov a držitelia preukazu ZŤP alebo ZŤP/S.": ["Gmina Habovka pobiera opłatę miejscową 1 € za osobę i noc. Zwolnione są dzieci do 15 lat, seniorzy powyżej 70 lat i osoby z legitymacją ZŤP lub ZŤP/S.", "The village of Habovka charges a tourist tax of €1 per person per night. Children under 15, seniors over 70 and holders of a ZŤP or ZŤP/S disability card are exempt."],
   "Občiansky preukaz": ["Dowód osobisty", "ID card"],
   "Ochrana osobných údajov": ["Ochrona danych osobowych", "Privacy policy"],
-  "Odfoťte stranu dokladu s riadkami <<< — pri občianskom preukaze je to zadná strana, pri pase strana s fotkou. Fotka zostane iba vo vašom telefóne, nikam sa neposiela.": ["Zróbcie zdjęcie strony dokumentu z wierszami <<< — w dowodzie osobistym to tylna strona, w paszporcie strona ze zdjęciem. Zdjęcie zostaje tylko w Waszym telefonie, nigdzie nie jest wysyłane.", "Take a photo of the side of the document with the <<< lines — the back of an ID card or the photo page of a passport. The photo stays on your phone and is never sent anywhere."],
+  "Odfoťte zblízka stranu dokladu s riadkami <<< — pri občianskom preukaze je to zadná strana, pri pase strana s fotkou. Riadky <<< musia byť na fotke celé a ostré. Fotka zostane iba vo vašom telefóne, nikam sa neposiela.": ["Zróbcie z bliska zdjęcie strony dokumentu z wierszami <<< — w dowodzie osobistym to tylna strona, w paszporcie strona ze zdjęciem. Wiersze <<< muszą być na zdjęciu w całości i ostre. Zdjęcie zostaje tylko w Waszym telefonie, nigdzie nie jest wysyłane.", "Take a close-up photo of the side of the document with the <<< lines — the back of an ID card or the photo page of a passport. The <<< lines must be fully in the picture and sharp. The photo stays on your phone and is never sent anywhere."],
   "Odoslať registráciu": ["Wyślij rejestrację", "Submit registration"],
   "Odstrániť hosťa": ["Usuń gościa", "Remove guest"],
   "Online registrácia": ["Rejestracja online", "Online check-in"],
@@ -747,4 +747,6 @@ window.JAMY_PREKLADY = {
   "Google Maps": ["Google Maps", "Google Maps"],
   "Waze": ["Waze", "Waze"],
   "Apple Mapy": ["Mapy Apple", "Apple Maps"],
+  "Doklad sa nepodarilo prečítať. Odfoťte zblízka iba spodnú časť s riadkami <<<, bez odleskov, alebo údaje vyplňte ručne.": ["Nie udało się odczytać dokumentu. Zróbcie z bliska zdjęcie tylko dolnej części z wierszami <<<, bez odblasków, albo wpiszcie dane ręcznie.", "The document could not be read. Take a close-up photo of just the bottom part with the <<< lines, without glare, or fill in the details by hand."],
+  "Načítané len čiastočne — skontrolujte a opravte údaje, najmä číslo dokladu a dátum narodenia.": ["Wczytane tylko częściowo — sprawdźcie i poprawcie dane, zwłaszcza numer dokumentu i datę urodzenia.", "Only partly read — please check and correct the details, especially the document number and date of birth."],
 };

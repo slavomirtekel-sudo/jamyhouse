@@ -744,3 +744,10 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
   .nav-pov .ik-par{font-size:19px}
   .nav .brand span{display:inline}
 }
+
+/* iOS: pole dátumu nesmie byť širšie ako ostatné */
+.sa-pole input[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;min-width:0;max-width:100%;min-height:2.9rem;text-align:left}
+.sa-pole input[type=date]::-webkit-date-and-time-value{text-align:left}
+/* poradie tlačidiel v lište: navigácia, parkovanie, sauna, povinnosti */
+.nav .call{order:1}.nav-navig{order:2}.nav-park{order:3}.nav-sauna{order:4}.nav-pov{order:5}
+@media (min-width:861px){.nav-ik{display:contents}.nav .lang{order:6}}

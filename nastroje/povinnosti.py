@@ -25,7 +25,7 @@ HOST = '''<template id="reg-host">
       <label class="btn reg-foto">''' + KAMERA + '''<span>Načítať z dokladu</span><input type="file" accept="image/*" capture="environment"></label>
       <span class="reg-stav" aria-live="polite"></span>
     </div>
-    <p class="reg-tip">Odfoťte stranu dokladu s riadkami &lt;&lt;&lt; — pri občianskom preukaze je to zadná strana, pri pase strana s fotkou. Fotka zostane iba vo vašom telefóne, nikam sa neposiela.</p>
+    <p class="reg-tip">Odfoťte zblízka stranu dokladu s riadkami &lt;&lt;&lt; — pri občianskom preukaze je to zadná strana, pri pase strana s fotkou. Riadky &lt;&lt;&lt; musia byť na fotke celé a ostré. Fotka zostane iba vo vašom telefóne, nikam sa neposiela.</p>
     <div class="reg-mriezka">
       <label class="sa-pole">Meno<input name="meno" required autocomplete="off"></label>
       <label class="sa-pole">Priezvisko<input name="priezvisko" required autocomplete="off"></label>

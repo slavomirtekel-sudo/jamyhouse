@@ -2,7 +2,7 @@
    Používa sa iba v zariadení hosťa — fotka dokladu sa nikam neodosiela ani neukladá. */
 (function (koren) {
   var CISLA = { O: '0', Q: '0', D: '0', U: '0', I: '1', L: '1', T: '1', Z: '2', S: '5', B: '8', G: '6', A: '4' };
-  var PISMENA = { '0': 'O', '1': 'I', '5': 'S', '8': 'B', '2': 'Z', '6': 'G', '4': 'A' };
+  var PISMENA = { '0': 'O', '1': 'I', '5': 'S', '8': 'B', '2': 'Z', '6': 'G', '4': 'A', '3': 'J', '7': 'T' };
   var ZAMENY = { '0': 'O', O: '0', '1': 'I', I: '1', '5': 'S', S: '5', '8': 'B', B: '8', '2': 'Z', Z: '2', '6': 'G', G: '6' };
   var KRAJINY = { D: 'DEU' };
 
@@ -22,7 +22,7 @@
   /* Číslo dokladu: ak nesedí kontrolná číslica, skús zameniť podobné znaky (0/O, 1/I, 5/S …). */
   function opravCislo(cislo, kc) {
     kc = naCisla(kc);
-    if (kontrola(cislo) === kc) return { s: cislo, ok: true };
+    if (kontrola(cislo) === kc) return { s: cifry(cislo), ok: true, cena: 0 };
     var poz = [];
     for (var i = 0; i < cislo.length; i++) if (ZAMENY[cislo[i]]) poz.push(i);
     if (poz.length > 10) poz = poz.slice(0, 10);
@@ -38,7 +38,11 @@
       t = t.join('');
       if (cena < najCena && kontrola(t) === kc) { naj = t; najCena = cena; }
     }
-    return naj ? { s: naj, ok: true } : { s: cislo, ok: false };
+    return naj ? { s: cifry(naj), ok: true, cena: najCena } : { s: cislo, ok: false, cena: 0 };
+  }
+  /* G a 6 majú v kontrolnej číslici rovnakú váhu — písmeno medzi číslicami je takmer isto číslica. */
+  function cifry(s) {
+    return s.replace(/(\d)G(?=\d|<|$)/g, '$16').replace(/(\d)G(?=\d)/g, '$16');
   }
   function datum(yymmdd, buducnost) {
     var s = naCisla(yymmdd);
@@ -90,12 +94,35 @@
       narodenieOk: kontrola(naCisla(b.slice(13, 19))) === naCisla(b[19]),
       priezvisko: m.priezvisko, meno: m.meno, vydal: krajina(a.slice(2, 5)) };
   }
+  /* 1. riadok TD1: skús aj vynechať jeden navyše prečítaný znak; prednosť má variant,
+     pri ktorom sedí aj súhrnná kontrolná číslica z 2. riadku. */
+  function cisloTD1(a, b) {
+    var var_ = [a];
+    for (var d = 5; d < 15; d++) var_.push(a.slice(0, d) + a.slice(d + 1));
+    var naj = null, najS = -1;
+    for (var i = 0; i < var_.length; i++) {
+      var r = dlzka(var_[i], 30), c = opravCislo(r.slice(5, 14), r[14]);
+      var vol = r.slice(15, 30);
+      if ((vol.match(/</g) || []).length >= 11) vol = '<<<<<<<<<<<<<<<';   // smeti vo voliteľnom poli
+      var spolu = kontrola(c.s + r[14] + vol + naCisla(b.slice(0, 7)) + naCisla(b.slice(8, 15)) + b.slice(18, 29)) === naCisla(b[29]);
+      var sk = (c.ok ? 2 : 0) + (spolu ? 3 : 0) - (i ? 1.5 : 0) - c.cena * 0.3 + (/^[A-Z]{2}\d{6,7}<*$/.test(c.s) ? 0.2 : 0);
+      if (sk > najS) { najS = sk; naj = c; }
+    }
+    return naj;
+  }
   function td1(a, b, c3) {  // občiansky preukaz: 3 riadky × 30
-    a = dlzka(a, 30); b = dlzka(b, 30); c3 = dlzka(c3, 30);
-    var c = opravCislo(a.slice(5, 14), a[14]);
+    // úvodné smeti pred kódom dokladu (napr. „TIDSVK…“)
+    var z = a.search(/[IAC][A-Z<][A-Z]{3}/);
+    if (z > 0 && z <= 3) a = a.slice(z);
+    var q = b.search(/[0-9]{6}/);
+    if (q > 0 && q <= 2 && !/^[0-9OQDUILTZSBGA]{6}/.test(b)) b = b.slice(q);
+    b = dlzka(b, 30); c3 = dlzka(c3, 30);
+    var c = cisloTD1(a, b);
+    a = dlzka(a, 30);
     var m = mena(c3);
+    var nar = b.slice(0, 6), nk = b[6];
     return { druh: 'OP', doklad_cislo: c.s.replace(/</g, ''), cisloOk: c.ok, statna_prislusnost: krajina(b.slice(15, 18)),
-      narodenie: datum(b.slice(0, 6)), narodenieOk: kontrola(naCisla(b.slice(0, 6))) === naCisla(b[6]),
+      narodenie: datum(nar), narodenieOk: kontrola(naCisla(nar)) === naCisla(nk || ''),
       priezvisko: m.priezvisko, meno: m.meno, vydal: krajina(a.slice(2, 5)) };
   }
   function skore(v) {
@@ -117,6 +144,7 @@
       if (b && c) skus(td1(a, b, c));
     }
     if (!naj || s < 3) return null;
+    naj.skore = s;
     return naj;
   }
 
