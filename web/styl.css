@@ -648,7 +648,8 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 .pk-vchod text{font:700 18px/1 sans-serif;fill:#1d1712;text-anchor:middle}
 .pk-pop{font:500 20px/1 var(--body,sans-serif);fill:#1d1712}
 .pk-sipka{fill:none;stroke:#fff;stroke-width:6;stroke-dasharray:14 10;stroke-linecap:round}
-.pk-ciara{fill:rgba(255,255,255,.55);stroke:#fff;stroke-width:4;stroke-dasharray:10 6}
+.pk-ciara{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round}
+.pk-plocha{fill:rgba(255,255,255,.16)}
 .pk-c{fill:#fff;stroke-width:4}
 .pk-t{font:700 21px/1 var(--body,sans-serif);text-anchor:middle}
 .pk-miesto{transition:opacity .25s}

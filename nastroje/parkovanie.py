@@ -16,21 +16,23 @@ FOOT = A[A.index('<footer>'):A.index('</footer>') + 9]
 # skupiny: kľúč, názov, farba autíčka
 SKUPINY = [('apartman', 'Apartmán', '#2f6db5'),
            ('penzion', 'Penzión a ostatní', '#a27b48')]
-# miesta: skupina, číslo, stred x, stred y, otočenie (stupne; 0 = predok auta hore/na sever)
-# súradnice zodpovedajú snímke z dronu zhora (1958 × 1474), ktorú označil majiteľ
-MIESTA = [('apartman', '1', 670, 1116, 0), ('apartman', '2', 586, 1116, 0),
-          ('penzion', '3', 503, 1116, 0), ('penzion', '4', 432, 1116, 0),
-          ('penzion', '5', 538, 798, 180), ('penzion', '6', 473, 798, 180),
-          ('penzion', '7', 515, 417, -13), ('penzion', '8', 614, 390, -13), ('penzion', '9', 713, 363, -13)]
+# miesta: skupina, číslo, stred x, stred y, otočenie (stupne; 0 = predok auta hore/na sever), šírka, dĺžka
+# súradnice zodpovedajú snímke z dronu zhora (1958 × 1474); miesta sú rovnomerne rozpočítané na plochu
+_P = 81.75  # 4 miesta pred domom na šírke 405–732
+MIESTA = [('apartman', '1', 405 + 3.5 * _P, 1118, 0, _P, 144), ('apartman', '2', 405 + 2.5 * _P, 1118, 0, _P, 144),
+          ('penzion', '3', 405 + 1.5 * _P, 1118, 0, _P, 144), ('penzion', '4', 405 + 0.5 * _P, 1118, 0, _P, 144),
+          ('penzion', '5', 539, 793, 180, 66, 140), ('penzion', '6', 473, 793, 180, 66, 140),
+          ('penzion', '7', 563, 413, -12.5, 80, 130), ('penzion', '8', 641, 396, -12.5, 80, 130), ('penzion', '9', 719, 378, -12.5, 80, 130)]
 
-W, H = 62, 124  # rozmer jedného miesta
-def miesto(g, c, x, y, r):
+def miesto(g, c, x, y, r, w, h):
     farba = dict((k, f) for k, _, f in SKUPINY)[g]
-    return ('<g class="pk-miesto" data-g="%s"><g transform="translate(%d %d) rotate(%d)">'
-            '<rect class="pk-ciara" x="%d" y="%d" width="%d" height="%d" rx="4"/>'
+    return ('<g class="pk-miesto" data-g="%s"><g transform="translate(%.1f %.1f) rotate(%.1f)">'
+            '<rect class="pk-plocha" x="%.1f" y="%.1f" width="%.1f" height="%.1f"/>'
+            '<path class="pk-ciara" d="M%.1f %.1fV%.1fM%.1f %.1fV%.1f"/>'
             '<use href="#pk-auto" x="-25" y="-50" width="50" height="100" style="color:%s"/></g>'
-            '<circle class="pk-c" cx="%d" cy="%d" r="19" style="stroke:%s"/><text class="pk-t" x="%d" y="%d" style="fill:%s">%s</text></g>'
-            ) % (g, x, y, r, -W // 2, -H // 2, W, H, farba, x, y, farba, x, y + 7, farba, c)
+            '<circle class="pk-c" cx="%.1f" cy="%.1f" r="19" style="stroke:%s"/><text class="pk-t" x="%.1f" y="%.1f" style="fill:%s">%s</text></g>'
+            ) % (g, x, y, r, -w / 2, -h / 2, w, h, -w / 2, -h / 2, h / 2, w / 2, -h / 2, h / 2,
+                 farba, x, y, farba, x, y + 7, farba, c)
 
 PLAN = """<svg class="pk-plan" viewBox="230 250 1220 1090" role="img" aria-labelledby="pk-plan-t">
   <title id="pk-plan-t">Plán parkovania v areáli Jamy House — miesta 1 a 2 prednostne pre apartmán, miesta 3 až 9 podľa potreby</title>
