@@ -10,7 +10,7 @@
   var D = document, H = D.documentElement;
   var POKOJ = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var ZELANIE = 'Krásne Vianoce a šťastný nový rok';
-  var FARBY = ['#FFC94D'];                        // svetielka: jedna teplá žltá
+  var FARBY = ['#F4C35C'];                        // svetielka: jedna teplá žltá
 
   /* ---------- štýly ---------- */
   var css =
@@ -129,21 +129,21 @@
         t = (j + .5) / n;
         x = (1 - t) * (1 - t) * x0 + 2 * t * (1 - t) * 100 + t * t * x1;
         yy = (1 - t) * (1 - t) * y0 + 2 * t * (1 - t) * cy + t * t * y1;
-        f = '#FFD27A'; k++;
+        f = '#F4C35C'; k++;
         h += '<g class="vn-z"><circle class="vn-ziara" cx="' + x.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="7" fill="' + f + '"/>' +
           '<circle cx="' + x.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="2.3" fill="' + f + '"/></g>';
       }
       /* gule na koncoch vetiev */
       for (j = 1; j < 4; j++) {
         x = 100 + v[2] / 2 - j * v[2] / 4;
-        f = (i + j) % 2 ? '#D63A2F' : '#EDB23A';
+        f = '#E2B04E';
         h += '<circle cx="' + x + '" cy="' + (v[1] + 5) + '" r="4.6" fill="' + f + '"/><circle cx="' + (x - 1.4) + '" cy="' + (v[1] + 3.4) + '" r="1.3" fill="#fff" opacity=".7"/>';
       }
     });
     /* hviezda */
     var p = [], a, r;
     for (var q = 0; q < 10; q++) { a = -Math.PI / 2 + q * Math.PI / 5; r = q % 2 ? 6 : 14; p.push((100 + r * Math.cos(a)).toFixed(1) + ',' + (20 + r * Math.sin(a)).toFixed(1)); }
-    h += '<g class="vn-z"><circle class="vn-ziara" cx="100" cy="20" r="20" fill="#FFE79A"/><polygon points="' + p.join(' ') + '" fill="#FFD24D"/></g>';
+    h += '<g class="vn-z"><circle class="vn-ziara" cx="100" cy="20" r="20" fill="#F4C35C"/><polygon points="' + p.join(' ') + '" fill="#E9B850"/></g>';
     return h;
   }
   function scena() {
