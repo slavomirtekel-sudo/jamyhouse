@@ -705,3 +705,27 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
   .nav-park::before{content:"P";display:grid;place-items:center;box-sizing:border-box;width:20px;height:20px;border:2px solid currentColor;border-radius:5px;font:800 12px/1 Arial,Helvetica,sans-serif}
   .nav-sauna:hover,.nav-nav:hover,.nav-pov:hover,.nav-park:hover,.nav-nav[aria-expanded=true],.nav-pov[aria-current],.nav-park[aria-current]{background:var(--accent);color:#fff}
 }
+/* počítač: číslo, potom 4 rovnaké tlačidlá až k jazykom */
+@media (min-width:861px){
+  .nav .call{order:1;margin-left:auto}
+  .nav-sauna{order:2;margin-left:0}
+  .nav-ik{order:3;margin-right:0;gap:.45rem}
+  .nav .lang{order:4;margin-left:.2rem}
+  .nav-nav,.nav-pov,.nav-park{display:inline-flex;align-items:center;gap:.4rem;width:auto;height:auto;padding:.42rem .9rem .42rem .75rem;margin:0;border:0;border-radius:999px;background:var(--accent);color:#fff;font:600 .85rem/1.2 var(--body,sans-serif);letter-spacing:.01em;white-space:nowrap;text-decoration:none;cursor:pointer}
+  .nav-nav svg{width:17px;height:17px}
+  .nav-lbl{display:inline}
+  .nav-pov .ik-par{font:700 17px/1 Georgia,"Times New Roman",serif;width:19px;text-align:center}
+  .nav-park::before{content:"P";display:grid;place-items:center;box-sizing:border-box;width:18px;height:18px;border:2px solid currentColor;border-radius:4px;font:800 11px/1 Arial,Helvetica,sans-serif}
+  .nav-nav:hover,.nav-pov:hover,.nav-park:hover,.nav-nav[aria-expanded=true],.nav-pov[aria-current],.nav-park[aria-current]{background:#755a31;color:#fff}
+}
+@media (min-width:861px) and (max-width:1100px){
+  .nav .wrap{gap:.6rem}
+  .nav-sauna,.nav-nav,.nav-pov,.nav-park{padding:.42rem .7rem .42rem .6rem;font-size:.8rem}
+}
+@media (min-width:861px){
+  .nav .wrap{column-gap:.45rem}
+  .nav .call{margin-right:.6rem}
+  .nav .lang{margin-left:.6rem}
+  .nav-sauna,.nav-nav,.nav-pov,.nav-park{box-sizing:border-box;height:36px;padding-block:0}
+}
+@media (min-width:861px) and (max-width:1000px){.nav .brand span{display:none}}
