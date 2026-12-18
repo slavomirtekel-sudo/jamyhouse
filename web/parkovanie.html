@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="sk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
+<title>Parkovanie — Jamy House Habovka</title>
+<meta name="description" content="Kde zaparkovať v Jamy House v Habovke — nakreslený plán areálu s vyznačenými parkovacími miestami.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Inter+Tight:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styl.css">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="img/znacka-cierna.png" alt="" width="190" height="140"><span>JAMY HOUSE</span></a>
+    <nav><a href="#plan">Plán</a><a href="#pravidla">Ako parkovať</a></nav>
+    <a class="nav-sauna" href="wellness.html#sauna-rezervacia" title="Rezervovať saunu" aria-label="Rezervovať saunu"><svg class="ik-sauna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 2.8c-1.1 1.2 1.1 2.3 0 3.6s1.1 2.4 0 3.6M10 2.8c-1.1 1.2 1.1 2.3 0 3.6s1.1 2.4 0 3.6M13.5 2.8c-1.1 1.2 1.1 2.3 0 3.6s1.1 2.4 0 3.6"/><path d="M3.5 13h14l-1.5 8.2H5z"/><path d="M4.2 16.6h12.6"/><path d="M14.5 13 20.5 6.5"/><path d="M19.3 5.3a1.7 1.7 0 1 1 2.4 2.4"/></svg><span>Sauna</span></a>
+    <a class="call" href="tel:+421911392233">+421 911 392 233</a>
+    <span class="nav-ik"><a class="nav-pov" href="povinnosti.html" title="Povinnosti hostí a online registrácia" aria-label="Povinnosti hostí a online registrácia"><span class="ik-par" aria-hidden="true">§</span></a><a class="nav-park" aria-current="page" href="parkovanie.html" title="Parkovanie" aria-label="Parkovanie"><span class="pk-zn" aria-hidden="true">P</span><span class="pk-sl" aria-hidden="true">PARKING</span></a></span>
+  </div>
+</header>
+
+<section class="band pov-hlava">
+  <div class="wrap">
+    <p class="eyebrow">Pre hostí · príchod autom</p>
+    <h1>Kde zaparkovať</h1>
+    <p class="pos-lede">Každý objekt má v areáli svoje miesta. Na pláne nižšie nájdete, kam patrí vaše auto — parkujte prosím len na svojich miestach.</p>
+  </div>
+</section>
+
+<section class="band" id="plan" style="padding-top:0">
+  <div class="wrap">
+    <div class="pk-legenda" role="group" aria-label="Zvýrazniť miesta"><button type="button" class="pk-leg" data-g="apartman" aria-pressed="false"><i style="background:#2f6db5"></i><span><b>Apartmán</b> 1, 2</span></button><button type="button" class="pk-leg" data-g="penzion" aria-pressed="false"><i style="background:#a27b48"></i><span><b>Penzión a ostatní</b> 3, 4, 5, 6, 7, 8, 9</span></button></div>
+    <figure class="pk-obal" data-zv=""><svg class="pk-plan" viewBox="230 250 1220 1090" role="img" aria-labelledby="pk-plan-t">
+  <title id="pk-plan-t">Plán parkovania v areáli Jamy House — miesta 1 a 2 prednostne pre apartmán, miesta 3 až 9 podľa potreby</title>
+  <defs>
+    <symbol id="pk-auto" viewBox="0 0 50 100">
+      <rect x="3" y="2" width="44" height="96" rx="13" fill="currentColor"/>
+      <rect x="8" y="22" width="34" height="16" rx="4" fill="#dfe9f2" opacity=".9"/>
+      <rect x="9" y="40" width="32" height="30" rx="5" fill="#000" opacity=".18"/>
+      <rect x="9" y="74" width="32" height="10" rx="3" fill="#dfe9f2" opacity=".8"/>
+      <rect x="0" y="27" width="4" height="7" rx="2" fill="currentColor"/><rect x="46" y="27" width="4" height="7" rx="2" fill="currentColor"/>
+      <rect x="9" y="4" width="9" height="4" rx="2" fill="#fff6c8"/><rect x="32" y="4" width="9" height="4" rx="2" fill="#fff6c8"/>
+    </symbol>
+    <pattern id="pk-dlazba" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#e6e2da"/><path d="M0 14h28M14 0v14M7 14v14M21 14v14" stroke="#d6d1c7" stroke-width="1.2"/></pattern>
+    <marker id="pk-sip" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d1712"/></marker>
+  </defs>
+  <rect x="230" y="250" width="1220" height="1090" fill="#e3ead6"/>
+  <!-- cesty -->
+  <path class="pk-cesta" d="M240 250H420V1060Q420 1200 560 1200H1450V1330H520Q240 1330 240 1060Z"/>
+  <text class="pk-cesta-t" x="330" y="840" transform="rotate(-90 330 840)">ulica Andreja Pavču</text>
+  <text class="pk-cesta-t" x="1040" y="1275">miestna komunikácia</text>
+  <!-- spevnené plochy -->
+  <path fill="url(#pk-dlazba)" d="M418 520H468L470 360L735 300L760 345L940 345L945 505L885 510L888 600L590 640L578 905L440 905L440 690L418 690Z"/>
+  <path fill="url(#pk-dlazba)" d="M400 950H760L780 1200H400Z"/>
+  <!-- zeleň -->
+  <rect x="408" y="250" width="42" height="268" rx="14" fill="#7fa35f"/>
+  <rect x="408" y="250" width="180" height="34" rx="14" fill="#7fa35f"/>
+  <rect x="356" y="692" width="84" height="258" rx="24" fill="#7fa35f"/>
+  <rect x="435" y="996" width="300" height="42" rx="6" fill="#b9cf9c"/>
+  <rect x="885" y="505" width="170" height="90" rx="6" fill="#c5d6aa"/>
+  <circle cx="512" cy="935" r="44" fill="#8fb36c"/><circle cx="500" cy="922" r="20" fill="#a3c482"/>
+  <!-- iná budova (len pre orientáciu) -->
+  <path d="M705 250H1185L1215 385L940 455L760 395Z" fill="#cdc6bb"/>
+  <!-- budova -->
+  <g class="pk-dom">
+    <path d="M568 662L1178 592L1210 848L1088 862L1100 922L1385 925L1410 1182L775 1182L770 922L835 922L832 870L598 918Z"/>
+    <text x="890" y="770">JAMY HOUSE</text><text class="pk-dom-m" x="1090" y="1065">penzión a apartmán · č. 476</text>
+  </g>
+  <!-- príjazdy -->
+  <path class="pk-sipka" d="M300 605H425" marker-end="url(#pk-sip)"/>
+  <path class="pk-sipka" d="M585 1315V1215" marker-end="url(#pk-sip)"/>
+<g class="pk-miesto" data-g="apartman"><g transform="translate(670 1116) rotate(0)"><rect class="pk-ciara" x="-31" y="-62" width="62" height="124" rx="4"/><use href="#pk-auto" x="-25" y="-50" width="50" height="100" style="color:#2f6db5"/></g><circle class="pk-c" cx="670" cy="1116" r="19" style="stroke:#2f6db5"/><text class="pk-t" x="670" y="1123" style="fill:#2f6db5">1</text></g><g class="pk-miesto" data-g="apartman"><g transform="translate(586 1116) rotate(0)"><rect class="pk-ciara" x="-31" y="-62" width="62" height="124" rx="4"/><use href="#pk-auto" x="-25" y="-50" width="50" height="100" style="color:#2f6db5"/></g><circle class="pk-c" cx="586" cy="1116" r="19" style="stroke:#2f6db5"/><text class="pk-t" x="586" y="1123" style="fill:#2f6db5">2</text></g><g class="pk-miesto" data-g="penzion"><g transform="translate(503 1116) rotate(0)"><rect class="pk-ciara" x="-31" y="-62" width="62" height="124" rx="4"/><use href="#pk-auto" x="-25" y="-50" width="50" height="100" style="color:#a27b48"/></g><circle class="pk-c" cx="503" cy="1116" r="19" style="stroke:#a27b48"/><text class="pk-t" x="503" y="1123" style="fill:#a27b48">3</text></g><g class="pk-miesto" data-g="penzion"><g transform="translate(432 1116) rotate(0)"><rect class="pk-ciara" x="-31" y="-62" width="62" height="124" rx="4"/><use href="#pk-auto" x="-25" y="-50" width="50" height="100" style="color:#a27b48"/></g><circle class="pk-c" cx="432" cy="1116" r="19" style="stroke:#a27b48"/><text class="pk-t" x="432" y="1123" style="fill:#a27b48">4</text></g><g class="pk-miesto" data-g="penzion"><g transform="translate(538 798) rotate(180)"><rect class="pk-ciara" x="-31" y="-62" width="62" height="124" rx="4"/><use href="#pk-auto" x="-25" y="-50" width="50" height="100" style="color:#a27b48"/></g><circle class="pk-c" cx="538" cy="798" r="19" style="stroke:#a27b48"/><text class="pk-t" x="538" y="805" style="fill:#a27b48">5</text></g><g class="pk-miesto" data-g="penzion"><g transform="translate(473 798) rotate(180)"><rect class="pk-ciara" x="-31" y="-62" width="62" height="124" rx="4"/><use href="#pk-auto" x="-25" y="-50" width="50" height="100" style="color:#a27b48"/></g><circle class="pk-c" cx="473" cy="798" r="19" style="stroke:#a27b48"/><text class="pk-t" x="473" y="805" style="fill:#a27b48">6</text></g><g class="pk-miesto" data-g="penzion"><g transform="translate(515 417) rotate(-13)"><rect class="pk-ciara" x="-31" y="-62" width="62" height="124" rx="4"/><use href="#pk-auto" x="-25" y="-50" width="50" height="100" style="color:#a27b48"/></g><circle class="pk-c" cx="515" cy="417" r="19" style="stroke:#a27b48"/><text class="pk-t" x="515" y="424" style="fill:#a27b48">7</text></g><g class="pk-miesto" data-g="penzion"><g transform="translate(614 390) rotate(-13)"><rect class="pk-ciara" x="-31" y="-62" width="62" height="124" rx="4"/><use href="#pk-auto" x="-25" y="-50" width="50" height="100" style="color:#a27b48"/></g><circle class="pk-c" cx="614" cy="390" r="19" style="stroke:#a27b48"/><text class="pk-t" x="614" y="397" style="fill:#a27b48">8</text></g><g class="pk-miesto" data-g="penzion"><g transform="translate(713 363) rotate(-13)"><rect class="pk-ciara" x="-31" y="-62" width="62" height="124" rx="4"/><use href="#pk-auto" x="-25" y="-50" width="50" height="100" style="color:#a27b48"/></g><circle class="pk-c" cx="713" cy="363" r="19" style="stroke:#a27b48"/><text class="pk-t" x="713" y="370" style="fill:#a27b48">9</text></g>
+</svg></figure>
+    <p class="plans-note">Plán je zjednodušený a pohľad je zhora. Šípky ukazujú, odkiaľ na miesta príjazdu.</p>
+  </div>
+</section>
+
+<section class="band band-light" id="pravidla">
+  <div class="wrap">
+    <div class="band-head"><p class="eyebrow">Aby sa zmestil každý</p><h2>Ako parkovať</h2></div>
+    <div class="pov-karty">
+      <article class="pov-karta"><h3>Apartmán — miesta 1 a 2</h3><p>Miesta 1 a 2 pred domom sú prednostne pre hostí apartmánu. Prichádza sa na ne priamo z miestnej komunikácie, zaparkujte čelom k domu.</p></article>
+      <article class="pov-karta"><h3>Ďalšie miesta 3 až 9</h3><p>Ostatné miesta využívajú hostia podľa potreby: 3 a 4 pred domom, 5 a 6 pri bočnej stene domu a 7 až 9 na dvore. Na dvor sa vchádza z ulice Andreja Pavču.</p></article>
+      <article class="pov-karta"><h3>Nie ste si istí?</h3><p>Zavolajte nám na <a href="tel:+421911392233">+421 911 392 233</a> a ukážeme vám, kam auto dať.</p></article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img class="foot-logo" src="img/logo-cierne.png" alt="" width="760" height="541">
+    <span><a href="/" style="color:inherit">← Späť na všetky objekty</a> · Andreja Pavču 476, 027 32 Habovka</span>
+    <a class="foot-pov" href="povinnosti.html">Povinnosti hostí a online registrácia</a>
+    <nav class="soc" aria-label="Sociálne siete"><a href="https://www.facebook.com/profile.php?id=61553026911026" target="_blank" rel="noopener" aria-label="Jamy House na Facebooku" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg><span>Facebook</span></a><a href="https://www.instagram.com/jamyresort/" target="_blank" rel="noopener" aria-label="Jamy Resort na Instagrame" title="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38A5.86 5.86 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12a5.86 5.86 0 0 0 2.13 1.39c.76.29 1.64.5 2.91.55C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.55a5.86 5.86 0 0 0 2.12-1.39 5.86 5.86 0 0 0 1.39-2.12c.29-.76.5-1.64.55-2.91.06-1.28.08-1.69.08-4.95s-.01-3.67-.08-4.95c-.06-1.27-.26-2.15-.55-2.91a5.86 5.86 0 0 0-1.39-2.13A5.86 5.86 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg><span>Instagram</span></a></nav>
+  </div>
+</footer>
+
+<script src="preklady.js"></script>
+<script src="jamy.js"></script>
+<script>
+(function () {
+  var obal = document.querySelector('.pk-obal');
+  document.querySelectorAll('.pk-leg').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var g = obal.dataset.zv === b.dataset.g ? '' : b.dataset.g;
+      obal.dataset.zv = g;
+      document.querySelectorAll('.pk-leg').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.g === g ? 'true' : 'false'); });
+    });
+  });
+})();
+</script>
+</html>

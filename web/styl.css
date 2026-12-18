@@ -472,7 +472,7 @@ dialog.dopyt h3{font-size:1.25rem;padding-right:2rem}
 .card-cta a.tel-link{white-space:nowrap}
 .card-cta{flex-wrap:wrap;row-gap:.6rem}
 @media (max-width:420px){.nav-sauna{padding:.38rem .7rem .38rem .6rem;font-size:.8rem}.nav .wrap{gap:.5rem}.nav .brand span{font-size:.8rem}}
-@media (max-width:360px){.nav-sauna span{display:none}.nav-sauna{padding:.42rem}}
+@media (max-width:460px){.nav-sauna span{display:none}.nav-sauna{padding:.42rem}}
 @media (max-width:860px){.nav-sauna{margin-left:auto}}
 .sa-cena{font-size:1rem;padding:.55rem .75rem;border-radius:8px;background:var(--surface-2);margin-top:.2rem}
 .sa-cena b{font-size:1.15rem}.sa-cena span{color:var(--muted);font-size:.85rem}
@@ -622,3 +622,42 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 .nav-pov:hover,.nav-pov[aria-current]{background:#755a31;color:#fff}
 .ik-par{display:block;transform:translateY(1px)}
 @media (max-width:420px){.nav-pov{width:32px;height:32px;font-size:17px}}
+
+/* tlačidlo P (parkovanie) v hornej lište — medzinárodná značka */
+.nav-park{display:inline-flex;align-items:center;gap:.35rem;flex:none;height:35px;padding:0 .6rem 0 .45rem;border-radius:7px;background:#1f5fbf;color:#fff;text-decoration:none;font:700 21px/1 Arial,Helvetica,sans-serif;margin-right:-.4rem;box-shadow:inset 0 0 0 2px #fff,0 0 0 1px #1f5fbf}
+.nav-ik{display:inline-flex;align-items:center;gap:.45rem;flex:none;margin-right:-.4rem}
+.nav-ik .nav-pov,.nav-ik .nav-park{margin-right:0}
+.nav-park:hover,.nav-park[aria-current]{background:#174a95}
+.nav-park span{display:block;transform:translateY(1px)}
+.nav-park .pk-sl{font-size:11.5px;letter-spacing:.08em;transform:translateY(1.5px)}
+@media (max-width:420px){.nav-park{height:32px;font-size:19px;padding:0 .45rem 0 .35rem;gap:.25rem}.nav-park .pk-sl{font-size:10px;letter-spacing:.04em}}
+
+/* ---------- parkovanie ---------- */
+.pk-legenda{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.pk-leg{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:.4rem 1rem .4rem .5rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem;cursor:pointer}
+.pk-leg i{width:30px;height:30px;border-radius:50%;flex:none}
+.pk-leg b{font-weight:600}
+.pk-leg[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.pk-leg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-obal{margin:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#e3ead6}
+.pk-plan{display:block;width:100%;height:auto}
+.pk-cesta{fill:#c9c9c4}
+.pk-cesta-t{font:500 22px/1 var(--body,sans-serif);fill:#6f6f6a;text-anchor:middle;letter-spacing:.04em}
+.pk-dom path{fill:#3b3d40}
+.pk-dom text{font:600 34px/1 var(--display,sans-serif);fill:#fff;text-anchor:middle;letter-spacing:.12em}
+.pk-dom text.pk-dom-m{font:400 22px/1 var(--body,sans-serif);letter-spacing:.02em;fill:#d9d6cf}
+.pk-vchod circle{fill:#fff;stroke:#1d1712;stroke-width:2}
+.pk-vchod text{font:700 18px/1 sans-serif;fill:#1d1712;text-anchor:middle}
+.pk-pop{font:500 20px/1 var(--body,sans-serif);fill:#1d1712}
+.pk-sipka{fill:none;stroke:#1d1712;stroke-width:6;stroke-dasharray:14 10;stroke-linecap:round}
+.pk-ciara{fill:rgba(255,255,255,.55);stroke:#fff;stroke-width:4;stroke-dasharray:10 6}
+.pk-c{fill:#fff;stroke-width:4}
+.pk-t{font:700 21px/1 var(--body,sans-serif);text-anchor:middle}
+.pk-miesto{transition:opacity .25s}
+.pk-obal[data-zv=apartman] .pk-miesto:not([data-g=apartman]),
+.pk-obal[data-zv=penzion] .pk-miesto:not([data-g=penzion]){opacity:.2}
+@media (prefers-reduced-motion:reduce){.pk-miesto{transition:none}}
+/* úzky mobil: v lište sa nezmestí aj názov — ostane logo */
+@media (max-width:440px){.nav .brand span{display:none}}
+.nav .brand{flex:none}
+@media (max-width:480px){.nav .call{display:none}}
