@@ -841,4 +841,8 @@ window.JAMY_PREKLADY = {
   "Účet (IBAN)": ["Konto (IBAN)", "Account (IBAN)"],
   "Príjemca": ["Odbiorca", "Recipient"],
   "Správa pre prijímateľa": ["Tytuł przelewu", "Payment note"],
+  "Odkaz s touto sumou môžete poslať hosťovi — otvorí sa mu rovno QR kód.": ["Link z tą kwotą możesz wysłać gościowi — od razu otworzy mu się kod QR.", "You can send a link with this amount to a guest — it opens straight to the QR code."],
+  "Poslať cez WhatsApp": ["Wyślij przez WhatsApp", "Send via WhatsApp"],
+  "Kopírovať odkaz": ["Kopiuj link", "Copy link"],
+  "Skopírované ✓": ["Skopiowano ✓", "Copied ✓"],
 };

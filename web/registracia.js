@@ -756,6 +756,35 @@
     kresli();
   });
   f.noci.addEventListener('input', function () { f.noci.dataset.zmenene = '1'; });
+  /* odkaz pre konkrétneho hosťa: povinnosti.html?dan=64&meno=Priezvisko#dan */
+  var q = new URLSearchParams(location.search);
+  if (q.get('dan')) { f.suma.value = String(Math.min(5000, cislo(q.get('dan')))); sumaRucne = true; }
+  if (q.get('meno')) f.meno.value = q.get('meno').slice(0, 40);
+  if (q.get('dan') && location.hash !== '#dan') setTimeout(function () { document.getElementById('dan').scrollIntoView(); }, 300);
+  function odkaz() {
+    var u = new URL(location.href.split('#')[0].split('?')[0]), suma = cislo(f.suma.value);
+    if (suma) u.searchParams.set('dan', String(Math.round(suma * 100) / 100));
+    if (f.meno.value.trim()) u.searchParams.set('meno', f.meno.value.trim());
+    return u.toString() + '#dan';
+  }
+  var zdielaj = document.createElement('div');
+  zdielaj.className = 'dan-zdielaj';
+  zdielaj.innerHTML = '<p>' + esc(tr('Odkaz s touto sumou môžete poslať hosťovi — otvorí sa mu rovno QR kód.')) + '</p>' +
+    '<a class="btn dan-wa" target="_blank" rel="noopener">' + esc(tr('Poslať cez WhatsApp')) + '</a>' +
+    '<button type="button" class="btn dan-kopia">' + esc(tr('Kopírovať odkaz')) + '</button>';
+  f.appendChild(zdielaj);
+  var wa = zdielaj.querySelector('.dan-wa'), kop = zdielaj.querySelector('.dan-kopia');
+  function obnovOdkaz() {
+    var t = tr('Daň za ubytovanie') + (cislo(f.suma.value) ? ' (' + eur(cislo(f.suma.value)) + ')' : '') + ': ' + odkaz();
+    wa.href = 'https://wa.me/?text=' + encodeURIComponent(t);
+  }
+  f.addEventListener('input', obnovOdkaz);
+  kop.addEventListener('click', function () {
+    var u = odkaz(), hotovo = function () { kop.textContent = tr('Skopírované ✓'); setTimeout(function () { kop.textContent = tr('Kopírovať odkaz'); }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(u).then(hotovo, function () { window.prompt('', u); });
+    else window.prompt('', u);
+  });
   document.addEventListener('jamy-jazyk', kresli);
   kresli();
+  obnovOdkaz();
 })();

@@ -811,3 +811,5 @@ html.sken-otvorene,html.sken-otvorene body{overflow:hidden}
 .dan-platba dl{grid-template-columns:minmax(0,1fr);gap:0}
 .dan-platba dt{font-size:.8rem;margin-top:.5rem}
 .dan-platba dd{margin:0}
+.dan-zdielaj{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+.dan-zdielaj p{flex-basis:100%;font-size:.88rem;color:var(--muted)}
