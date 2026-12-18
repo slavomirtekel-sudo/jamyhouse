@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Inter+Tight:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styl.css">
+<link rel="stylesheet" href="izby.css">
 
 <header class="nav" data-objekt="horska-chata">
   <div class="wrap">
@@ -67,7 +68,8 @@
 <section class="band" id="galeria" style="padding-top:0">
   <div class="wrap">
     <div class="band-head"><p class="eyebrow">Fotogaléria</p><h2>Fotky z tohto poschodia</h2></div>
-    <div class="gal" id="gal"><button type="button" class="wide pos-plan-tile" data-i="0"><img src="img/pod/pod-1-poschodie-zhora.jpg" alt="Pôdorys — 1. poschodie" loading="lazy" decoding="async"></button><button type="button" data-i="1"><img src="img/p/g-deluxe.jpg" alt="Izba Deluxe s manželskou posteľou a pripravenými uterákmi" loading="lazy" decoding="async"></button><button type="button" data-i="2"><img src="img/p/g-izba2.jpg" alt="Dvojlôžková izba s bielym povlečením a televízorom" loading="lazy" decoding="async"></button><button type="button" data-i="3"><img src="img/p/g-izba3.jpg" alt="Izba s kreslom a dreveným pultom pri posteli" loading="lazy" decoding="async"></button><button type="button" data-i="4"><img src="img/p/g-izba4.jpg" alt="Izba s toaletným stolíkom a kreslom" loading="lazy" decoding="async"></button><button type="button" data-i="5"><img src="img/p/g-izba5.jpg" alt="Izba s veľkým oknom, televízorom a posedením" loading="lazy" decoding="async"></button><button type="button" data-i="6"><img src="img/p/g-kupelna1.jpg" alt="Kúpeľňa s okrúhlym zrkadlom a dreveným pultom" loading="lazy" decoding="async"></button><button type="button" data-i="7"><img src="img/p/g-kupelna2.jpg" alt="Kúpeľňa so sprchovým kútom a umývadlom" loading="lazy" decoding="async"></button></div>
+    <p class="izby-tip">Kliknite na miestnosť v pôdoryse a zobrazí sa jej fotka.</p>
+    <div class="izby-obal"><script type="application/json" class="izby-data">{"plan": "img/pod/pod-1-poschodie-zhora.jpg", "w": 1600, "h": 746, "alt": "Pôdorys 1. poschodia zhora", "prva": "izba3", "izby": [{"id": "izba1", "nazov": "Izba 1 · rodinná (3 lôžka)", "body": "40,38 705,38 705,300 40,300", "fotky": ["img/p/g-izba3.jpg", "img/p/g-kupelna1.jpg"]}, {"id": "izba2", "nazov": "Izba 2 · rodinná (3 lôžka)", "body": "40,300 712,300 712,582 40,582", "fotky": ["img/p/g-izba5.jpg", "img/p/g-kupelna1.jpg"]}, {"id": "izba3", "nazov": "Izba 3 · Deluxe (2 lôžka)", "body": "858,38 1390,38 1390,305 858,305", "fotky": ["img/p/g-deluxe.jpg", "img/p/g-izba2.jpg", "img/p/g-kupelna2.jpg"]}, {"id": "izba4", "nazov": "Izba 4 · Deluxe (2 lôžka)", "body": "858,305 1390,305 1390,580 858,580", "fotky": ["img/p/g-izba4.jpg", "img/p/g-kupelna2.jpg"]}, {"id": "chodba", "nazov": "Chodba a schodisko", "body": "705,38 858,38 858,582 705,582", "fotky": []}, {"id": "balkon", "nazov": "Balkón", "body": "1390,38 1545,38 1545,580 1390,580", "fotky": []}]}</script></div>
   </div>
 </section>
 
@@ -154,6 +156,7 @@
   }, { passive: true });
 })();
 </script>
+<script src="izby.js"></script>
 <script src="otacanie.js"></script>
 <script src="preklady.js"></script>
 <script src="jamy.js"></script>

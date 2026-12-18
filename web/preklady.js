@@ -777,4 +777,11 @@ window.JAMY_PREKLADY = {
   "Zadná strana": ["Tył", "Back side"],
   "Odfoťte zblízka prednú aj zadnú stranu občianskeho preukazu, v ľubovoľnom poradí. Pri pase stačí strana s fotkou. Údaje sa vyplnia samy — skontrolujte ich. Fotky zostanú iba vo vašom telefóne, nikam sa neposielajú.": ["Zróbcie z bliska zdjęcia przodu i tyłu dowodu osobistego, w dowolnej kolejności. W przypadku paszportu wystarczy strona ze zdjęciem. Dane uzupełnią się same — prosimy je sprawdzić. Zdjęcia zostają tylko w waszym telefonie, nigdzie nie są wysyłane.", "Take close-up photos of the front and back of your ID card, in any order. For a passport, the photo page is enough. The details fill in automatically — please check them. The photos stay on your phone and are not sent anywhere."],
   "Fotka načítaná. Odfoťte ešte zadnú stranu — tú, kde sú dole tri riadky so znakmi <<<.": ["Zdjęcie wczytane. Zróbcie jeszcze zdjęcie tyłu — tej strony, na której na dole są trzy wiersze ze znakami <<<.", "Photo read. Please also photograph the back — the side with three lines of <<< characters at the bottom."],
+  "Izba 1 · rodinná (3 lôžka)": ["Pokój 1 · rodzinny (3 łóżka)", "Room 1 · family (3 beds)"],
+  "Izba 2 · rodinná (3 lôžka)": ["Pokój 2 · rodzinny (3 łóżka)", "Room 2 · family (3 beds)"],
+  "Izba 3 · Deluxe (2 lôžka)": ["Pokój 3 · Deluxe (2 łóżka)", "Room 3 · Deluxe (2 beds)"],
+  "Izba 4 · Deluxe (2 lôžka)": ["Pokój 4 · Deluxe (2 łóżka)", "Room 4 · Deluxe (2 beds)"],
+  "Chodba a schodisko": ["Korytarz i schody", "Hallway and stairs"],
+  "Pôdorys 1. poschodia zhora": ["Rzut 1. piętra z góry", "First floor plan from above"],
+  "Balkón": ["Balkon", "Balcony"],
 };
