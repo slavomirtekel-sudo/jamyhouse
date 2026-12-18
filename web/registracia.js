@@ -705,3 +705,57 @@
   document.addEventListener('jamy-jazyk', pocitaj);
   pridajHosta();
 })();
+
+/* Úhrada miestnej dane: výpočet sumy a QR kód PAY by square (účet je v data-iban sekcie #dan). */
+(function () {
+  var box = document.querySelector('#dan .dan');
+  if (!box) return;
+  var IBAN = box.getAttribute('data-iban'), PRIJEMCA = box.getAttribute('data-prijemca');
+  var f = box.querySelector('.dan-form'), out = box.querySelector('.dan-platba'), vyp = box.querySelector('.dan-vypocet');
+  var SADZBA = 1, sumaRucne = false;
+  function tr(s) { return window.JamySk && JamySk.tr ? JamySk.tr(s) : s; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function cislo(v) { var n = parseFloat(String(v).replace(',', '.')); return isFinite(n) && n > 0 ? n : 0; }
+  function cele(v) { return Math.min(60, Math.floor(cislo(v))); }
+  function eur(n) { return n.toFixed(2).replace('.', ',').replace(',00', '') + ' €'; }
+  function bez(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 .\-]/g, '').trim(); }
+  function iban4(i) { return i.replace(/(.{4})/g, '$1 ').trim(); }
+  function kresli() {
+    var o = cele(f.osoby.value), n = cele(f.noci.value);
+    if (!sumaRucne) f.suma.value = String(o * n * SADZBA);
+    vyp.textContent = sumaRucne ? '' : o + ' × ' + n + ' × 1 € = ' + eur(o * n * SADZBA);
+    var suma = Math.round(Math.min(5000, cislo(f.suma.value)) * 100) / 100;
+    var sprava = ('Dan za ubytovanie ' + bez(f.meno.value)).trim().slice(0, 60);
+    if (!suma) { out.innerHTML = '<p class="sa-qr-text">' + esc(tr('Zadajte sumu a QR kód sa vytvorí sám.')) + '</p>'; return; }
+    var qr = '';
+    try { if (window.JamyPlatba) qr = JamyPlatba.qrSvg({ suma: suma, sprava: sprava, prijemca: PRIJEMCA, iban: IBAN }); } catch (e) { qr = ''; }
+    out.innerHTML = '<h4>' + esc(tr('Zaplaťte cez QR kód')) + '</h4>' +
+      (qr ? '<div class="sa-qr">' + qr + '<span class="sa-qr-suma">' + esc(eur(suma)) + '</span></div>' : '') +
+      '<p class="sa-qr-text">' + esc(tr('Naskenujte ho v bankovej aplikácii — suma aj údaje sa vyplnia samé. Alebo zadajte platbu ručne:')) + '</p>' +
+      '<dl><dt>' + esc(tr('Suma')) + '</dt><dd><b>' + esc(eur(suma)) + '</b></dd>' +
+      '<dt>' + esc(tr('Účet (IBAN)')) + '</dt><dd>' + esc(iban4(IBAN)) + '</dd>' +
+      '<dt>' + esc(tr('Príjemca')) + '</dt><dd>' + esc(PRIJEMCA) + '</dd>' +
+      '<dt>' + esc(tr('Správa pre prijímateľa')) + '</dt><dd>' + esc(sprava) + '</dd></dl>';
+  }
+  f.addEventListener('input', function (e) {
+    if (e.target.name === 'suma') sumaRucne = f.suma.value !== '';
+    else if (e.target.name === 'osoby' || e.target.name === 'noci') sumaRucne = false;
+    kresli();
+  });
+  f.addEventListener('submit', function (e) { e.preventDefault(); });
+  /* noci a priezvisko predvyplníme z registrácie, kým ich host sám nezmenil */
+  var reg = document.getElementById('registracia-form');
+  if (reg) reg.addEventListener('change', function () {
+    var a = reg.prichod && reg.prichod.value, b = reg.odchod && reg.odchod.value;
+    if (a && b && !f.noci.dataset.zmenene) {
+      var n = Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+      if (n > 0 && n <= 60) { f.noci.value = n; sumaRucne = false; }
+    }
+    var pr = reg.querySelector('[name="priezvisko"]');
+    if (pr && pr.value && !f.meno.value) f.meno.value = pr.value;
+    kresli();
+  });
+  f.noci.addEventListener('input', function () { f.noci.dataset.zmenene = '1'; });
+  document.addEventListener('jamy-jazyk', kresli);
+  kresli();
+})();

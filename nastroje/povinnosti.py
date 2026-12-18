@@ -74,12 +74,37 @@ POVINNOSTI = [
 ]
 karty = ''.join('<article class="pov-karta"><h3>%s</h3><p>%s</p></article>' % p for p in POVINNOSTI)
 
+# Účet na úhradu miestnej dane (iný ako pri saune). Kým je prázdny, sekcia sa na stránke nezobrazí.
+DAN_IBAN = ''
+DAN_PRIJEMCA = ''
+
+DAN = '' if not DAN_IBAN else '''
+<section class="band" id="dan">
+  <div class="wrap">
+    <div class="band-head"><p class="eyebrow">Platba</p><h2>Úhrada miestnej dane</h2>
+      <p>Daň za ubytovanie je 1 € za osobu a noc. Deti do 15 rokov, seniori nad 70 rokov a držitelia preukazu ZŤP alebo ZŤP/S ju neplatia. Zadajte počet osôb a nocí alebo rovno sumu — QR kód na platbu sa vytvorí sám.</p></div>
+    <div class="dan" data-iban="''' + DAN_IBAN + '''" data-prijemca="''' + DAN_PRIJEMCA + '''">
+      <form class="dan-form" novalidate>
+        <div class="dan-mriezka">
+          <label class="sa-pole">Počet platiacich osôb<input name="osoby" type="number" inputmode="numeric" min="0" max="60" step="1" value="2"></label>
+          <label class="sa-pole">Počet nocí<input name="noci" type="number" inputmode="numeric" min="0" max="60" step="1" value="1"></label>
+          <label class="sa-pole dan-suma">Suma na úhradu (€)<input name="suma" type="number" inputmode="decimal" min="0" max="5000" step="0.01" value="2"></label>
+          <label class="sa-pole">Priezvisko (do správy pre prijímateľa)<input name="meno" type="text" autocomplete="family-name" maxlength="40"></label>
+        </div>
+        <p class="dan-vypocet" aria-live="polite"></p>
+      </form>
+      <div class="dan-platba sa-platba" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+'''
+
 STRANA = HEAD + '''<title>Povinnosti hostí a online registrácia — Jamy House</title>
 <meta name="description" content="Online registrácia hostí Jamy House v Habovke — zápis do knihy ubytovaných, hlásenie pobytu cudzincov a daň za ubytovanie.">
 ''' + LINKY + '''<header class="nav">
   <div class="wrap">
     <a class="brand" href="/"><img src="img/znacka-cierna.png" alt="" width="190" height="140"><span>JAMY HOUSE</span></a>
-    <nav><a href="#povinnosti">Povinnosti</a><a href="#registracia">Registrácia</a><a href="#osobne-udaje">Osobné údaje</a></nav>
+    <nav><a href="#povinnosti">Povinnosti</a><a href="#registracia">Registrácia</a>''' + ('<a href="#dan">Miestna daň</a>' if DAN_IBAN else '') + '''<a href="#osobne-udaje">Osobné údaje</a></nav>
     ''' + SAUNA + '''
     <a class="call" href="tel:+421911392233">+421 911 392 233</a>
     <span class="nav-ik">''' + NAV + POV + PARK + '''</span>
@@ -135,7 +160,7 @@ STRANA = HEAD + '''<title>Povinnosti hostí a online registrácia — Jamy House
   </div>
 </section>
 
-<section class="band" id="osobne-udaje">
+''' + DAN + '''<section class="band" id="osobne-udaje">
   <div class="wrap pov-gdpr">
     <div class="band-head"><p class="eyebrow">GDPR</p><h2>Ochrana osobných údajov</h2></div>
     <dl>
@@ -155,7 +180,7 @@ STRANA = HEAD + '''<title>Povinnosti hostí a online registrácia — Jamy House
 
 <script src="preklady.js"></script>
 <script src="jamy.js"></script>
-<script src="mrz.js"></script>
+''' + ('<script src="platba-qr.js"></script>\n' if DAN_IBAN else '') + '''<script src="mrz.js"></script>
 <script src="registracia.js"></script>
 </html>
 '''
