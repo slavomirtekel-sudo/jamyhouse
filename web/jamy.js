@@ -602,6 +602,18 @@
   }
 })();
 
+/* Vianočná výzdoba (vianoce.js): sama sa zapne od 1. 12. do 6. 1.
+   Skúška mimo sezóny: ?vianoce=1 za adresou, vypnutie: ?vianoce=0. */
+(function () {
+  var d = new Date(), m = d.getMonth() + 1, q = /[?&]vianoce=([01])/.exec(location.search);
+  var sezona = m === 12 || (m === 1 && d.getDate() <= 6);
+  if (!(q ? q[1] === '1' : sezona)) return;
+  var ja = document.querySelector('script[src*="jamy.js"]');
+  var sc = document.createElement('script');
+  sc.src = (ja ? ja.getAttribute('src').replace(/jamy\.js.*$/, '') : '') + 'vianoce.js?v=1';
+  document.body.appendChild(sc);
+})();
+
 /* navigácia v hornej lište: ponuka Google Maps / Waze / Apple Mapy */
 (function () {
   document.querySelectorAll('.nav-nav').forEach(function (b) {

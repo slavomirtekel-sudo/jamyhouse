@@ -54,6 +54,7 @@ jobs:
           V=$(echo "${{ github.sha }}" | cut -c1-8)
           sed -i -E "s#(src|href)=\"(jamy\.js|preklady\.js|styl\.css|sauna\.js|app\.js|platba-qr\.js|otacanie\.js|mrz\.js|registracia\.js|izby\.js|izby\.css)(\?v=[^\"]*)?\"#\1=\"\2?v=$V\"#g" web/*.html web/sprava/*.html
           sed -i -E "s#/uprava\.js\?v=[^']*#/uprava.js?v=$V#" web/jamy.js
+          sed -i -E "s#vianoce\.js\?v=[^']*#vianoce.js?v=$V#" web/jamy.js
           grep -ho '\(jamy\.js\|preklady\.js\|styl\.css\|sauna\.js\|app\.js\)?v=[0-9a-f]*' web/*.html web/sprava/*.html | sort | uniq -c
 
       # Nahrávanie cez curl (FTPS s overeným certifikátom). Websupport zhadzoval
