@@ -498,7 +498,7 @@
     fotoTl.querySelector('span').textContent = T('Odfotiť');
     fotoTl.querySelector('input').addEventListener('change', function (e) {
       var f = e.target.files && e.target.files[0];
-      var kt = faza === 'mrz' ? 'mrz' : 'druha';
+      var kt = faza === 'mrz' || faza === 'adresa' ? 'mrz' : 'druha';
       e.target.value = '';
       if (!f) return;
       koniec('');
@@ -507,7 +507,7 @@
     function diagnoza(x) { diagEl.textContent = (video.videoWidth || 0) + '×' + (video.videoHeight || 0) + ' · ' + faza + ' ' + pokusy + (x ? ' · ' + x : ''); }
     document.body.appendChild(o);
     document.documentElement.classList.add('sken-otvorene');
-    var bezi = true, stream = null, faza = 'mrz', pokusy = 0;
+    var bezi = true, stream = null, faza = 'prva', pokusy = 0;
     function napis(k, s) { krokEl.textContent = T(k); stavEl.textContent = s ? T(s) : ''; }
     function koniec(sprava, trieda) {
       if (!bezi) return;
@@ -522,15 +522,31 @@
       koniec(st.v ? 'Načítané — skontrolujte údaje, najmä mäkčene a dĺžne v mene.' : '');
     });
     preskoc.addEventListener('click', function () {
-      if (faza === 'adresa') { faza = 'predna'; pokusy = 0; return predna0(); }
+      if (faza === 'prva') { pokusy = 0; return zadna0(); }
+      if (faza === 'adresa') return poZadnej();
       koniec('Načítané — skontrolujte údaje, najmä mäkčene a dĺžne v mene.');
     });
     function predna0() {
       o.classList.add('predna');
       preskoc.hidden = false;
-      napis('Teraz otočte preukaz — ukážte prednú stranu s fotkou.', 'Doplní sa meno s mäkčeňmi a dĺžňami.');
+      napis('Ešte raz ukážte prednú stranu s fotkou.', 'Doplní sa meno s mäkčeňmi a dĺžňami.');
     }
-    napis('Ukážte zadnú stranu preukazu s riadkami <<< dole. Pri pase stranu s fotkou.', 'Pripravujem čítačku dokladov… (prvýkrát to môže trvať aj pol minúty)');
+    function zadna0() {
+      faza = 'mrz'; pokusy = 0;
+      o.classList.remove('predna');
+      preskoc.hidden = true;
+      napis('Teraz otočte preukaz — ukážte zadnú stranu s riadkami <<< dole.', 'Načíta sa dátum narodenia, číslo dokladu a adresa.');
+    }
+    /* po zadnej strane: ak predná strana nepotvrdila meno, ešte raz si ju vypýtame */
+    function poZadnej() {
+      var meno = st.v && (st.v.priezvisko || st.v.meno);
+      var potvrdene = st.texty.some(function (t) { return !/<<|<[A-Z0-9]</.test(t) && (obsahuje(t, st.v && st.v.priezvisko) || obsahuje(t, st.v && st.v.meno)); });
+      if (!meno || potvrdene) return koniec('Načítané — skontrolujte údaje, najmä mäkčene a dĺžne v mene.');
+      faza = 'predna'; pokusy = 0; predna0();
+    }
+    o.classList.add('predna');
+    preskoc.hidden = true;
+    napis('Ukážte prednú stranu preukazu s fotkou. Pri pase stranu s fotkou.', 'Pripravujem čítačku dokladov… (prvýkrát to môže trvať aj pol minúty)');
     worker('mrz'); worker('slk');
 
     function snimka() {
@@ -554,8 +570,8 @@
       var v = r.v && r.v.cisloOk && r.v.narodenieOk ? r.v : null;
       if (!v) {
         pokusy++;
-        if (pokusy >= 3) fotoTl.classList.add('vyrazne');
-        stavEl.textContent = T(pokusy >= 3
+        if (pokusy >= 6) fotoTl.classList.add('vyrazne');
+        stavEl.textContent = T(pokusy >= 6
           ? 'Otočte preukaz na stranu s riadkami <<< a priblížte ho, aby boli ostré. Ak to nejde, ťuknite na Odfotiť.'
           : 'Hľadám riadky <<<… držte doklad v rámčeku a nehýbte ním.');
         return;
@@ -575,7 +591,7 @@
         if (!x.adr && sekcia && !sekcia.hidden) {
           faza = 'adresa'; preskoc.hidden = false;
           napis('Ešte chvíľu držte zadnú stranu — čítam adresu.', '');
-        } else { faza = 'predna'; predna0(); }
+        } else poZadnej();
       });
     }
     function adr(d) {
@@ -583,7 +599,7 @@
       if (st.texty.length > 8) st.texty.splice(1, 1);
       var x = dopln(h, st);
       pokusy++;
-      if (x.adr || pokusy >= 4) { faza = 'predna'; pokusy = 0; predna0(); }
+      if (x.adr || pokusy >= 4) poZadnej();
     }
     function predna(d) {
       // zadná strana má meno v riadkoch <<< — za prednú berieme len text bez nich
@@ -600,12 +616,31 @@
       pokusy++;
       stavEl.textContent = T(pokusy >= 3 ? 'Priblížte prednú stranu a vyhnite sa odleskom. Alebo ťuknite na Preskočiť.' : 'Čítam meno…');
     }
+    /* prvá strana: predná s fotkou. Ak je na nej MRZ (pas), čítame ju rovno ako zadnú. */
+    function prva(d, c) {
+      if (/<<|<[A-Z0-9]</.test(d.text)) { faza = 'mrz'; pokusy = 0; return citaj(c, function () {}, true).then(zadna); }
+      var t = bez(d.text).toUpperCase();
+      var kluc = /PRIEZVISKO|SURNAME|NAZWISKO|PRIJMENI|MENO|GIVEN|IMIONA|JMENO|OBCIANSK|IDENTITY|DOWOD|PREUKAZ|REPUBLIKA|SLOVENSK|DATUM|NARODEN|BIRTH|URODZ/.test(t);
+      var udaj = /\d{1,2}\s?[.\/]\s?\d{1,2}\s?[.\/]\s?\d{4}/.test(d.text) || /\b[A-Z]{2}\s?\d{6}\b/.test(t);
+      if (kluc && udaj && d.text.replace(/\s+/g, '').length >= 30) {
+        st.texty.push(d.text);
+        if (st.v) dopln(h, st);
+        var hb = h.querySelector('.reg-foto[data-strana="druha"]'); if (hb) hb.classList.add('hotovo');
+        ram.classList.add('ok');
+        stavEl.textContent = T('Predná strana prečítaná.');
+        return new Promise(function (ok) { setTimeout(function () { ram.classList.remove('ok'); zadna0(); ok(); }, 700); });
+      }
+      pokusy++;
+      if (pokusy >= 3) { preskoc.hidden = false; fotoTl.classList.add('vyrazne'); }
+      stavEl.textContent = T(pokusy >= 3 ? 'Priblížte prednú stranu a vyhnite sa odleskom. Alebo ťuknite na Preskočiť.' : 'Čítam prednú stranu… držte doklad v rámčeku a nehýbte ním.');
+    }
     function krokuj() {
       if (!bezi) return;
       var c = snimka();
       if (!c) return setTimeout(krokuj, 300);
       var p = faza === 'mrz' ? citaj(c, function (k) { if (k === 'hladam' && !pokusy) stavEl.textContent = T('Hľadám riadky <<<… držte doklad v rámčeku a nehýbte ním.'); }, true).then(zadna)
-        : obrazok(c).then(function (im) { return textDokladu(vyrovnaj(im, uholTextu(im), 1800)); }).then(function (d) { if (window.__ocrLog) window.__ocrLog.push(d.text); return d; }).then(faza === 'adresa' ? adr : predna);
+        : obrazok(c).then(function (im) { return textDokladu(vyrovnaj(im, uholTextu(im), 1800)); }).then(function (d) { if (window.__ocrLog) window.__ocrLog.push(d.text); return d; })
+          .then(function (d) { return faza === 'prva' ? prva(d, c) : faza === 'adresa' ? adr(d) : predna(d); });
       p.then(function () { diagnoza((diag.kroky || []).join('-')); }, function (e) { diagnoza('! ' + String(e && (e.message || e)).slice(0, 60)); })
         .then(function () { c.width = c.height = 0; if (bezi) setTimeout(krokuj, 120); });
     }
