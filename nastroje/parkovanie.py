@@ -92,19 +92,19 @@ STRANA = HEAD + '''<title>Parkovanie — Jamy House Habovka</title>
   </div>
 </section>
 
-<section class="band" id="dom" style="padding-top:0">
-  <div class="wrap">
-    <div class="band-head"><p class="eyebrow">Jeden dom, dve ubytovania</p><h2>Kde je penzión a kde apartmán</h2></div>
-    <figure class="pk-obal pk-dom-foto">''' + DOM + '''</figure>
-    <p class="plans-note">Ľavá časť domu je Jamy House Penzión. Pravá časť od okien vyššie je Jamy House Apartmán.</p>
-  </div>
-</section>
-
 <section class="band" id="plan" style="padding-top:0">
   <div class="wrap">
     <div class="pk-legenda" role="group" aria-label="Zvýrazniť miesta">''' + legenda + '''</div>
     <figure class="pk-obal" data-zv="">''' + PLAN + '''</figure>
     <p class="plans-note">Pohľad z dronu zhora. Šípky ukazujú, odkiaľ na miesta príjazdu.</p>
+  </div>
+</section>
+
+<section class="band" id="dom" style="padding-top:0">
+  <div class="wrap">
+    <div class="band-head"><p class="eyebrow">Jeden dom, dve ubytovania</p><h2>Kde je penzión a kde apartmán</h2></div>
+    <figure class="pk-obal pk-dom-foto">''' + DOM + '''</figure>
+    <p class="plans-note">Ľavá časť domu je Jamy House Penzión. Pravá časť od okien vyššie je Jamy House Apartmán.</p>
   </div>
 </section>
 
