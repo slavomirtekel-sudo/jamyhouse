@@ -10,7 +10,7 @@
   var D = document, H = D.documentElement;
   var POKOJ = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var ZELANIE = 'Krásne Vianoce a šťastný nový rok';
-  var FARBY = ['#E5483B', '#F2B53A', '#3FA86A', '#4C9BE8'];
+  var FARBY = ['#FFC94D'];                        // svetielka: jedna teplá žltá
 
   /* ---------- štýly ---------- */
   var css =
@@ -81,7 +81,7 @@
         d += ' Q' + ((i + .5) * s).toFixed(1) + ',' + (1.5 + 2 * pr) + ' ' + ((i + 1) * s).toFixed(1) + ',1.5';
         for (j = 0; j < 3; j++) {
           t = (j + .5) / 3;
-          h += ziarovka((i + t) * s, 1.5 + 4 * pr * t * (1 - t), FARBY[k++ % 4]);
+          h += ziarovka((i + t) * s, 1.5 + 4 * pr * t * (1 - t), FARBY[k++ % FARBY.length]);
         }
       }
       el.innerHTML = '<svg width="' + w + '" height="30" viewBox="0 0 ' + w + ' 30">' +
@@ -129,7 +129,7 @@
         t = (j + .5) / n;
         x = (1 - t) * (1 - t) * x0 + 2 * t * (1 - t) * 100 + t * t * x1;
         yy = (1 - t) * (1 - t) * y0 + 2 * t * (1 - t) * cy + t * t * y1;
-        f = ['#FFE08A', '#FF6B5B', '#FFE08A', '#7CC4FF'][k++ % 4];
+        f = '#FFD27A'; k++;
         h += '<g class="vn-z"><circle class="vn-ziara" cx="' + x.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="7" fill="' + f + '"/>' +
           '<circle cx="' + x.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="2.3" fill="' + f + '"/></g>';
       }
