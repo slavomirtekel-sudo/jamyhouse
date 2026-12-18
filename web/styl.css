@@ -681,3 +681,10 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 @media (max-width:380px){.nav-ik{gap:.3rem}}
 @media (max-width:420px){.nav-park{padding:0 .5rem;font-size:.74rem;letter-spacing:0}.nav .wrap{gap:.35rem}.nav-ik{gap:.3rem}}
 @media (max-width:380px){.nav-nav,.nav-pov,.nav-sauna{width:30px;height:30px}.nav-sauna{padding:0;justify-content:center}.nav-park{height:30px;padding:0 .4rem;font-size:.7rem}.lang button{padding:.22rem .38rem}}
+/* horná lišta v dvoch riadkoch: hore logo a tlačidlá, pod tým odkazy */
+.nav nav a{white-space:nowrap}
+@media (min-width:861px){
+  .nav .wrap{flex-wrap:wrap;row-gap:.5rem;padding-bottom:.5rem}
+  .nav .wrap>nav{order:10;flex:0 0 100%;gap:2.2rem;padding-top:.5rem;border-top:1px solid var(--line)}
+  .nav-sauna{margin-left:auto}
+}
