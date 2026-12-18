@@ -741,4 +741,6 @@ window.JAMY_PREKLADY = {
   "Jeden dom, dve ubytovania": ["Jeden dom, dwa noclegi", "One house, two places to stay"],
   "Kde je penzión a kde apartmán": ["Gdzie jest pensjonat, a gdzie apartament", "Where the guesthouse and the apartment are"],
   "Ľavá časť domu je Jamy House Penzión. Pravá časť od okien vyššie je Jamy House Apartmán.": ["Lewa część domu to Jamy House Pensjonat. Prawa część od okien w górę to Jamy House Apartament.", "The left part of the house is the Jamy House Guesthouse. The right part, from the windows up, is the Jamy House Apartment."],
+  "Map & Parking": ["Mapa i parking", "Map & Parking"],
+  "Mapa a parkovanie": ["Mapa i parking", "Map and parking"],
 };
