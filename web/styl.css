@@ -624,13 +624,11 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 @media (max-width:420px){.nav-pov{width:32px;height:32px;font-size:17px}}
 
 /* tlačidlo P (parkovanie) v hornej lište — medzinárodná značka */
-.nav-park{display:inline-flex;align-items:center;gap:.35rem;flex:none;height:35px;padding:0 .6rem 0 .45rem;border-radius:7px;background:#1f5fbf;color:#fff;text-decoration:none;font:700 21px/1 Arial,Helvetica,sans-serif;margin-right:-.4rem;box-shadow:inset 0 0 0 2px #fff,0 0 0 1px #1f5fbf}
+.nav-park{display:inline-flex;align-items:center;flex:none;height:35px;padding:0 .85rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);text-decoration:none;font-size:.85rem;font-weight:600;letter-spacing:.01em;white-space:nowrap;margin-right:-.4rem}
 .nav-ik{display:inline-flex;align-items:center;gap:.45rem;flex:none;margin-right:-.4rem}
 .nav-ik .nav-pov,.nav-ik .nav-park{margin-right:0}
-.nav-park:hover,.nav-park[aria-current]{background:#174a95}
-.nav-park span{display:block;transform:translateY(1px)}
-.nav-park .pk-sl{font-size:11.5px;letter-spacing:.08em;transform:translateY(1.5px)}
-@media (max-width:420px){.nav-park{height:32px;font-size:19px;padding:0 .45rem 0 .35rem;gap:.25rem}.nav-park .pk-sl{font-size:10px;letter-spacing:.04em}}
+.nav-park:hover,.nav-park[aria-current]{background:var(--accent);color:#fff}
+@media (max-width:420px){.nav-park{height:32px;padding:0 .65rem;font-size:.8rem}}
 
 /* ---------- parkovanie ---------- */
 .pk-legenda{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}

@@ -735,5 +735,5 @@ window.JAMY_PREKLADY = {
   "Ostatné miesta využívajú hostia podľa potreby: 3 a 4 pred domom, 5 a 6 pri bočnej stene domu a 7 až 9 na dvore. Na dvor sa vchádza z ulice Andreja Pavču.": ["Pozostałe miejsca goście wykorzystują według potrzeby: 3 i 4 przed domem, 5 i 6 przy bocznej ścianie domu oraz 7 do 9 na podwórzu. Na podwórze wjeżdża się z ulicy Andreja Pavču.", "Guests use the other spaces as needed: 3 and 4 in front of the house, 5 and 6 along the side wall and 7 to 9 in the courtyard. The courtyard is entered from Andreja Pavču street."],
   "Penzión a ostatní": ["Pensjonat i pozostali", "Guesthouse and others"],
   "Ďalšie miesta 3 až 9": ["Pozostałe miejsca 3 do 9", "Other spaces 3 to 9"],
-  "PARKING": ["PARKING", "PARKING"],
+  "Parking": ["Parking", "Parking"],
 };
