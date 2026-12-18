@@ -209,15 +209,21 @@
       return t.length >= 12 && (t.match(/</g) || []).length >= 3;
     });
     if (!L.length) return null;
-    var x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0, vs = 0;
+    var x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0, vs = 0, cw = 0, hore = null;
     L.forEach(function (l) {
       x0 = Math.min(x0, l.bbox.x0); y0 = Math.min(y0, l.bbox.y0);
       x1 = Math.max(x1, l.bbox.x1); y1 = Math.max(y1, l.bbox.y1); vs += l.bbox.y1 - l.bbox.y0;
+      cw = Math.max(cw, (l.bbox.x1 - l.bbox.x0) / Math.max(1, cisty(l.text).length));
+      if (!hore || l.bbox.y0 < hore.bbox.y0) hore = l;
     });
+    // riadok sa často prečíta len po prvé znaky <<< — rámik roztiahni na celú dĺžku MRZ (30 znakov, pas 44)
+    var znakov = /^P/.test(cisty(hore.text)) ? 44 : 30;
+    x1 = Math.max(x1, x0 + znakov * cw * 1.05);
     return { x0: x0, y0: y0, x1: x1, y1: y1, vyska: vs / L.length, n: L.length };
   }
   function ramik(c, r) {
-    var mx = (r.x1 - r.x0) * 0.06 + r.vyska, my = r.vyska * 1.2;
+    // keď sa nenašli všetky riadky (prvý riadok OP má málo znakov <), zober aj riadok nad a pod
+    var mx = (r.x1 - r.x0) * 0.06 + r.vyska, my = r.vyska * (r.n >= 3 ? 1.2 : 2.8);
     var x = Math.max(0, r.x0 - mx), y = Math.max(0, r.y0 - my);
     var w = Math.min(c.width, r.x1 + mx) - x, h = Math.min(c.height, r.y1 + my) - y;
     return { x: x, y: y, w: w, h: h, vyska: r.vyska };
@@ -242,6 +248,7 @@
     var im, najlepsie = null, vysledok = {};
     diag = { t0: Date.now(), kroky: [] };
     function precitaj(text) {
+      if (window.__ocrLog) window.__ocrLog.push(text);
       var v = window.JamyMRZ && JamyMRZ.precitaj(text);
       if (v && (!najlepsie || v.skore > najlepsie.skore)) najlepsie = v;
       return v && v.cisloOk && v.narodenieOk ? v : null;
@@ -340,6 +347,8 @@
       if (!/[A-Za-z]/.test(cast)) return cast;
       var U = cast.toUpperCase();
       for (var i = 0; i < slova.length; i++) if (bez(slova[i]).toUpperCase() === U) return velke1(slova[i]);
+      // OCR niekedy pridá pred meno jeden znak navyše (napr. „CTEKEL“)
+      if (U.length > 3) for (i = 0; i < slova.length; i++) if (bez(slova[i]).toUpperCase() === U.slice(1)) return velke1(slova[i]);
       return cast;
     }).join('');
   }
@@ -370,6 +379,18 @@
         if (!o) o = ulica.replace(/\s*\d.*$/, '').trim();
         if (!/[A-Za-zÀ-ž]{2}/.test(o) || ulica.length > 60 || o.length > 50) continue;
         return { ulica: ulica, obec: o, psc: psc };
+      }
+    }
+    // štítok „Trvalý pobyt“ je na preukaze drobný a často sa neprečíta — hľadaj riadok „Ulica 123/4“ a obec nad ním
+    for (t = 0; t < texty.length; t++) {
+      if (!/<</.test(texty[t])) continue;  // len zadná strana OP
+      var R = texty[t].split(/\n/).map(function (x) { return x.trim(); });
+      for (var r = 1; r < R.length; r++) {
+        var u = R[r].replace(/\s+/g, ' ');
+        if (!/^[A-ZÀ-Ž][A-Za-zÀ-ž.\- ]{2,40} \d{1,5}[A-Za-z]?(\/\d{1,5}[A-Za-z]?)?$/.test(u)) continue;
+        var ob = R[r - 1].replace(/\s+/g, ' ');
+        if (!/^[A-ZÀ-Ž][A-Za-zÀ-ž.\- ]{1,40}$/.test(ob) || STITKY.test(bez(ob).toLowerCase())) continue;
+        return { ulica: u, obec: ob, psc: '' };
       }
     }
     return null;
@@ -408,14 +429,14 @@
       return textDokladu(r.c).then(function (d) { diag.kroky.push('T' + Math.round(d.confidence)); return d.text; }, function (e) { diag.kroky.push('T!'); return null; });
     }).then(function (text) {
       if (text) st.texty.push(text);
-      if (mrz) { st.v = mrz; hotovo('mrz'); }
-      else if (text && text.replace(/[^A-Za-zÀ-ž]/g, '').length > 40) hotovo('druha');
+      // tlačidlá sú rovnocenné — strana sa rozpozná podľa obsahu fotky
+      if (mrz) st.v = mrz;
+      if (mrz || (text && text.replace(/[^A-Za-zÀ-ž]/g, '').length > 40)) { hotovo(strana); st.fotiek = (st.fotiek || 0) + 1; }
       else return zle(st.v ? 'nic' : null);
       if (!st.v) {
-        if (strana === 'mrz') return zle('bez MRZ', 'Na tejto fotke nie sú riadky <<<. Odfoťte ešte stranu s riadkami <<<.');
         caka(false);
         stav.className = 'reg-stav ok';
-        stav.textContent = T('Druhá strana načítaná. Odfoťte ešte stranu s riadkami <<<.');
+        stav.textContent = T('Fotka načítaná. Odfoťte ešte zadnú stranu — tú, kde sú dole tri riadky so znakmi <<<.');
         return;
       }
       caka(false);
@@ -431,7 +452,7 @@
         if (adr.psc && !pole(h, 'psc').value) pole(h, 'psc').value = adr.psc;
       }
       stav.className = 'reg-stav ok';
-      var obeStrany = h.querySelector('.reg-foto[data-strana="druha"].hotovo') || v.druh === 'PAS';
+      var obeStrany = st.fotiek >= 2 || v.druh === 'PAS';
       stav.textContent = !(v.cisloOk && v.narodenieOk)
         ? T('Načítané len čiastočne — skontrolujte a opravte údaje, najmä číslo dokladu a dátum narodenia.')
         : obeStrany ? T('Načítané — skontrolujte údaje, najmä mäkčene a dĺžne v mene.')

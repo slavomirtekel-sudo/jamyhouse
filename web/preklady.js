@@ -773,4 +773,8 @@ window.JAMY_PREKLADY = {
   "Vstupná hala": ["Hol wejściowy", "Entrance hall"],
   "Podkrovná izba (5 lôžok)": ["Pokój na poddaszu (5 łóżek)", "Attic room (5 beds)"],
   "Druhá časť podkrovia (2 lôžka)": ["Druga część poddasza (2 łóżka)", "Second part of the attic (2 beds)"],
+  "Predná strana": ["Przód", "Front side"],
+  "Zadná strana": ["Tył", "Back side"],
+  "Odfoťte zblízka prednú aj zadnú stranu občianskeho preukazu, v ľubovoľnom poradí. Pri pase stačí strana s fotkou. Údaje sa vyplnia samy — skontrolujte ich. Fotky zostanú iba vo vašom telefóne, nikam sa neposielajú.": ["Zróbcie z bliska zdjęcia przodu i tyłu dowodu osobistego, w dowolnej kolejności. W przypadku paszportu wystarczy strona ze zdjęciem. Dane uzupełnią się same — prosimy je sprawdzić. Zdjęcia zostają tylko w waszym telefonie, nigdzie nie są wysyłane.", "Take close-up photos of the front and back of your ID card, in any order. For a passport, the photo page is enough. The details fill in automatically — please check them. The photos stay on your phone and are not sent anywhere."],
+  "Fotka načítaná. Odfoťte ešte zadnú stranu — tú, kde sú dole tri riadky so znakmi <<<.": ["Zdjęcie wczytane. Zróbcie jeszcze zdjęcie tyłu — tej strony, na której na dole są trzy wiersze ze znakami <<<.", "Photo read. Please also photograph the back — the side with three lines of <<< characters at the bottom."],
 };

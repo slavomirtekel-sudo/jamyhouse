@@ -116,6 +116,8 @@
     if (z > 0 && z <= 3) a = a.slice(z);
     var q = b.search(/[0-9]{6}/);
     if (q > 0 && q <= 2 && !/^[0-9OQDUILTZSBGA]{6}/.test(b)) b = b.slice(q);
+    // smeti za výplňou <<< a číslica pred menom (napr. „8TEKEL<<…“)
+    c3 = c3.replace(/(<{3,})[A-Z0-9]{1,2}$/, '$1').replace(/^[0-9]+(?=[A-Z]{2})/, '');
     b = dlzka(b, 30); c3 = dlzka(c3, 30);
     var c = cisloTD1(a, b);
     a = dlzka(a, 30);
@@ -133,7 +135,9 @@
   /* Z textu z OCR vyber riadky MRZ a prečítaj ich. Vráti null, ak sa nič nenašlo. */
   function precitaj(text) {
     var r = String(text || '').split(/\r?\n/).map(cistiRiadok).filter(function (x) {
-      return x.length >= 26 && (x.match(/</g) || []).length >= 2;
+      // aj skrátené riadky (koncové <<< OCR často nezachytí); prvé dva riadky OP majú málo znakov <
+      return x.length >= 26 && (x.match(/</g) || []).length >= 2 ||
+        x.length >= 20 && (/^[IACP][A-Z<][A-Z<]{3}[A-Z0-9<]{8}/.test(x) || /^[0-9]{7}[MFX<][0-9]{7}[A-Z<]{3}/.test(x) || (x.match(/</g) || []).length >= 3);
     });
     var naj = null, s = 0;
     function skus(v) { var k = skore(v); if (k > s) { s = k; naj = v; } }

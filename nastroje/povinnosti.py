@@ -22,11 +22,11 @@ HOST = '''<template id="reg-host">
   <fieldset class="reg-host">
     <legend><span>Hosť</span> <b class="reg-n">1</b></legend>
     <div class="reg-sken">
-      <label class="btn reg-foto" data-strana="mrz">''' + KAMERA + '''<span>Strana s riadkami &lt;&lt;&lt;</span><input type="file" accept="image/*" capture="environment"></label>
-      <label class="btn reg-foto" data-strana="druha">''' + KAMERA + '''<span>Druhá strana</span><input type="file" accept="image/*" capture="environment"></label>
+      <label class="btn reg-foto" data-strana="druha">''' + KAMERA + '''<span>Predná strana</span><input type="file" accept="image/*" capture="environment"></label>
+      <label class="btn reg-foto" data-strana="mrz">''' + KAMERA + '''<span>Zadná strana</span><input type="file" accept="image/*" capture="environment"></label>
       <span class="reg-stav" aria-live="polite"></span>
     </div>
-    <p class="reg-tip">Odfoťte zblízka obe strany občianskeho preukazu, v ľubovoľnom poradí. Pri pase stačí strana s fotkou. Údaje sa vyplnia samy — skontrolujte ich. Fotky zostanú iba vo vašom telefóne, nikam sa neposielajú.</p>
+    <p class="reg-tip">Odfoťte zblízka prednú aj zadnú stranu občianskeho preukazu, v ľubovoľnom poradí. Pri pase stačí strana s fotkou. Údaje sa vyplnia samy — skontrolujte ich. Fotky zostanú iba vo vašom telefóne, nikam sa neposielajú.</p>
     <div class="reg-mriezka">
       <label class="sa-pole">Meno<input name="meno" required autocomplete="off"></label>
       <label class="sa-pole">Priezvisko<input name="priezvisko" required autocomplete="off"></label>
