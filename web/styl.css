@@ -756,3 +756,10 @@ a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important
 .reg-foto.hotovo{background:#1f7a3a;border-color:#1f7a3a}
 .reg-foto.hotovo::after{content:"✓";margin-left:.1rem;font-weight:800}
 @media (max-width:520px){.reg-sken .reg-foto{flex:1 1 0;justify-content:center;padding-inline:.6rem;font-size:.9rem;text-align:center}}
+/* mobil: ponuka navigácie na celú šírku pod lištou (tlačidlo je vľavo, centrovaná by vytŕčala) */
+@media (max-width:860px){
+  .nav .wrap{position:relative}
+  .nav-navig{position:static}
+  .nav-navmenu{left:0;right:0;transform:none;min-width:0;top:calc(100% + 6px);margin-inline:max(16px,env(safe-area-inset-left,0px))}
+  .nav-navmenu a{min-height:48px;font-size:1.05rem}
+}
