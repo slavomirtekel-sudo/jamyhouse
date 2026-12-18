@@ -736,4 +736,6 @@ window.JAMY_PREKLADY = {
   "Penzión a ostatní": ["Pensjonat i pozostali", "Guesthouse and others"],
   "Ďalšie miesta 3 až 9": ["Pozostałe miejsca 3 do 9", "Other spaces 3 to 9"],
   "Parking": ["Parking", "Parking"],
+  "Kde zaparkovať v Jamy House v Habovke — letecký pohľad na areál s vyznačenými parkovacími miestami.": ["Gdzie zaparkować w Jamy House w Habovce — widok z lotu ptaka na teren z zaznaczonymi miejscami parkingowymi.", "Where to park at Jamy House in Habovka — an aerial view of the grounds with the parking spaces marked."],
+  "Pohľad z dronu zhora. Šípky ukazujú, odkiaľ na miesta príjazdu.": ["Widok z drona z góry. Strzałki pokazują, skąd wjechać na miejsca.", "Drone view from above. The arrows show where to drive in."],
 };
