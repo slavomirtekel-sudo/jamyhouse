@@ -314,10 +314,114 @@
     nastav();
   }
 
+
+  /* ---------- vianočná akcia na úvodnej stránke ----------
+     Okno sa ukáže raz za návštevu (po zatvorení ho otvorí tlačidlo v hlavnej fotke).
+     Po dátume AKCIA.do sa už neukazuje. Údaje akcie meňte tu. */
+  var AKCIA = { do: '2026-12-26', tel: '+421911392233', telText: '0911 392 233' };
+  function akcia() {
+    var dnes = new Date(), k = dnes.getFullYear() + '-' + ('0' + (dnes.getMonth() + 1)).slice(-2) + '-' + ('0' + dnes.getDate()).slice(-2);
+    if (k > AKCIA.do || !D.querySelector('.hero')) return;
+    var f = D.createElement('link');
+    f.rel = 'stylesheet';
+    f.href = 'https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@1,500&display=swap';
+    D.head.appendChild(f);
+    var c = D.createElement('style');
+    c.textContent =
+      '.vk-pozadie{position:fixed;inset:0;z-index:60;background:rgba(10,14,20,.62);display:flex;align-items:center;justify-content:center;' +
+        'padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));opacity:0;transition:opacity .35s}' +
+      '.vk-pozadie.vk-vidno{opacity:1}' +
+      '.vk-okno{position:relative;width:min(440px,100%);max-height:100%;overflow:auto;border-radius:18px;color:#F6F1E6;text-align:center;' +
+        'background:#18222c url(img/hero.jpg) 50% 40%/cover;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:translateY(14px);transition:transform .35s}' +
+      '.vk-vidno .vk-okno{transform:none}' +
+      '.vk-vnutro{padding:clamp(1.6rem,6vw,2.4rem) clamp(1.1rem,5vw,2rem) 1.6rem;background:linear-gradient(180deg,rgba(14,22,32,.72) 0%,rgba(14,22,32,.35) 34%,rgba(14,22,32,.55) 60%,rgba(14,22,32,.9) 100%)}' +
+      '.vk-zavri{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,14,20,.45);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}' +
+      '.vk-zavri:focus-visible,.vk-tl a:focus-visible{outline:2px solid #E9C46A;outline-offset:2px}' +
+      '.vk-hore{font:600 .72rem/1.3 var(--body);letter-spacing:.28em;text-transform:uppercase;color:#E2C27A;margin:0}' +
+      '.vk-hore::after{content:"";display:block;width:110px;height:1px;margin:.7rem auto 0;background:linear-gradient(90deg,transparent,#E2C27A,transparent)}' +
+      '.vk-nadpis{font:400 clamp(4rem,19vw,5.6rem)/1 "Great Vibes",cursive;color:#fff;margin:.3rem 0 0;text-shadow:0 4px 30px rgba(0,0,0,.5)}' +
+      '.vk-pod{font:italic 500 clamp(1.6rem,7vw,2rem)/1.1 "Cormorant Garamond",Georgia,serif;color:#fff;margin:.1rem 0 0}' +
+      '.vk-datum{font:500 .95rem/1.3 var(--body);letter-spacing:.22em;color:#F6F1E6;margin:.6rem 0 0}' +
+      '.vk-box{margin:clamp(4rem,22vw,7rem) 0 0;padding:1.1rem 1rem 1.2rem;border-radius:16px;border:1px solid rgba(255,255,255,.28);background:rgba(20,30,42,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}' +
+      '.vk-uvolnil{font:600 .7rem/1.3 var(--body);letter-spacing:.26em;text-transform:uppercase;color:#E2C27A;margin:0}' +
+      '.vk-cena{font:300 clamp(3.4rem,16vw,4.4rem)/1.05 var(--display);color:#fff;margin:.35rem 0 .2rem}' +
+      '.vk-cena i{font:italic 500 .62em/1 "Cormorant Garamond",Georgia,serif;margin-right:.25em}' +
+      '.vk-r{font-size:.88rem;line-height:1.5;color:#E8E3D8;margin:.15rem 0 0}' +
+      '.vk-r b{font-weight:500;color:#fff}' +
+      '.vk-dohoda{font:italic 500 1.05rem/1.3 "Cormorant Garamond",Georgia,serif;color:#E2C27A;margin:.5rem 0 0}' +
+      '.vk-tl{display:flex;flex-direction:column;gap:.55rem;margin-top:1.1rem}' +
+      '.vk-tl a{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;border-radius:999px;font:600 1.02rem/1.2 var(--body);text-decoration:none}' +
+      '.vk-tel{background:#fff;color:#16202a;font-size:1.2rem!important;letter-spacing:.03em}' +
+      '.vk-wa{background:#25D366;color:#fff}' +
+      '.vk-viac{color:#F6F1E6;border:1px solid rgba(255,255,255,.4)}' +
+      '.vk-tl svg{width:20px;height:20px;flex:none}' +
+      '.vk-web{font:500 .78rem/1 var(--body);letter-spacing:.3em;color:#D9D3C6;margin:1rem 0 0}' +
+      '.vk-otvor{display:inline-flex;align-items:center;gap:.5rem;margin:0 0 1rem;padding:.55rem 1rem;border-radius:999px;border:1px solid rgba(233,196,106,.7);' +
+        'background:rgba(14,20,28,.55);color:#F8E3AE;font:500 .92rem/1.2 var(--body);cursor:pointer;backdrop-filter:blur(4px)}' +
+      '.vk-otvor b{color:#fff;font-weight:600}' +
+      '.vk-otvor:focus-visible{outline:2px solid #E9C46A;outline-offset:2px}' +
+      'html.vk-otvorene{overflow:hidden}' +
+      '@media(prefers-reduced-motion:reduce){.vk-pozadie,.vk-okno{transition:none}}';
+    D.head.appendChild(c);
+
+    var wa = 'https://wa.me/421911392233?text=' + encodeURIComponent('Dobrý deň, mám záujem o vianočný pobyt so zľavou 30 %.');
+    var poz = D.createElement('div');
+    poz.className = 'vk-pozadie';
+    poz.hidden = true;
+    poz.innerHTML = '<div class="vk-okno" role="dialog" aria-modal="true" aria-labelledby="vk-nadpis">' +
+      '<button type="button" class="vk-zavri" aria-label="Zavrieť">×</button><div class="vk-vnutro">' +
+      '<p class="vk-hore">Jamy Resort Habovka</p>' +
+      '<p class="vk-nadpis" id="vk-nadpis">Vianoce</p><p class="vk-pod">pod Roháčmi</p>' +
+      '<div class="vk-box"><p class="vk-uvolnil">Vianočná zľava</p>' +
+      '<p class="vk-cena">−30 %</p>' +
+      '<p class="vk-r"><b>na vianočný pobyt</b></p>' +
+      '<p class="vk-dohoda">Zavolajte alebo napíšte — termín vám radi potvrdíme.</p></div>' +
+      '<div class="vk-tl"><a class="vk-tel" href="tel:' + AKCIA.tel + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span translate="no">' + AKCIA.telText + '</span></a>' +
+      '<a class="vk-wa" href="' + wa + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1a15 15 0 0 1-1.5-.6 11.9 11.9 0 0 1-4.6-4c-.3-.5-1-1.6-1-2.9s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>Napísať na WhatsApp</span></a>' +
+      '<a class="vk-viac" href="#ubytovanie">Pozrieť ubytovanie</a></div>' +
+      '<p class="vk-web" translate="no">WWW.JAMY.SK</p></div></div>';
+    D.body.appendChild(poz);
+    var okno = poz.querySelector('.vk-okno'), naposledy = null;
+    function otvor() {
+      naposledy = D.activeElement;
+      poz.hidden = false;
+      H.classList.add('vk-otvorene');
+      requestAnimationFrame(function () { poz.classList.add('vk-vidno'); });
+      poz.querySelector('.vk-zavri').focus({ preventScroll: true });
+    }
+    function zavri() {
+      poz.classList.remove('vk-vidno');
+      H.classList.remove('vk-otvorene');
+      setTimeout(function () { poz.hidden = true; }, POKOJ ? 0 : 350);
+      try { sessionStorage.setItem('jamy-akcia', '1'); } catch (e) {}
+      if (naposledy && naposledy.focus) naposledy.focus({ preventScroll: true });
+    }
+    poz.querySelector('.vk-zavri').addEventListener('click', zavri);
+    poz.querySelector('.vk-viac').addEventListener('click', zavri);
+    poz.addEventListener('click', function (e) { if (!okno.contains(e.target)) zavri(); });
+    D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !poz.hidden) zavri(); });
+
+    /* tlačidlo v hlavnej fotke na opätovné otvorenie */
+    var w = D.querySelector('.hero .wrap');
+    if (w) {
+      var b = D.createElement('button');
+      b.type = 'button';
+      b.className = 'vk-otvor';
+      b.innerHTML = '<span>Vianočný pobyt</span><b>−30 %</b>';
+      b.addEventListener('click', otvor);
+      var z = w.querySelector('.vn-zelanie');
+      w.insertBefore(b, z ? z.nextSibling : w.firstChild);
+    }
+    var bolo = false;
+    try { bolo = sessionStorage.getItem('jamy-akcia') === '1'; } catch (e) {}
+    if (!bolo && !/[?&]uprava\b/.test(location.search)) setTimeout(otvor, 900);
+  }
+
   function start() {
     svetla();
     scena();
     gombik(sneh());
+    akcia();
     if (window.JamySk && window.JamySk.preloz) { try { window.JamySk.preloz(); } catch (e) {} }
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();

@@ -853,4 +853,13 @@ window.JAMY_PREKLADY = {
   "Predná strana prečítaná.": ["Przednia strona odczytana.", "Front side read."],
   "Čítam prednú stranu… držte doklad v rámčeku a nehýbte ním.": ["Czytam przednią stronę… trzymaj dokument w ramce i nie ruszaj nim.", "Reading the front… keep the document in the frame and hold it still."],
   "Ešte raz ukážte prednú stranu s fotkou.": ["Pokaż jeszcze raz przednią stronę ze zdjęciem.", "Show the front with the photo once more."],
+  // --- vianočná akcia ---
+  "Penzión Jamy House": ["Pensjonat Jamy House", "Jamy House Guesthouse"],
+  "Vianoce": ["Boże Narodzenie", "Christmas"],
+  "pod Roháčmi": ["pod Rohaczami", "beneath the Roháče"],
+  "Vianočná zľava": ["Świąteczny rabat", "Christmas discount"],
+  "na vianočný pobyt": ["na pobyt świąteczny", "on your Christmas stay"],
+  "Zavolajte alebo napíšte — termín vám radi potvrdíme.": ["Zadzwoń lub napisz — chętnie potwierdzimy termin.", "Call or message us — we will gladly confirm your dates."],
+  "Pozrieť ubytovanie": ["Zobacz noclegi", "See accommodation"],
+  "Vianočný pobyt": ["Pobyt świąteczny", "Christmas stay"],
 };
