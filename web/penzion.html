@@ -23,6 +23,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Inter+Tight:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styl.css">
+<link rel="stylesheet" href="izby.css">
 
 <header class="nav" data-objekt="horska-chata">
   <div class="wrap">
@@ -83,11 +84,11 @@
           <dt>Kapacita</dt><dd>17 osôb</dd>
           <dt>Izby</dt><dd>5 izieb a otvorená spálňa</dd>
           <dt>Cena</dt><dd>od 300 € / objekt / noc<br>izba od 50 € / noc</dd>
-          <dt>Príchod</dt><dd>od 14:00</dd>
+          <dt>Príchod</dt><dd>od 15:00</dd>
           <dt>Odchod</dt><dd>do 10:00</dd>
           <dt>Parkovanie</dt><dd>zdarma v areáli</dd>
           <dt>Deti</dt><dd>detská postieľka do 2 rokov zdarma</dd>
-          <dt>Pravidlá</dt><dd>bez domácich zvierat<br>bez rozlúčok so slobodou<br>vek pri príchode od 25 rokov<br>vratná záloha 100 €</dd>
+          <dt>Pravidlá</dt><dd>bez domácich zvierat<br>bez rozlúčok so slobodou<br>vek pri príchode od 18 rokov<br>vratná záloha 100 €</dd>
           <dt>Telefón</dt><dd>+421 911 392 233</dd>
           <dt>E-mail</dt><dd>penzionjamy@gmail.com</dd>
         </dl>
@@ -104,17 +105,19 @@
       <p>Každá izba má vlastné sociálne zariadenie so sprchovým kútom. Prestieradlá, uteráky aj WiFi sú v cene.</p>
     </div>
     <div class="rooms">
-      <article class="room">
+      <article class="room" data-izba="po6">
         <p class="eyebrow">Deluxe</p>
         <h3>Dvojlôžková s balkónom</h3>
         <p class="beds">2<small>lôžka</small></p>
         <p>Manželská posteľ, pracovný pult, televízor a vlastný balkón s výhľadom na hory.</p>
+        <button type="button" class="room-foto" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.4"/></svg><span class="ot">Pozrieť fotky</span><span class="za" hidden>Skryť fotky</span><span class="n"></span></button>
       </article>
-      <article class="room">
+      <article class="room" data-izba="po4">
         <p class="eyebrow">Deluxe</p>
         <h3>Dvojlôžková</h3>
         <p class="beds">2<small>lôžka</small></p>
         <p>Manželská posteľ, veľké okno do záhrady, televízor a vlastná kúpeľňa.</p>
+        <button type="button" class="room-foto" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.4"/></svg><span class="ot">Pozrieť fotky</span><span class="za" hidden>Skryť fotky</span><span class="n"></span></button>
       </article>
       <article class="room">
         <p class="eyebrow">Rodinná</p>
@@ -122,17 +125,19 @@
         <p class="beds">3<small>lôžka</small></p>
         <p>Manželská posteľ a samostatné lôžko, výhľad na hrebeň Roháčov.</p>
       </article>
-      <article class="room">
+      <article class="room" data-izba="po3">
         <p class="eyebrow">Rodinná</p>
         <h3>Trojlôžková</h3>
         <p class="beds">3<small>lôžka</small></p>
         <p>Priestranná izba pre rodinu s deťmi, detská postieľka na vyžiadanie.</p>
+        <button type="button" class="room-foto" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.4"/></svg><span class="ot">Pozrieť fotky</span><span class="za" hidden>Skryť fotky</span><span class="n"></span></button>
       </article>
-      <article class="room">
+      <article class="room" data-izba="pk5">
         <p class="eyebrow">Podkrovie</p>
         <h3>Päťlôžková podkrovná</h3>
         <p class="beds">5<small>lôžok</small></p>
         <p>Väčšia podkrovná izba s piatimi samostatnými lôžkami a strešnými oknami — pre partiu alebo väčšiu rodinu.</p>
+        <button type="button" class="room-foto" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.4"/></svg><span class="ot">Pozrieť fotky</span><span class="za" hidden>Skryť fotky</span><span class="n"></span></button>
       </article>
       <article class="room">
         <p class="eyebrow">Podkrovie</p>
@@ -355,6 +360,78 @@
     if (Math.abs(d) > 45) show(cur + (d < 0 ? 1 : -1));
     x0 = null;
   }, { passive: true });
+})();
+</script>
+<script>
+/* Karty izieb: klik na kartu zobrazí fotky izby priamo v karte, rovnako ako pri klikacom pôdoryse. */
+(function () {
+  function rad(pred, cisla) { return cisla.map(function (n) { return 'img/izby/' + pred + n + '.jpg'; }); }
+  var IZBY = {
+    po6: rad('po-6-', [9, 2, 3, 4, 6, 5, 1, 7, 8]),
+    po4: rad('po-4-', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]),
+    po3: ['img/p/g-izba5.jpg', 'img/izby/po-izba3-2.jpg'],
+    pk5: rad('pk-spalna-', [1, 2, 3, 4])
+  };
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  document.querySelectorAll('.room[data-izba]').forEach(function (karta) {
+    var f = IZBY[karta.dataset.izba], btn = karta.querySelector('.room-foto');
+    if (!btn) return;
+    if (!f || !f.length) { btn.hidden = true; return; }
+    var nazov = karta.querySelector('h3').textContent.replace(/\s+/g, ' ').trim();
+    var ot = btn.querySelector('.ot'), za = btn.querySelector('.za');
+    btn.querySelector('.n').textContent = f.length;
+    karta.classList.add('ma-fotky');
+    var fig = null, img, pocet, idx = 0, otvorene = false;
+
+    function vykresli() {
+      var s = window.JamySk ? JamySk.obr(f[idx]) : f[idx];
+      if (img.getAttribute('src') !== s) { img.classList.add('nacitava'); img.src = s; }
+      pocet.textContent = (idx + 1) + ' / ' + f.length;
+      if (f.length > 1) { var n = new Image(); n.src = f[(idx + 1) % f.length]; }
+    }
+    function posun(d) { if (f.length < 2) return; idx = (idx + d + f.length) % f.length; vykresli(); }
+    function postav() {
+      fig = el('figure', { 'class': 'izby-box izby-fotobox room-fig' });
+      img = el('img', { 'class': 'izby-img', alt: nazov, decoding: 'async' });
+      img.onload = img.onerror = function () { img.classList.remove('nacitava'); };
+      var pv = el('button', { type: 'button', 'class': 'izby-sip pv', 'aria-label': 'Predchádzajúca fotka' }, '‹');
+      var nx = el('button', { type: 'button', 'class': 'izby-sip nx', 'aria-label': 'Ďalšia fotka' }, '›');
+      var cap = el('figcaption'); pocet = el('span'); cap.appendChild(pocet);
+      [img, pv, nx, cap].forEach(function (x) { fig.appendChild(x); });
+      pv.hidden = nx.hidden = f.length < 2;
+      pv.addEventListener('click', function () { posun(-1); });
+      nx.addEventListener('click', function () { posun(1); });
+      img.addEventListener('click', function () { posun(1); });
+      var x0 = null;
+      fig.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      fig.addEventListener('touchend', function (e) {
+        if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 40) posun(dx < 0 ? 1 : -1);
+      }, { passive: true });
+      karta.insertBefore(fig, karta.firstChild);
+      if (window.JamySk && JamySk.preloz) JamySk.preloz();
+    }
+    function prepni() {
+      otvorene = !otvorene;
+      if (otvorene && !fig) postav();
+      fig.hidden = !otvorene;
+      btn.setAttribute('aria-expanded', otvorene ? 'true' : 'false');
+      ot.hidden = otvorene; za.hidden = !otvorene;
+      if (otvorene) {
+        vykresli();
+        if (matchMedia('(max-width:760px)').matches) fig.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+    karta.addEventListener('click', function (e) {
+      if (e.target.closest('.room-fig') || e.target.closest('a')) return;
+      prepni();
+    });
+  });
 })();
 </script>
 <script src="preklady.js"></script>
