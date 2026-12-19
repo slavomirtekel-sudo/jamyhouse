@@ -764,6 +764,8 @@ window.JAMY_PREKLADY = {
   "Fotku tejto miestnosti čoskoro doplníme.": ["Zdjęcie tego pomieszczenia wkrótce dodamy.", "We will add a photo of this room soon."],
   "Predchádzajúca fotka": ["Poprzednie zdjęcie", "Previous photo"],
   "Ďalšia fotka": ["Następne zdjęcie", "Next photo"],
+  "Pozrieť fotky": ["Zobacz zdjęcia", "View photos"],
+  "Skryť fotky": ["Ukryj zdjęcia", "Hide photos"],
   "Miestnosti": ["Pomieszczenia", "Rooms"],
   "Obývačka": ["Salon", "Living room"],
   "Jedáleň": ["Jadalnia", "Dining room"],

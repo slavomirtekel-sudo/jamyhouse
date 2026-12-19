@@ -184,6 +184,16 @@ footer .wrap{padding-block:2.2rem;display:flex;flex-wrap:wrap;gap:1.25rem;align-
 .room .beds{font-family:var(--display);font-size:1.9rem;font-weight:600;line-height:1.1;margin-top:.7rem;font-variant-numeric:tabular-nums}
 .room .beds small{font-size:.72rem;font-family:var(--body);font-weight:400;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-left:.35rem}
 .room p{font-size:.88rem;color:var(--muted);margin-top:.6rem}
+/* karta izby s fotkami: klik na kartu zobrazí fotky priamo v karte */
+.room.ma-fotky{cursor:pointer;transition:border-color .2s}
+.room.ma-fotky:hover{border-color:var(--accent)}
+.room .room-foto{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.75rem 0 0;border:0;background:none;color:var(--accent);font:inherit;font-size:.86rem;font-weight:500;letter-spacing:.03em;cursor:pointer}
+.room .room-foto svg{flex:none}
+.room .room-foto .n{color:var(--muted);font-weight:400}
+.room .room-foto .n::before{content:"· "}
+.room .room-fig{margin:-1.15rem -1.15rem 1.05rem;border-width:0 0 1px;border-radius:0;scroll-margin-top:12rem}
+.room .room-fig .izby-img{cursor:pointer}
+.room .room-fig figcaption{justify-content:flex-end}
 
 /* galéria */
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;grid-auto-flow:dense}
