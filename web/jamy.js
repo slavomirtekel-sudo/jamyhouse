@@ -268,14 +268,17 @@
   }
 
   /* ---------- WhatsApp ---------- */
+  function waChat(tel) { return 'https://wa.me/' + String(tel).replace(/[^0-9]/g, ''); }
   function wa(tel, nazov) {
-    return 'https://wa.me/' + String(tel).replace(/[^0-9]/g, '') +
-      '?text=' + encodeURIComponent(t('wa.sprava').replace('{o}', nazov));
+    return waChat(tel) + '?text=' + encodeURIComponent(t('wa.sprava').replace('{o}', nazov));
   }
   function vyplnWhatsApp(nazov, tel) {
     document.querySelectorAll('a[data-wa]').forEach(function (a) {
       var ct = a.dataset.wa || tel;
-      a.href = wa(ct, a.dataset.waNazov ? tr(a.dataset.waNazov) : (nazov || 'Jamy House'));
+      /* Plávajúce tlačidlo je všeobecný chat s majiteľom (aj pre už ubytovaných hostí):
+         otvorí prázdnu konverzáciu, bez predvyplnenej správy o záujme o objekt či stránku. */
+      a.href = a.classList.contains('wa-plava') ? waChat(ct)
+        : wa(ct, a.dataset.waNazov ? tr(a.dataset.waNazov) : (nazov || 'Jamy House'));
       a.rel = 'noopener';
       a.target = '_blank';
     });
